@@ -1,0 +1,68 @@
+# Direct LMScript command inventory for ノベルシステム/■オプションメニュー.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Exit Not(1)
+1: VarNew オプション実行中 3 1 0
+2: VarNew pri 1  2
+3: VarNew S 4  2
+4: Call ノベルシステム\■関数.lsb:0 pri 1
+5: If IsDelimiter("-", "-128,HIDEMES", 1)
+6: VarNew ss 4  2
+7: Calc StringToArray("-128,HIDEMES", ss, ",")
+8: If (ss[1] == "HIDEMES" & InPrimary("メッセージボックス土台"))
+9: VarNew mes 4 GetProp("メッセージボックス土台", 1) 2
+10: SetProp "メッセージボックス土台" 1 ""
+11: If (ss[1] == "HIDEMES" & InPrimary("テキスト顔"))
+12: VarNew face 4 GetProp("テキスト顔", 1) 2
+13: SetProp "テキスト顔" 1 ""
+14: If (ss[1] == "HIDEMES" & InPrimary("名前ラベル"))
+15: VarNew name 4 GetProp("名前ラベル", 1) 2
+16: SetProp "名前ラベル" 1 ""
+17: Calc SaveScreen("mem:__workscr.gal")
+18: ImgNew "メニュー背景" "" "mem:__workscr.gal" 0 0   10000    0 1      "ノベルシステム\■オプションメニュー.lsc:右クリック"    ss[0]   1 0 0             1    0
+19: If VarExists("mes")
+20: SetProp "メッセージボックス土台" 1 mes
+21: If VarExists("face")
+22: SetProp "テキスト顔" 1 face
+23: If VarExists("name")
+24: SetProp "名前ラベル" 1 name
+25: Elseif CompareText(ExtractFileExt("-128,HIDEMES"), ".LCM") == 0
+26: Cinema "メニュー背景" "" "-128,HIDEMES" 0 0 10000   0  1     "ノベルシステム\■オプションメニュー.lsc:右クリック"      1 0 0        1 1    0
+27: Elseif ExtractFileExt("-128,HIDEMES") != ""
+28: ImgNew "メニュー背景" "" "-128,HIDEMES" 0 0   10000    0 1      "ノベルシステム\■オプションメニュー.lsc:右クリック"       1 0 0             1    0
+29: Else
+30: BoxNew "メニュー背景" ""  0 0 @ScrWidth @ScrHeight StrToIntDef("-128,HIDEMES", 8388608)    10000   0 0     "ノベルシステム\■オプションメニュー.lsc:右クリック"     1 0 0        0    0
+31: Call ノベルシステム\システムメニュー\オプションメニュー作成.lsb:0  1 "システムオプションメニュー" "メニュー背景"
+32: SetProp "システムオプションメニュー" 73 0
+33: SetProp "システムオプションメニュー" 38 "ノベルシステム\■オプションメニュー.lsc:右クリック"
+34: SetProp "システムオプションメニュー" 144 "ノベルシステム\■オプションメニュー.lsc:ESCキー押下"
+35: SetProp "システムオプションメニュー" 74 "ノベルシステム\■オプションメニュー.lsc:開く前"
+36: Flip 3 200 0 1  0 "" 0 0 20 1
+37: SetProp "メニュー背景" 134 0
+38: Wait オプション実行中 0 0
+39: Flip 3 200 0 0 "メニュー背景" 1 "" 0 1 20 1
+40: ObjDel "メニュー背景"
+41: VarDel オプション実行中
+42: Exit 1
+43: Label 右クリック
+44: If ((@Sender == "メニュー背景" & Exists("音量背景")) | Pos("スライダー音量", @Sender) == 1)
+45: ObjDel "音量背景"
+46: SetProp "システムオプションメニュー" 80 0
+47: Elseif ((@Sender == "メニュー背景" & Exists("スライダー待ち時間")) | @Sender == "スライダー待ち時間")
+48: ObjDel "待ち時間背景"
+49: SetProp "システムオプションメニュー" 80 0
+50: Elseif ((@Sender == "メニュー背景" & Exists("スライダーテキスト速度")) | @Sender == "スライダーテキスト速度")
+51: ObjDel "テキスト速度背景"
+52: SetProp "システムオプションメニュー" 80 0
+53: Elseif Exists("確認ボックス")
+54: Exit 1
+55: Else
+56: Calc オプション実行中 = 0
+57: Exit 1
+58: Label 開く前
+59: SetProp @Sender 3 @ScrWidth - GetProp(@Sender, 90) / 2
+60: SetProp @Sender 4 16 + @ScrHeight - 16 - GetProp(@Sender, 91) / 2
+61: Exit 1
+62: Label ESCキー押下
+63: If (@KeyClick[27] | @KeyClick[27])
+64: Calc オプション実行中 = 0

@@ -1,0 +1,9 @@
+# Direct LMScript command inventory for ノベルシステム/シーン回想/■フラグON.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: If (Int(@ParamStr[0]) >= 0 & IndexOfStr(ステータスシーン回想クリア, @ParamStr[0]) < 0)
+2: If ステータスシーン回想クリア < 0
+3: Calc ____d_1 = @ParamStr[0]
+4: Else
+5: Calc SetArray(ステータスシーン回想クリア, GetArraySize(ステータスシーン回想クリア) + 1)
+6: Calc ____d_2 = @ParamStr[0]

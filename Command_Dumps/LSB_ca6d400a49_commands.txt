@@ -1,0 +1,50 @@
+# Direct LMScript command inventory for ノベルシステム/■シーン回想.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Exit @ParamCount <= 0
+1: VarNew ss 1  2
+2: VarNew n 1  2
+3: Calc StringToArray("23\r\n24\r\n25\r\n26\r\n27\r\n28\r\n29\r\n30\r\n92\r\n93", ss)
+4: Calc n = IndexOfStr(ss, StrToIntDef("$" ++ @ParamStr[0], 0))
+5: Exit n < 0
+6: Calc 回想番号 = n
+7: VarNew mesbox 4 メッセージボックス 2
+8: VarNew メッセージボックス表画面 3 0 2
+9: VarNew メッセージボックス可視 3  2
+10: VarNew perc 1 0 2
+11: VarNew i 1  2
+12: VarNew num 1 8 2
+13: If Exists(メッセージボックス土台)
+14: Calc mesbox = メッセージボックス土台
+15: If InPrimary(mesbox)
+16: SetProp mesbox 1 ""
+17: Calc メッセージボックス表画面 = 1
+18: GetProp mesbox 47 メッセージボックス可視
+19: VarNew シーン回想表示番号 1 0 0
+20: VarNew シーン回想終了 1 0 0
+21: VarNew s 4  2
+23: MovieStop "BGM" 1000 0
+24: Flip 1 500 0 1  1  0 0
+25: Call 変数初期化.lsb:0  1
+26: ClrHist
+27: SetProp mesbox 47 0
+28: SetProp "メッセージボックス" 81 0
+29: Call シーン回想.lsb:0  1 回想番号
+30: Call ノベルシステム\メッセージボックス\画面揺らし.lsb:50  1
+31: SetProp "メッセージボックス" 81 0
+32: MovieStop "BGM" 1000 0
+33: MovieStop "BGM2" 1000 0
+34: MovieStop "VOICE" 1000 0
+35: MovieStop "VOICE2" 1000 0
+36: MovieStop "SE" 1000 0
+37: MovieStop "SE2" 1000 0
+38: Calc 回想番号 = -1
+39: SetProp mesbox 1 ""
+40: ClrHist
+41: SetProp mesbox 47 0
+42: Flip 1 500 0 1  1  0 0
+43: VarDel シーン回想表示番号
+44: VarDel シーン回想終了
+45: If メッセージボックス表画面
+46: SetProp mesbox 1 ""
+47: SetProp mesbox 47 メッセージボックス可視

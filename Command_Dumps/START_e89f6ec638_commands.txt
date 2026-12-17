@@ -1,0 +1,24 @@
+# Direct LMScript command inventory for ノベルシステム/START.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Wait 1 500 0
+1: Calc @CGDither = 1
+2: Calc @SoundON = StatusSoundON
+3: If ステータスフルスクリーン
+4: If @KeyPush[17]
+5: Calc ステータスフルスクリーン = 0
+6: Else
+7: Calc @FullScr = 1
+8: If ステータスディスプレイモード >= 0
+9: Calc @DisplayModeIndex = ステータスディスプレイモード
+10: SetProp  8 0
+11: SetProp "" 8 0
+12: If ステータスMIDIポート != ""
+13: Calc @MidiPort = ステータスMIDIポート
+15: VarNew CGモードリスト 4  3
+16: Calc LoadTextFile(CGモードリスト, "グラフィック\CGモード\CGモード.TXT")
+21: VarNew 回想番号 1 -1 0
+22: VarNew 回想ターゲット 4  0
+23: VarNew シーン回想リスト 4  3
+24: Calc LoadTextFile(シーン回想リスト, "グラフィック\シーン回想\シーン回想.TXT")
+29: Jump ゲームメイン.lsb:0 1

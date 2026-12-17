@@ -1,0 +1,190 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/オプション選択時.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: VarNew val 4 システムメニュー項目値[IndexOfStr(システムメニュー項目名, @ParamStr[0])] 2
+1: If val == "オプション_読んだ文章を自動的に飛ばす"
+2: Calc StatusSkipRead = Not(StatusSkipRead)
+3: Calc SetCheck(@Sender, @ParamStr[1], StatusSkipRead)
+4: Calc 既読スキップ使用済み = 0
+5: Elseif val == "オプション_フォント選択"
+6: SetProp "システムオプションメニュー" 80 1
+7: If "" == ""
+8: Menu "システムオプションフォントメニュー" "メニュー背景" @MouseX @MouseY 4194304 1 12632256  GetProp("システムオプションメニュー", 12) + 1 "ＭＳ Ｐゴシック" 21 1 8 8421504  16777215 1 -1 1           1 10 @Fonts 16 8 0                "ノベルシステム\画像\メニュースクロールバー.gal" "ノベルシステム\画像\メニューチェック.gal" 0 "ノベルシステム\システムメニュー\オプションフォント選択時.lsc" 1 "ノベルシステム\システムメニュー\オプションオープン前.lsc"   "ノベルシステム\システムメニュー\オプションフォントクローズ後.lsc" 0  "ノベルシステム\画像\hand.cur"                  1
+9: Else
+10: Menu "システムオプションフォントメニュー" "メニュー背景" @MouseX @MouseY -1 0 -1  GetProp("システムオプションメニュー", 12) + 1 "ＭＳ Ｐゴシック" 21 1 8 8421504  16777215 1 -1 1           1 10 @Fonts 16 8 0 "" "" "" "" "" "" "" "" ""       "" "" 0 "ノベルシステム\システムメニュー\オプションフォント選択時.lsc" 1 "ノベルシステム\システムメニュー\オプションオープン前.lsc"   "ノベルシステム\システムメニュー\オプションフォントクローズ後.lsc" 0  "ノベルシステム\画像\hand.cur"                  1
+11: VarNew S 4  2
+12: VarNew n 1  2
+13: GetProp "システムオプションフォントメニュー" 50 S
+14: Calc StringToArray(S, S)
+15: Calc n = IndexOfStr(S, StatusFontName)
+16: If n >= 0
+17: Calc SetCheck("システムオプションフォントメニュー", n, 1)
+18: SetProp "システムオプションフォントメニュー" 97 n
+19: Elseif val == "オプション_サウンドを再生する"
+20: Calc StatusSoundON = Not(StatusSoundON)
+21: Calc SetCheck(@Sender, @ParamStr[1], StatusSoundON)
+22: Calc @SoundON = StatusSoundON
+23: Elseif val == "オプション_音量調節"
+24: VarNew __x1 1  2
+25: VarNew __x2 1  2
+26: VarNew __y 1  2
+27: VarNew __i 1  2
+28: VarNew __n 1  2
+29: VarNew __wd 1 0 2
+30: VarNew __vwd 1 0 2
+31: VarNew __swd 1 0 2
+32: VarNew __ht 1 0 2
+33: VarNew __aht 1 0 2
+34: VarNew __items 4  2
+35: VarNew __item 4  2
+36: VarNew __col 1  2
+37: VarNew __act 4  2
+38: VarNew __vols 1  2
+39: SetProp "システムオプションメニュー" 80 1
+40: If "" == ""
+41: BoxNew "音量背景" "メニュー背景"    376 28 4194304 1 16777215  GetProp("システムオプションメニュー", 12) + 1   0 0          1 0 1        0    0
+42: Else
+43: ImgNew "音量背景" "メニュー背景" ""     GetProp("システムオプションメニュー", 12) + 1    0 0             1 0 1             0    0
+45: Calc StringToArray("BGM\r\n効果音\r\nセリフ", __items)
+46: Calc StringToArray(StatusBGMVolume ++ "\r\n" ++ StatusSEVolume ++ "\r\n" ++ StatusVoiceVolume, __vols)
+47: Calc __y = 22
+48: Calc __aht = 0
+49: WhileInit __i = 0
+49: While __i < GetArraySize(__items) 77
+50: Calc __item = __items[__i]
+51: Calc __n = IndexOfStr(システムメニュー項目値, "オプション_音量調節_" ++ __item)
+52: Continue __n < 0 76
+53: If __aht == 0
+54: Calc __col = 16777215
+55: Else
+56: Calc __col = 12632256
+57: Caption "ラベル音量" ++ __item "音量背景"  16       "ＭＳ ゴシック" 24 1  __col 1 0 0           1 システムメニュー項目名[__n] 0 0 1  0        0    0
+58: If "" == ""
+59: SliderNew "スライダー音量" ++ __item "音量背景" "ノベルシステム\画像\スライダー・バー.gal"       0 "ノベルシステム\システムメニュー\オプションサウンドスライダー変化時.lsc"     "ノベルシステム\システムメニュー\右クリック時.lsc"    1 0 0        "ノベルシステム\画像\スライダー・つまみ.gal" "ノベルシステム\画像\スライダー・ボタン.gal" 0 1000 __vols[__i] 0 10   "ノベルシステム\システムメニュー\音量キー押下.lsc"   1
+60: Else
+61: SliderNew "スライダー音量" ++ __item "音量背景" ""       0 "ノベルシステム\システムメニュー\オプションサウンドスライダー変化時.lsc"     "ノベルシステム\システムメニュー\右クリック時.lsc"    1 0 0        "" "" 0 1000 __vols[__i] 0 10   "ノベルシステム\システムメニュー\音量キー押下.lsc"   1    0
+62: Caption "ラベル音量" ++ __item ++ "値" "音量背景"  309       "ＭＳ ゴシック" 24 1  __col 1 0 0           1 "Mute" 0 0 1  0        0    0
+63: Calc __ht = Max(GetProp("ラベル音量" ++ __item, 6), GetProp("スライダー音量" ++ __item, 6))
+64: SetProp "ラベル音量" ++ __item 4 __y + __ht - GetProp("ラベル音量" ++ __item, 6) / 2
+65: SetProp "スライダー音量" ++ __item 4 __y + __ht - GetProp("スライダー音量" ++ __item, 6) / 2
+66: SetProp "ラベル音量" ++ __item ++ "値" 4 GetProp("ラベル音量" ++ __item, 4)
+67: If __act == ""
+68: Calc __act = "スライダー音量" ++ __item
+69: Calc __wd = Max(__wd, GetProp("ラベル音量" ++ __item, 5))
+70: Calc __vwd = GetProp("ラベル音量" ++ __item ++ "値", 5)
+71: Calc __swd = GetProp("スライダー音量" ++ __item, 5)
+72: Calc __y = __y + __ht + 16
+73: If __aht > 0
+74: Calc __aht = __aht + 16
+75: Calc __aht = __aht + __ht
+76: WhileLoop __i = __i + 1 49
+76: Calc __aht = __aht + 44
+78: Calc __x1 = 16 + __wd + 4
+79: Calc __x2 = __x1 + __swd + 4
+80: WhileInit __i = 0
+80: While __i < GetArraySize(__items) 87
+81: Calc __item = __items[__i]
+82: SetProp "ラベル音量" ++ __item 3 16 + __wd - GetProp("ラベル音量" ++ __item, 5)
+83: SetProp "スライダー音量" ++ __item 3 __x1
+84: SetProp "ラベル音量" ++ __item ++ "値" 3 __x2
+85: WhileLoop __i = __i + 1 81
+85: If "" == ""
+86: SetProp "音量背景" 5 __x2 + __vwd + 16
+87: SetProp "音量背景" 6 __aht
+88: SetProp "音量背景" 3 Max(4, Min(@ScrWidth - GetProp("音量背景", 5) - 4, @MouseX))
+89: SetProp "音量背景" 4 Max(4, Min(@ScrHeight - GetProp("音量背景", 6) - 4, @MouseY))
+90: Call ノベルシステム\システムメニュー\オプションサウンドスライダー変化時.lsb:11  1
+91: If __act != ""
+92: Calc @ActiveCompo = __act
+93: Elseif val == "オプション_自動テキスト送り時間設定"
+94: SetProp "システムオプションメニュー" 80 1
+95: If "" == ""
+96: BoxNew "待ち時間背景" "メニュー背景"    280 50 4194304 1 16777215  GetProp("システムオプションメニュー", 12) + 1   0 0          1 0 1        0    0
+97: Else
+98: ImgNew "待ち時間背景" "メニュー背景" ""     GetProp("システムオプションメニュー", 12) + 1    0 0             1 0 1             0    0
+99: SetProp "待ち時間背景" 3 Max(4, Min(@ScrWidth - GetProp("待ち時間背景", 5) - 4, @MouseX))
+100: SetProp "待ち時間背景" 4 Max(4, Min(@ScrHeight - GetProp("待ち時間背景", 6) - 4, @MouseY))
+101: If "" == ""
+102: SliderNew "スライダー待ち時間" "待ち時間背景" "ノベルシステム\画像\スライダー・バー.gal" 16 16     0 "ノベルシステム\システムメニュー\オプション待ち時間スライダー変化時.lsc"     "ノベルシステム\システムメニュー\右クリック時.lsc"    1 0 1        "ノベルシステム\画像\スライダー・つまみ.gal" "ノベルシステム\画像\スライダー・ボタン.gal" 0 10 StatusAutoTextWait / 1000 0 1   "ノベルシステム\システムメニュー\スライダー・キー押下.lsc"   1
+103: Else
+104: SliderNew "スライダー待ち時間" "待ち時間背景" "" 0 0     0 "ノベルシステム\システムメニュー\オプション待ち時間スライダー変化時.lsc"     "ノベルシステム\システムメニュー\右クリック時.lsc"    1 0 1        "" "" 0 10 StatusAutoTextWait / 1000 0 1   "ノベルシステム\システムメニュー\スライダー・キー押下.lsc"   1    0
+105: Caption "ラベル待ち時間値" "待ち時間背景"  GetProp("スライダー待ち時間", 3) + GetProp("スライダー待ち時間", 5) + 4 GetProp("スライダー待ち時間", 4) + GetProp("スライダー待ち時間", 6) - 24 / 2      "ＭＳ ゴシック" 24 1  16777215 1 0 0           1 "10秒" 0 0 1  0        0    0
+106: If "" == ""
+107: If "" == ""
+108: SetProp "待ち時間背景" 5 GetProp("ラベル待ち時間値", 3) + GetProp("ラベル待ち時間値", 5) + 16
+109: Else
+110: SetProp "待ち時間背景" 5 GetProp("ラベル待ち時間値", 3) + GetProp("ラベル待ち時間値", 5) + 0
+111: SetProp "待ち時間背景" 6 0 + GetProp("スライダー待ち時間", 6)
+112: SetProp "ラベル待ち時間値" 50 StatusAutoTextWait / 1000 ++ "秒"
+113: Calc @ActiveCompo = "スライダー待ち時間"
+114: Elseif val == "オプション_テキスト速度"
+115: SetProp "システムオプションメニュー" 80 1
+116: If "" == ""
+117: BoxNew "テキスト速度背景" "メニュー背景"    286 50 4194304 1 16777215  GetProp("システムオプションメニュー", 12) + 1   0 0          1 0 1        0    0
+118: Caption  "テキスト速度背景"  12 11      "ＭＳ ゴシック" 24   16777215 1 0 0           1 "速" 0 0 1  0        0    0
+119: Caption  "テキスト速度背景"  248 11      "ＭＳ ゴシック" 24   16777215 1 0 0           1 "遅" 0 0 1  0        0    0
+120: Else
+121: ImgNew "テキスト速度背景" "メニュー背景" ""     GetProp("システムオプションメニュー", 12) + 1    0 0             1 0 1             0    0
+122: SetProp "テキスト速度背景" 3 Max(4, Min(@ScrWidth - GetProp("テキスト速度背景", 5) - 4, @MouseX))
+123: SetProp "テキスト速度背景" 4 Max(4, Min(@ScrHeight - GetProp("テキスト速度背景", 6) - 4, @MouseY))
+124: If "" == ""
+125: SliderNew "スライダーテキスト速度" "テキスト速度背景" "ノベルシステム\画像\スライダー・バー.gal" 46 16     0 "ノベルシステム\システムメニュー\オプションテキスト速度スライダー変化時.lsc"     "ノベルシステム\システムメニュー\右クリック時.lsc"    1 0 1        "ノベルシステム\画像\スライダー・つまみ.gal" "ノベルシステム\画像\スライダー・ボタン.gal" 0 10 StatusTextSpeed / 64 0 1   "ノベルシステム\システムメニュー\スライダー・キー押下.lsc"   1
+126: Else
+127: SliderNew "スライダーテキスト速度" "テキスト速度背景" "" 0 0     0 "ノベルシステム\システムメニュー\オプションテキスト速度スライダー変化時.lsc"     "ノベルシステム\システムメニュー\右クリック時.lsc"    1 0 1        "" "" 0 10 StatusTextSpeed / 64 0 1   "ノベルシステム\システムメニュー\スライダー・キー押下.lsc"   1    0
+128: Calc @ActiveCompo = "スライダーテキスト速度"
+129: Elseif val == "オプション_フルスクリーン"
+130: Calc @FullScr = Not(@FullScr)
+131: If @FullScr
+132: SetProp "システムオプションメニュー" 80 1
+133: VarNew f 3  2
+134: Call ノベルシステム\システムメニュー\ディスプレイモード確認.lsb:0 f 1
+135: If Not(f)
+136: Calc @FullScr = 0
+137: SetProp "システムオプションメニュー" 80 0
+138: Calc SetCheck(@Sender, @ParamStr[1], @FullScr)
+139: Calc ステータスフルスクリーン = @FullScr
+140: Elseif val == "オプション_ディスプレイモード"
+141: Exit @DisplayModeCount == 0
+142: VarNew i 1  2
+143: VarNew wd 1  2
+144: VarNew ht 1  2
+145: VarNew bp 1  2
+146: VarNew ref 1  2
+147: VarNew S 4  2
+148: Calc SetArray(S, @DisplayModeCount)
+149: WhileInit i = 0
+149: While i < @DisplayModeCount 160
+150: Calc GetDisplayMode(i, wd, ht, bp, ref)
+151: Calc ____d_3 = wd ++ "x" ++ ht ++ "x" ++ bp ++ " "
+152: If ref > 0
+153: Calc ____d_2 = S[i] ++ ref ++ "Hz"
+154: Else
+155: Calc ____d_2 = S[i] ++ "-Hz"
+156: WhileLoop i = i + 1 152
+156: SetProp "システムオプションメニュー" 80 1
+157: If "" == ""
+158: Menu "システムオプションディスプレイメニュー" "メニュー背景" @MouseX @MouseY 4194304 1 12632256  GetProp("システムオプションメニュー", 12) + 1 "ＭＳ Ｐゴシック" 21 1 8 8421504  16777215 1 -1 1           1 10 ArrayToString(S) 16 8 0                "ノベルシステム\画像\メニュースクロールバー.gal" "ノベルシステム\画像\メニューチェック.gal" 0 "ノベルシステム\システムメニュー\オプションディスプレイ選択時.lsc" 1 "ノベルシステム\システムメニュー\オプションオープン前.lsc"   "ノベルシステム\システムメニュー\オプションフォントクローズ後.lsc" 0  "ノベルシステム\画像\hand.cur"                  1
+159: Else
+160: Menu "システムオプションディスプレイメニュー" "メニュー背景" @MouseX @MouseY -1 0 -1  GetProp("システムオプションメニュー", 12) + 1 "ＭＳ Ｐゴシック" 21 1 8 8421504  16777215 1 -1 1           1 10 ArrayToString(S) 16 8 0 "" "" "" "" "" "" "" "" ""       "" "" 0 "ノベルシステム\システムメニュー\オプションディスプレイ選択時.lsc" 1 "ノベルシステム\システムメニュー\オプションオープン前.lsc"   "ノベルシステム\システムメニュー\オプションフォントクローズ後.lsc" 0  "ノベルシステム\画像\hand.cur"                  1
+161: Calc SetCheck("システムオプションディスプレイメニュー", @DisplayModeIndex, 1)
+162: SetProp "システムオプションディスプレイメニュー" 97 @DisplayModeIndex
+163: Elseif val == "オプション_MIDI出力ポート選択"
+164: SetProp "システムオプションメニュー" 80 1
+165: If "" == ""
+166: Menu "システムオプションMIDIメニュー" "メニュー背景" @MouseX @MouseY 4194304 1 12632256  GetProp("システムオプションメニュー", 12) + 1 "ＭＳ Ｐゴシック" 21 1 8 8421504  16777215 1 -1 1           1 10 ArrayToString(@MidiPorts) 16 8 0                "ノベルシステム\画像\メニュースクロールバー.gal" "ノベルシステム\画像\メニューチェック.gal" 0 "ノベルシステム\システムメニュー\オプションMIDI選択時.lsc" 1 "ノベルシステム\システムメニュー\オプションオープン前.lsc"   "ノベルシステム\システムメニュー\オプションフォントクローズ後.lsc" 0  "ノベルシステム\画像\hand.cur"                  1
+167: Else
+168: Menu "システムオプションMIDIメニュー" "メニュー背景" @MouseX @MouseY -1 0 -1  GetProp("システムオプションメニュー", 12) + 1 "ＭＳ Ｐゴシック" 21 1 8 8421504  16777215 1 -1 1           1 10 ArrayToString(@MidiPorts) 16 8 0 "" "" "" "" "" "" "" "" ""       "" "" 0 "ノベルシステム\システムメニュー\オプションMIDI選択時.lsc" 1 "ノベルシステム\システムメニュー\オプションオープン前.lsc"   "ノベルシステム\システムメニュー\オプションフォントクローズ後.lsc" 0  "ノベルシステム\画像\hand.cur"                  1
+169: VarNew n 1 IndexOfMenu("システムオプションMIDIメニュー", @MidiPort) 2
+170: Calc SetCheck("システムオプションMIDIメニュー", n, 1)
+171: SetProp "システムオプションMIDIメニュー" 97 n
+172: Else
+173: SetProp "システムオプションメニュー" 47 0
+174: SetProp "メニュー背景" 80 1
+175: Call ノベルシステム\プレビューメニュー\■選択実行.lsb:155  1
+176: Calc 選択値 = @ParamStr[0]
+177: Calc 選択番号 = @ParamStr[1]
+178: Calc __ユーザーイベント = "menu"
+180: Call 00000001.lsb:0  1
+182: SetProp "システムオプションメニュー" 47 1
+183: SetProp "メニュー背景" 80 0
+184: Call ノベルシステム\プレビューメニュー\■選択実行.lsb:200  1

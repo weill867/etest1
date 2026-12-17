@@ -1,0 +1,40 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/音量再設定.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: VarNew S 4  2
+1: VarNew S2 4  2
+2: VarNew i 1  2
+3: VarNew cnt 1  2
+4: VarNew Nm 4  2
+5: Calc ListCompo(S, 17)
+6: Calc ListCompo(S2, 16)
+7: Calc cnt = AddArray(S, S2)
+8: WhileInit i = 0
+8: While i < cnt 32
+9: Calc Nm = S[i]
+10: If Nm == "BGM"
+11: SetProp Nm 28 StatusBGMVolume * BGMVolumePer[0] / 1000
+12: Elseif Nm == "VOICE"
+13: SetProp Nm 28 StatusVoiceVolume * VoiceVolumePer[0] / 1000
+14: Elseif Nm == "SE"
+15: SetProp Nm 28 StatusSEVolume * SEVolumePer[0] / 1000
+16: Elseif Nm == "BGM2"
+17: SetProp Nm 28 StatusBGMVolume * BGMVolumePer[1] / 1000
+18: Elseif Nm == "VOICE2"
+19: SetProp Nm 28 StatusVoiceVolume * VoiceVolumePer[1] / 1000
+20: Elseif Nm == "SE2"
+21: SetProp Nm 28 StatusSEVolume * SEVolumePer[1] / 1000
+22: Elseif Nm == "ムービー"
+23: SetProp Nm 28 StatusBGMVolume
+24: Elseif Copy(Nm, 1, 3) == "BGM"
+25: SetProp Nm 28 StatusBGMVolume
+26: Elseif Copy(Nm, 1, 2) == "SE"
+27: SetProp Nm 28 StatusSEVolume
+28: Elseif Copy(Nm, 1, 5) == "Voice"
+29: SetProp Nm 28 StatusVoiceVolume
+30: WhileLoop i = i + 1 9
+30: Calc cnt = ListCompo(S, 4)
+31: WhileInit i = 0
+31: While i < cnt 4294967295
+32: SetProp Nm 28 StatusSEVolume
+33: WhileLoop i = i + 1 34

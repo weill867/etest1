@@ -1,0 +1,84 @@
+# Direct LMScript command inventory for ノベルシステム/■セーブ.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: VarNew mkthumb 3 1 2
+2: If (mkthumb & @ParamCount >= 3)
+3: Calc mkthumb = Not(@ParamStr[2])
+5: If mkthumb
+6: VarNew cx 1 Float(@ScrWidth) * [0.      1.84375] 2
+7: VarNew cy 1 Float(@ScrHeight) * [0.      1.84375] 2
+8: Calc SaveScreen("mem:__savescr.gal", cx, cy)
+9: If @ParamCount >= 2
+10: If @ParamStr[1] != ""
+12: VarNew S 4 @ParamStr[1] 2
+13: If (@ParamStr[0] >= 0 & @ParamStr[0] < 30)
+14: VarNew __s 4 "" 2
+15: If True
+16: Calc __s = Copy(@Year, 3, 2) ++ "/" ++ IntToStr(@Month, 2) ++ "/" ++ IntToStr(@Day, 2) ++ " "
+17: Elseif False
+18: Calc __s = IntToStr(@Month, 2) ++ "/" ++ IntToStr(@Day, 2) ++ " "
+19: If False
+20: Calc __s = __s ++ IntToStr(@Hour, 2) ++ ":" ++ IntToStr(@Min, 2) ++ ":" ++ IntToStr(@Sec, 2) ++ " "
+21: Elseif True
+22: Calc __s = __s ++ IntToStr(@Hour, 2) ++ ":" ++ IntToStr(@Min, 2) ++ " "
+23: Calc S = Trim(__s ++ S)
+24: Calc S = IntToStr(1 + @ParamStr[0], 2) ++ ". " ++ S
+25: GameSave @ParamStr[0] ノベルシステム\システムメニュー\セーブ.lsb 46 Container: \n    entries = ListContainer: \n        Container: \n            type = (enum) To 1\n            name = u'____arg' (total 7)\n            count = 1\n            func = None\n            operands = ListContainer: \n                Container: \n                    type = (enum) Var 0\n                    value = u'S' (total 1)
+26: If 1
+27: Calc CopyFile("mem:__savescr.gal", "save:__savescr" ++ @ParamStr[0] ++ ".gal")
+28: If (@ParamStr[0] >= 0 & @ParamStr[0] < 30)
+29: Calc ステータス最終セーブ番号 = @ParamStr[0]
+30: Exit 1
+32: SetProp "メッセージボックス" 113 ""
+33: VarNew pri 1  2
+34: Call ノベルシステム\■関数.lsb:0 pri 1
+35: BoxNew "メニュー背景"   0 0 @ScrWidth @ScrHeight -1    pri + 1   0 0          1 0 0        0    0
+36: Call ノベルシステム\■セーブ.lsb:37  1
+37: Wait Exists("セーブメニュー") 0 0
+38: ObjDel "メニュー背景"
+39: SetProp "メッセージボックス" 113 "ノベルシステム\メッセージボックス\アイドル時.lsc"
+40: Exit 1
+41: Label メニュー作成
+42: VarNew SS 4  2
+43: VarNew chk 4 "ノベルシステム\画像\new.gal" 2
+44: VarNew bar 4 "ノベルシステム\画像\save_scroll.gal" 2
+45: If "" != ""
+46: Calc chk = ""
+47: If "" != ""
+48: Calc bar = ""
+49: Call ノベルシステム\■関数.lsb:16 SS 1
+50: If 0 != ""
+51: Menu "セーブメニュー" "メニュー背景"   -1 0    "ＭＳ ゴシック" 18 1 8 16777215 0 32768 1 16056290 1   "ノベルシステム\■セーブ.lsc:移動時"        1 10 ArrayToString(SS) 16 8 0 "" "" "" "" "" "" "" "" "" 0 0 0 0 0 0 bar chk 0 "ノベルシステム\システムメニュー\セーブ.lsc" 1 "ノベルシステム\システムメニュー\オープン前.lsc"  "ノベルシステム\■セーブ.lsc:破棄時"  0  "ノベルシステム\画像\hand.cur"  "ノベルシステム\■セーブ.lsc:ホバー時" "ノベルシステム\■セーブ.lsc:アウト時" "ノベルシステム\システムメニュー\選択時.lsc:アイドル時"        0 0 0    1    0 0 0 0
+52: Else
+53: Menu "セーブメニュー" "メニュー背景"   -1 0    "ＭＳ ゴシック" 18 1 8 16777215 0 32768 1 16056290 1   "ノベルシステム\■セーブ.lsc:移動時"        1 10 ArrayToString(SS) 16 8 0 "ノベルシステム\画像\save_tl.gal" "ノベルシステム\画像\save_t.gal" "ノベルシステム\画像\save_tr.gal" "ノベルシステム\画像\save_l.gal" "ノベルシステム\画像\save_bg.gal" "ノベルシステム\画像\save_r.gal" "ノベルシステム\画像\save_bl.gal" "ノベルシステム\画像\save_b.gal" "ノベルシステム\画像\save_br.gal" 0 0 0 0 0 0 bar chk 0 "ノベルシステム\システムメニュー\セーブ.lsc" 1 "ノベルシステム\システムメニュー\オープン前.lsc"  "ノベルシステム\■セーブ.lsc:破棄時"  0  "ノベルシステム\画像\hand.cur"  "ノベルシステム\■セーブ.lsc:ホバー時" "ノベルシステム\■セーブ.lsc:アウト時" "ノベルシステム\システムメニュー\選択時.lsc:アイドル時"        0 0 0    1    0 0 0 0
+54: If ステータス最終セーブ番号 >= 0
+55: Calc SetCheck("セーブメニュー", ステータス最終セーブ番号, 1)
+56: If ステータス最終セーブ番号 < 4
+57: SetProp "セーブメニュー" 97 0
+58: Else
+59: SetProp "セーブメニュー" 97 ステータス最終セーブ番号 - 4
+60: If 1
+61: ImgNew "セーブサムネイル" "メニュー背景"          0 0             0 0 1 0  0  0 0       0    0
+62: Exit 1
+63: Label ホバー時
+64: SetProp "セーブサムネイル" 2 "save:__savescr" ++ @ParamStr[1] ++ ".gal"
+65: SetProp "セーブサムネイル" 47 1
+66: SetProp "セーブサムネイル" 12 GetProp("セーブサムネイル", 12) + 1
+67: SetProp "セーブサムネイル" 3 Min(@MouseX, @ScrWidth - GetProp("セーブサムネイル", 5))
+68: If @MouseY < @ScrHeight / 2
+69: SetProp "セーブサムネイル" 4 Min(@MouseY + 36, @ScrHeight - GetProp("セーブサムネイル", 6))
+70: Else
+71: SetProp "セーブサムネイル" 4 Max(@MouseY - 36 - GetProp("セーブサムネイル", 6), 0)
+72: Exit 1
+73: Label アウト時
+74: SetProp "セーブサムネイル" 47 0
+75: Exit 1
+76: Label 移動時
+77: SetProp "セーブサムネイル" 3 Min(@MouseX, @ScrWidth - GetProp("セーブサムネイル", 5))
+78: If @MouseY < @ScrHeight / 2
+79: SetProp "セーブサムネイル" 4 Min(@MouseY + 36, @ScrHeight - GetProp("セーブサムネイル", 6))
+80: Else
+81: SetProp "セーブサムネイル" 4 Max(@MouseY - 36 - GetProp("セーブサムネイル", 6), 0)
+82: Exit 1
+83: Label 破棄時
+84: ObjDel "セーブサムネイル"

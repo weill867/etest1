@@ -1,0 +1,40 @@
+# Direct LMScript command inventory for ノベルシステム/■ロード.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: If @ParamCount >= 1
+2: GameLoad @ParamStr[0]
+3: Exit 1
+4: Calc SaveScreen("mem:__workscr.gal")
+5: SetProp "メッセージボックス" 113 ""
+6: VarNew pri 1  2
+7: Call ノベルシステム\■関数.lsb:0 pri 1
+8: BoxNew "メニュー背景"   0 0 @ScrWidth @ScrHeight -1    pri + 1   0 0          1 0 0        0    0
+9: Call ノベルシステム\■ロード.lsb:13  1
+10: Wait Exists("ロードメニュー") 0 0
+11: ObjDel "メニュー背景"
+12: SetProp "メッセージボックス" 113 "ノベルシステム\メッセージボックス\アイドル時.lsc"
+13: Exit 1
+14: Label メニュー作成
+15: VarNew SS 4  2
+16: VarNew pri 1  2
+17: VarNew chk 4 "ノベルシステム\画像\new.gal" 2
+18: VarNew bar 4 "ノベルシステム\画像\load_scroll.gal" 2
+19: If "" != ""
+20: Calc chk = ""
+21: If "" != ""
+22: Calc bar = ""
+23: Call ノベルシステム\■関数.lsb:16 SS 1
+24: Call ノベルシステム\■関数.lsb:0 pri 1
+25: If 0
+26: Menu "ロードメニュー" "メニュー背景"    0 -1   "ＭＳ ゴシック" 18 1 8 16777215 0 8388608 1 16774370 1   "ノベルシステム\■セーブ.lsc:移動時"        1 10 ArrayToString(SS) 16 8 0 "" "" "" "" "" "" "" "" "" 0 0 0 0 0 0 bar chk 0 "ノベルシステム\システムメニュー\ロード.lsc" 1 "ノベルシステム\システムメニュー\オープン前.lsc"  "ノベルシステム\■セーブ.lsc:破棄時"  0  "ノベルシステム\画像\hand.cur"  "ノベルシステム\■セーブ.lsc:ホバー時" "ノベルシステム\■セーブ.lsc:アウト時" "ノベルシステム\システムメニュー\選択時.lsc:アイドル時"        0 0 0    1    0 0 0 0
+27: Else
+28: Menu "ロードメニュー" "メニュー背景"    0 -1   "ＭＳ ゴシック" 18 1 8 16777215 0 8388608 1 16774370 1   "ノベルシステム\■セーブ.lsc:移動時"        1 10 ArrayToString(SS) 16 8 0 "ノベルシステム\画像\load_tl.gal" "ノベルシステム\画像\load_t.gal" "ノベルシステム\画像\load_tr.gal" "ノベルシステム\画像\load_l.gal" "ノベルシステム\画像\load_bg.gal" "ノベルシステム\画像\load_r.gal" "ノベルシステム\画像\load_bl.gal" "ノベルシステム\画像\load_b.gal" "ノベルシステム\画像\load_br.gal" 0 0 0 0 0 0 bar chk 0 "ノベルシステム\システムメニュー\ロード.lsc" 1 "ノベルシステム\システムメニュー\オープン前.lsc"  "ノベルシステム\■セーブ.lsc:破棄時"  0  "ノベルシステム\画像\hand.cur"  "ノベルシステム\■セーブ.lsc:ホバー時" "ノベルシステム\■セーブ.lsc:アウト時" "ノベルシステム\システムメニュー\選択時.lsc:アイドル時"        0 0 0    1    0 0 0 0
+29: If ステータス最終セーブ番号 >= 0
+30: Calc SetCheck("ロードメニュー", ステータス最終セーブ番号, 1)
+31: If ステータス最終セーブ番号 < 4
+32: SetProp "ロードメニュー" 97 0
+33: Else
+34: SetProp "ロードメニュー" 97 ステータス最終セーブ番号 - 4
+35: If 1
+36: ImgNew "セーブサムネイル" "メニュー背景"          0 0             0 0 1 0  0  0 0       0    0
+37: Exit 1

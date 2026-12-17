@@ -1,0 +1,93 @@
+# Direct LMScript command inventory for ノベルシステム/CGモード/サムネイル準備.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: SetProp "CGモードメニュー" 80 1
+2: VarNew i 1  2
+3: VarNew no 1 0 2
+4: VarNew x 1 40 2
+5: VarNew y 1 40 2
+6: VarNew cx 1 0 2
+7: VarNew cy 1 0 2
+8: VarNew path 4  2
+9: VarNew s 4  2
+10: VarNew f 3  2
+12: VarNew num 1 49 2
+13: WhileInit i = 0
+13: While i < num 15
+14: SetProp "CGサムネイル" ++ i 80 1
+15: WhileLoop i = i + 1 12
+15: If GetProp("ページキャプション", 151) != ""
+16: PropMotion  "ページキャプション" 11 0 400 0 0
+17: WhileInit i = 0
+17: While i < num 24
+18: If Exists("CGサムネイル" ++ i)
+19: PropMotion "CGサムネイルモーションX" ++ i "CGサムネイル" ++ i 7 1 400 1
+20: PropMotion "CGサムネイルモーションY" ++ i "CGサムネイル" ++ i 132 1 400 1
+21: Wait 1 50 0
+22: WhileLoop i = i + 1 18
+22: WhileInit f = 1
+22: While f 35
+23: Calc f = 0
+24: WhileInit i = 0
+24: While i < num 33
+25: If (Exists("CGサムネイルモーションX" ++ i) | Exists("CGサムネイルモーションY" ++ i))
+26: Calc f = 1
+27: Break 1 33
+28: WhileLoop i = i + 1 28
+28: Wait 1 10 0
+29: WhileLoop  25
+29: WhileInit i = 0
+29: While i < num 39
+30: ObjDel "CGサムネイル" ++ i
+32: WhileLoop i = i + 1 36
+32: Calc i = GetArraySize(CGモードリスト) + num - 1 / num
+33: Calc s = 1 + CGモード表示番号 / num
+34: WhileInit
+34: While Length(s) < Length(i) 45
+35: Calc s = " " ++ s
+36: WhileLoop  42
+36: SetProp "ページキャプション" 50 s
+37: SetProp "ページキャプション" 151 1
+39: WhileInit i = CGモード表示番号
+39: While i < GetArraySize(CGモードリスト) 66
+40: Calc path = "グラフィック\CGモード\" ++ ChangeFileExt(ExtractFileName(CGモードリスト[i]), ".gal")
+41: If IndexOfStr(ステータスCGモードクリア, CGモードリスト[i], 0) >= 0
+42: ImgNew "CGサムネイル" ++ no  path x + GetProp("CGサムネイル" ++ no, 5) / 2 y + GetProp("CGサムネイル" ++ no, 6) / 2   100 GetProp("CGサムネイル" ++ no, 5) / 2 GetProp("CGサムネイル" ++ no, 6) / 2  0 1   "ノベルシステム\CGモード\サムネイル・マウス処理.lsc:マウスアウト" "ノベルシステム\CGモード\サムネイル・マウス処理.lsc:選択"  "ノベルシステム\CGモード\サムネイル・マウス処理.lsc:終了"       1 0 1 1  0 "ノベルシステム\CGモード\サムネイル・マウス処理.lsc" 0 0       0    0
+43: Else
+44: ImgNew "CGサムネイル" ++ no  path x + GetProp("CGサムネイル" ++ no, 5) / 2 y + GetProp("CGサムネイル" ++ no, 6) / 2   100 GetProp("CGサムネイル" ++ no, 5) / 2 GetProp("CGサムネイル" ++ no, 6) / 2  0 1      "ノベルシステム\CGモード\サムネイル・マウス処理.lsc:終了"    -255   1 0 1 0  0  0 0       0    0
+45: SetProp "CGサムネイル" ++ no 7 1
+46: SetProp "CGサムネイル" ++ no 132 1
+47: Calc no = no + 1
+48: Calc x = x + 168
+49: Calc cx = cx + 1
+50: If cx >= 7
+51: Calc cx = 0
+52: Calc cy = cy + 1
+53: Break cy >= 7 66
+54: Calc x = 40
+55: Calc y = y + 90
+56: WhileLoop i = i + 1 48
+56: Wait 1 1 0
+57: PropMotion  "ページキャプション" 11 255 400 0 0
+58: WhileInit i = 0
+58: While i < num 74
+59: PropMotion "CGサムネイルモーションX" ++ i "CGサムネイル" ++ i 7 256 400 2
+60: PropMotion "CGサムネイルモーションY" ++ i "CGサムネイル" ++ i 132 256 400 2
+61: Wait 1 50 0
+62: WhileLoop i = i + 1 69
+62: WhileInit f = 1
+62: While f 85
+63: Calc f = 0
+64: WhileInit i = 0
+64: While i < num 83
+65: If (Exists("CGサムネイルモーションX" ++ i) | Exists("CGサムネイルモーションY" ++ i))
+66: Calc f = 1
+67: Break 1 83
+68: WhileLoop i = i + 1 78
+68: Wait 1 10 0
+69: WhileLoop  75
+69: WhileInit i = 0
+69: While i < num 89
+70: SetProp "CGサムネイル" ++ i 80 0
+71: WhileLoop i = i + 1 86
+71: SetProp "CGモードメニュー" 80 4

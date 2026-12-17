@@ -1,0 +1,16 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/再生中.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: MediaPlay "SEテキスト文字音" ++ 文字音インデックス
+1: Calc 文字音インデックス = 文字音インデックス ^ 1
+3: If ((InCabinet(メッセージボックス土台) | Not(GetProp(メッセージボックス土台, 47))) | GetProp(メッセージボックス土台, 1) != "")
+4: If GetProp(@Sender, 50) != ""
+5: If 1
+6: Calc メッセージボックス表示 = "ON"
+7: If メッセージボックス表示 == "ON"
+8: SetProp メッセージボックス土台 1 ""
+9: SetProp "名前ラベル" 1 ""
+10: SetProp "テキスト顔" 1 ""
+11: SetProp メッセージボックス土台 47 1
+12: SetProp "名前ラベル" 47 1
+13: SetProp "テキスト顔" 47 1

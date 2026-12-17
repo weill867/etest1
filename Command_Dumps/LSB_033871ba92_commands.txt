@@ -1,0 +1,120 @@
+# Direct LMScript command inventory for ノベルシステム/■関数.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Label 最大プライオリティを返す
+1: Calc @Result = 0
+2: VarNew SS 4  2
+3: Calc ListCompo(SS)
+4: Exit GetArraySize(SS) == 0
+5: VarNew i 1  2
+6: VarNew N 1  2
+7: WhileInit i = 0
+7: While i < GetArraySize(SS) 15
+8: Calc N = GetProp(SS[i], 12)
+9: If GetProp(SS[i], 140) == 4
+10: Calc N = N + 1000
+11: If N > @Result
+12: Calc @Result = N + 1
+13: WhileLoop i = i + 1 8
+13: Exit 1
+14: Label セーブキャプションを返す
+15: VarNew S 4  2
+16: Calc SetArray(@Result, 30)
+17: VarNew i 1  2
+18: WhileInit i = 0
+18: While i < 30 36
+19: Calc S = GetSaveCaption(i)
+20: If S == ""
+21: Calc S = IntToStr(1 + i, 2) ++ ". "
+22: If True
+23: Calc S = S ++ "--/--/-- "
+24: Elseif False
+25: Calc S = S ++ "--/-- "
+26: If False
+27: Calc S = S ++ "--:--:-- "
+28: Elseif True
+29: Calc S = S ++ "--:-- "
+30: Calc S = S ++ StringOfChar("-", 34)
+31: Calc ____d_0 = S
+32: WhileLoop i = i + 1 21
+32: Exit 1
+33: Label BGM再生
+35: Exit @ParamStr[0] == ""
+36: If GetProp("BGM", 2) != @ParamStr[0]
+37: Sound "BGM" @ParamStr[0]  0 StatusBGMVolume * BGMVolumePer / 1000 1    0 1
+38: Else
+39: SetProp "BGM" 29 1
+40: Exit 1
+41: Label 音量計算
+43: If Copy(@ParamStr[0], 1, 3) == "BGM"
+44: Calc @Result = StatusBGMVolume * @ParamStr[1] / 1000
+45: If @ParamStr[0] == "BGM"
+46: Calc ____d_1 = @ParamStr[1]
+47: Else
+48: Calc ____d_1 = @ParamStr[1]
+49: Elseif Copy(@ParamStr[0], 1, 5) == "VOICE"
+50: Calc @Result = StatusVoiceVolume * @ParamStr[1] / 1000
+51: If @ParamStr[0] == "VOICE"
+52: Calc ____d_1 = @ParamStr[1]
+53: Else
+54: Calc ____d_1 = @ParamStr[1]
+55: Elseif Copy(@ParamStr[0], 1, 2) == "SE"
+56: Calc @Result = StatusSEVolume * @ParamStr[1] / 1000
+57: If @ParamStr[0] == "SE"
+58: Calc ____d_1 = @ParamStr[1]
+59: Else
+60: Calc ____d_1 = @ParamStr[1]
+61: Else
+62: Calc @Result = StatusBGMVolume * @ParamStr[1] / 1000
+63: Exit 1
+64: Label 文字列計算
+66: Calc @Result = ""
+67: If @ParamStr[0] != ""
+68: VarNew __s 4 @ParamStr[0] 2
+69: VarNew __ss 4  2
+70: VarNew __i 1  2
+71: Calc Delete(__s, 1, 1)
+72: Exit __s == ""
+73: Calc StringToArray(__s, __ss, "#")
+74: WhileInit __i = 0
+74: While __i < GetArraySize(__ss) 79
+75: Calc @Result = @Result ++ Chr(__ss[__i])
+76: WhileLoop __i = __i + 1 76
+76: Calc Calc("@Result = " ++ @Result)
+77: Exit 1
+78: Label メッセージボックスを裏画面に配置
+79: If メッセージボックス表示 == "RES_OFF"
+80: Calc メッセージボックス表示 = "OFF"
+81: Calc @Result = メッセージボックス土台 ++ "\r\nテキスト顔\r\n名前ラベル"
+82: Exit 1
+83: Calc @Result = ""
+84: Exit メッセージボックス表示 == "OFF"
+85: Calc メッセージボックス表示 = "ON"
+86: Exit InCabinet(メッセージボックス土台)
+87: Exit (GetProp(メッセージボックス土台, 47) & GetProp(メッセージボックス土台, 1) == "")
+88: Exit GetProp(メッセージボックス, 50) == ""
+89: SetProp メッセージボックス土台 1 ""
+90: SetProp "名前ラベル" 1 ""
+91: SetProp "テキスト顔" 1 ""
+92: SetProp メッセージボックス土台 47 1
+93: SetProp "名前ラベル" 47 1
+94: SetProp "テキスト顔" 47 1
+95: Exit 1
+96: Label メッセージボックス非表示
+97: SetProp メッセージボックス土台 47 0
+98: SetProp "名前ラベル" 47 0
+99: SetProp "テキスト顔" 47 0
+100: Exit 1
+101: Label コンポーネント削除
+102: VarNew i 1  2
+103: VarNew j 1  2
+104: VarNew ss 4  2
+105: WhileInit i = 0
+105: While i < @ParamCount 116
+106: Calc StringToArray(@ParamStr[i], ss)
+107: WhileInit j = 0
+107: While j < GetArraySize(ss) 115
+108: ObjDel ss[j]
+109: WhileLoop j = j + 1 112
+109: WhileLoop i = i + 1 109
+109: Exit 1

@@ -1,0 +1,200 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/文字列入力.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Calc 選択インスタンス数 = 選択インスタンス数 + 1
+1: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+2: VarNew 入力OK 3 0 0
+3: VarNew 入力変数 4  0
+4: VarNew 入力最大 1  0
+5: VarNew 入力最小 1  0
+6: Calc SetArray(入力変数, @ParamCount - 4)
+7: Calc SetArray(入力最大, @ParamCount - 4)
+8: Calc SetArray(入力最小, @ParamCount - 4)
+10: VarNew i 1  2
+11: VarNew wd 1  2
+12: VarNew edwd 1 0 2
+13: VarNew ht 1  2
+14: VarNew x 1  2
+15: VarNew y 1  2
+16: VarNew no 1  2
+17: VarNew __ss 4  2
+18: VarNew __s 4  2
+19: VarNew __imemd 1  2
+21: BoxNew "文字列入力ダイアログ土台"   0 0 @ScrWidth @ScrHeight -1    11000              0  1            0
+23: Calc y = 16
+24: Caption "文字列入力ダイアログキャプション" "文字列入力ダイアログ土台"   y   1   "ＭＳ ゴシック" 18 1 4 0 0             1 @ParamStr[0] 0 0 1  0            0
+25: Calc y = y + GetProp("文字列入力ダイアログキャプション", 6) + 16
+27: Calc wd = GetProp("文字列入力ダイアログキャプション", 5)
+28: WhileInit i = 2
+28: While i < @ParamCount - 2 46
+29: Calc no = i - 2
+30: Calc StringToArray(@ParamStr[i], __ss, ",")
+31: Caption "プロンプト" ++ no "文字列入力ダイアログ土台"   y   1   "ＭＳ Ｐゴシック" 16 0 4 0 0             1 __ss[0] 0  1  0            0
+32: Calc Calc("__s = " ++ __ss[3])
+33: If GetArraySize(__ss) > 4
+34: Calc __imemd = __ss[4]
+35: Else
+36: Calc __imemd = 3
+37: BoxNew "エディット枠" ++ no "文字列入力ダイアログ土台"   y 2 + 120 2 + 16 + 2 16777215 1 12632256  1   0 0          1 0 1        0    0
+38: EditNew "エディット" ++ no "エディット枠" ++ no 1 2 120 16 16777215   "ＭＳ Ｐゴシック" 16 1 0 0 "ノベルシステム\メッセージボックス\文字列入力.lsc:キー押下" 0 __s 0  __imemd
+39: If GetProp("プロンプト" ++ no, 6) < GetProp("エディット枠" ++ no, 6)
+40: SetProp "プロンプト" ++ no 4 y + GetProp("エディット枠" ++ no, 6) - GetProp("プロンプト" ++ no, 6) / 2
+41: Else
+42: SetProp "エディット枠" ++ no 4 y + GetProp("プロンプト" ++ no, 6) - GetProp("エディット枠" ++ no, 6) / 2
+43: Calc edwd = Max(edwd, GetProp("プロンプト" ++ no, 5) + 4 + GetProp("エディット枠" ++ no, 5))
+44: Calc ____d_1 = __ss[1]
+45: Calc ____d_1 = __ss[2]
+46: Calc ____d_1 = __ss[3]
+47: Calc y = y + Max(GetProp("プロンプト" ++ no, 6), GetProp("エディット枠" ++ no, 6)) + 8
+48: WhileLoop i = i + 1 25
+48: If edwd > wd
+49: Calc wd = edwd
+50: Calc edwd = 0
+51: Else
+52: Calc edwd = wd - edwd / 2
+54: Calc y = y - 8 + 16
+55: If "" == ""
+56: Button "文字列入力ダイアログOK" "文字列入力ダイアログ土台" "ノベルシステム\画像\btn.gal"  y   1   "ＭＳ Ｐゴシック" 12 0 0 0 0  "ノベルシステム\メッセージボックス\文字列入力.lsc:ボタン押下"     1 "OK" 0 4 "ノベルシステム\画像\btn_hover.gal" "ノベルシステム\画像\btn_down.gal"  0 0 1  0           0    1
+57: Else
+58: Button "文字列入力ダイアログOK" "文字列入力ダイアログ土台" ""  y   1   "ＭＳ Ｐゴシック" 12 0 0 0 0  "ノベルシステム\メッセージボックス\文字列入力.lsc:ボタン押下"     1 "OK" 0 4 "" ""  0 0 1  0           0    1
+59: Calc wd = Max(wd, GetProp("文字列入力ダイアログOK", 5))
+60: If @ParamStr[1] == "1"
+61: If "" == ""
+62: Button "文字列入力ダイアログCANCEL" "文字列入力ダイアログ土台" "ノベルシステム\画像\btn.gal"  y   1   "ＭＳ Ｐゴシック" 12 0 0 0 0  "ノベルシステム\メッセージボックス\文字列入力.lsc:ボタン押下"     1 "キャンセル" 0 4 "ノベルシステム\画像\btn_hover.gal" "ノベルシステム\画像\btn_down.gal"  0 0 1  0           0    0
+63: Else
+64: Button "文字列入力ダイアログCANCEL" "文字列入力ダイアログ土台" ""  y   1   "ＭＳ Ｐゴシック" 12 0 0 0 0  "ノベルシステム\メッセージボックス\文字列入力.lsc:ボタン押下"     1 "キャンセル" 0 4 "" ""  0 0 1  0           0    0
+65: Calc wd = Max(wd, GetProp("文字列入力ダイアログOK", 5) + 8 + GetProp("文字列入力ダイアログCANCEL", 5))
+66: Calc y = y + GetProp("文字列入力ダイアログOK", 6)
+68: Calc wd = wd + 32
+69: Calc ht = y + 16
+70: If @ParamStr[@ParamCount - 2] == "L"
+71: Calc x = 0
+72: Elseif @ParamStr[@ParamCount - 2] == "C"
+73: Calc x = @ScrWidth - wd / 2
+74: Elseif @ParamStr[@ParamCount - 2] == "R"
+75: Calc x = @ScrWidth - wd
+76: Else
+77: Calc x = @ParamStr[@ParamCount - 2]
+78: If @ParamStr[@ParamCount - 1] == "T"
+79: Calc y = 0
+80: Elseif @ParamStr[@ParamCount - 1] == "C"
+81: Calc y = @ScrHeight - ht / 2
+82: Elseif @ParamStr[@ParamCount - 1] == "B"
+83: Calc y = @ScrHeight - ht
+84: Else
+85: Calc y = @ParamStr[@ParamCount - 1]
+86: If "" == ""
+87: ImgNew "文字列入力ダイアログ左上" "文字列入力ダイアログ土台" "ノベルシステム\画像\ダイアログ画像左上.gal" x y       0 0             1 0 1 0  0  0 0       0    0
+88: ImgNew "文字列入力ダイアログ右上" "文字列入力ダイアログ土台" "ノベルシステム\画像\ダイアログ画像右上.gal" x + wd - GetProp("文字列入力ダイアログ左上", 5) y       0 0             1 0 1 0  0  0 0       0    0
+89: ImgNew "文字列入力ダイアログ左下" "文字列入力ダイアログ土台" "ノベルシステム\画像\ダイアログ画像左下.gal" x y + ht - GetProp("文字列入力ダイアログ左下", 6)       0 0             1 0 1 0  0  0 0       0    0
+90: ImgNew "文字列入力ダイアログ右下" "文字列入力ダイアログ土台" "ノベルシステム\画像\ダイアログ画像右下.gal" x + wd - GetProp("文字列入力ダイアログ右下", 5) y + ht - GetProp("文字列入力ダイアログ右下", 6)       0 0             1 0 1 0  0  0 0       0    0
+91: TileNew "文字列入力ダイアログ上" "文字列入力ダイアログ土台" "ノベルシステム\画像\ダイアログ画像上.gal" x + GetProp("文字列入力ダイアログ左上", 5) y wd - GetProp("文字列入力ダイアログ左上", 5) - GetProp("文字列入力ダイアログ右上", 5) GetProp("文字列入力ダイアログ上", 91)    0          1 1     0 0         0    0
+92: TileNew "文字列入力ダイアログ下" "文字列入力ダイアログ土台" "ノベルシステム\画像\ダイアログ画像下.gal" x + GetProp("文字列入力ダイアログ左上", 5) y + ht - GetProp("文字列入力ダイアログ下", 91) wd - GetProp("文字列入力ダイアログ左上", 5) - GetProp("文字列入力ダイアログ右上", 5) GetProp("文字列入力ダイアログ下", 91)    0          1 1     0 0         0    0
+93: TileNew "文字列入力ダイアログ左" "文字列入力ダイアログ土台" "ノベルシステム\画像\ダイアログ画像左.gal" x y + GetProp("文字列入力ダイアログ左上", 6) GetProp("文字列入力ダイアログ左", 90) ht - GetProp("文字列入力ダイアログ左上", 6) - GetProp("文字列入力ダイアログ左下", 6)    0          1 1     0 0         0    0
+94: TileNew "文字列入力ダイアログ右" "文字列入力ダイアログ土台" "ノベルシステム\画像\ダイアログ画像右.gal" x + wd - GetProp("文字列入力ダイアログ右", 90) y + GetProp("文字列入力ダイアログ左上", 6) GetProp("文字列入力ダイアログ右", 90) ht - GetProp("文字列入力ダイアログ左上", 6) - GetProp("文字列入力ダイアログ左下", 6)    0          1 1     0 0         0    0
+95: TileNew "文字列入力ダイアログ背景" "文字列入力ダイアログ土台" "ノベルシステム\画像\ダイアログ画像背景.gal" x + GetProp("文字列入力ダイアログ左上", 5) y + GetProp("文字列入力ダイアログ左上", 6) wd - GetProp("文字列入力ダイアログ左上", 5) - GetProp("文字列入力ダイアログ右上", 5) ht - GetProp("文字列入力ダイアログ左上", 6) - GetProp("文字列入力ダイアログ左下", 6)    0          1 1     0 0         0    0
+96: Else
+97: ImgNew "文字列入力ダイアログ左上" "文字列入力ダイアログ土台" "" x y       0 0             1 0 1 0  0  0 0       0    0
+98: ImgNew "文字列入力ダイアログ右上" "文字列入力ダイアログ土台" "" x + wd - GetProp("文字列入力ダイアログ左上", 5) y       0 0             1 0 1 0  0  0 0       0    0
+99: ImgNew "文字列入力ダイアログ左下" "文字列入力ダイアログ土台" "" x y + ht - GetProp("文字列入力ダイアログ左下", 6)       0 0             1 0 1 0  0  0 0       0    0
+100: ImgNew "文字列入力ダイアログ右下" "文字列入力ダイアログ土台" "" x + wd - GetProp("文字列入力ダイアログ右下", 5) y + ht - GetProp("文字列入力ダイアログ右下", 6)       0 0             1 0 1 0  0  0 0       0    0
+101: TileNew "文字列入力ダイアログ上" "文字列入力ダイアログ土台" "" x + GetProp("文字列入力ダイアログ左上", 5) y wd - GetProp("文字列入力ダイアログ左上", 5) - GetProp("文字列入力ダイアログ右上", 5) GetProp("文字列入力ダイアログ上", 91)    0          1 1     0 0         0    0
+102: TileNew "文字列入力ダイアログ下" "文字列入力ダイアログ土台" "" x + GetProp("文字列入力ダイアログ左上", 5) y + ht - GetProp("文字列入力ダイアログ下", 91) wd - GetProp("文字列入力ダイアログ左上", 5) - GetProp("文字列入力ダイアログ右上", 5) GetProp("文字列入力ダイアログ下", 91)    0          1 1     0 0         0    0
+103: TileNew "文字列入力ダイアログ左" "文字列入力ダイアログ土台" "" x y + GetProp("文字列入力ダイアログ左上", 6) GetProp("文字列入力ダイアログ左", 90) ht - GetProp("文字列入力ダイアログ左上", 6) - GetProp("文字列入力ダイアログ左下", 6)    0          1 1     0 0         0    0
+104: TileNew "文字列入力ダイアログ右" "文字列入力ダイアログ土台" "" x + wd - GetProp("文字列入力ダイアログ右", 90) y + GetProp("文字列入力ダイアログ左上", 6) GetProp("文字列入力ダイアログ右", 90) ht - GetProp("文字列入力ダイアログ左上", 6) - GetProp("文字列入力ダイアログ左下", 6)    0          1 1     0 0         0    0
+105: TileNew "文字列入力ダイアログ背景" "文字列入力ダイアログ土台" "" x + GetProp("文字列入力ダイアログ左上", 5) y + GetProp("文字列入力ダイアログ左上", 6) wd - GetProp("文字列入力ダイアログ左上", 5) - GetProp("文字列入力ダイアログ右上", 5) ht - GetProp("文字列入力ダイアログ左上", 6) - GetProp("文字列入力ダイアログ左下", 6)    0          1 1     0 0         0    0
+107: SetProp "文字列入力ダイアログキャプション" 3 x + wd - GetProp("文字列入力ダイアログキャプション", 5) / 2
+108: SetProp "文字列入力ダイアログキャプション" 4 y + GetProp("文字列入力ダイアログキャプション", 4)
+109: WhileInit i = 2
+109: While i < @ParamCount - 2 112
+110: Calc no = i - 2
+111: SetProp "プロンプト" ++ no 3 x + 16 + edwd
+112: SetProp "プロンプト" ++ no 4 y + GetProp("プロンプト" ++ no, 4)
+113: SetProp "エディット枠" ++ no 3 x + wd - 16 - GetProp("エディット枠" ++ no, 5) - edwd
+114: SetProp "エディット枠" ++ no 4 y + GetProp("エディット枠" ++ no, 4)
+115: WhileLoop i = i + 1 105
+115: VarNew bwd 1 GetProp("文字列入力ダイアログOK", 5) 2
+116: If Exists("文字列入力ダイアログCANCEL")
+117: Calc bwd = bwd + 8 + GetProp("文字列入力ダイアログCANCEL", 5)
+118: SetProp "文字列入力ダイアログOK" 3 x + wd - bwd / 2
+119: SetProp "文字列入力ダイアログOK" 4 y + GetProp("文字列入力ダイアログOK", 4)
+120: SetProp "文字列入力ダイアログCANCEL" 3 GetProp("文字列入力ダイアログOK", 3) + GetProp("文字列入力ダイアログOK", 5) + 8
+121: SetProp "文字列入力ダイアログCANCEL" 4 y + GetProp("文字列入力ダイアログCANCEL", 4)
+122: SetProp "文字列入力ダイアログ土台" 47 1
+123: WhileInit i = 2
+123: While i < @ParamCount - 2 125
+124: Calc no = i - 2
+125: SetProp "エディット" ++ no 47 1
+126: WhileLoop i = i + 1 121
+126: Calc @ActiveCompo = "エディット0"
+191: If __ユーザーイベント != ""
+192: Wait Exists("文字列入力ダイアログ土台") 0 0
+193: Else
+194: WhileInit
+194: While Exists("文字列入力ダイアログ土台") 159
+195: If __ユーザーイベント != ""
+196: VarNew __saveignore 1 GetProp("メッセージボックス", 80) 2
+197: VarNew __saveignore2 1 GetProp("メッセージボックスコントロール", 80) 2
+198: SetProp "メッセージボックス" 80 1
+199: SetProp "メッセージボックス" 81 1
+200: SetProp "メッセージボックスコントロール" 80 1
+201: SetProp "選択メニュー" 27 1
+202: SetProp "選択メニュー" 80 1
+203: MesNew "メッセージボックス右クリック"    640 480              0  "ノベルシステム\メッセージボックス\イベント.lsc"         "ノベルシステム\メッセージボックス\右クリック時終了.lsc"  0 1 0                0    1
+204: Call ノベルシステム\プレビューメニュー\■選択実行.lsb:155  1
+205: If __ユーザーイベント == "rclick"
+209: Elseif __ユーザーイベント == "link"
+213: Elseif __ユーザーイベント == "mesctrl"
+217: Calc __ユーザーイベント = ""
+218: Call ノベルシステム\プレビューメニュー\■選択実行.lsb:200  1
+219: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+220: SetProp "選択メニュー" 27 0
+221: SetProp "選択メニュー" 80 im
+222: SetProp "メッセージボックス" 81 0
+223: SetProp "メッセージボックス" 80 __saveignore
+224: SetProp "メッセージボックスコントロール" 80 __saveignore2
+225: VarDel __saveignore
+226: VarDel __saveignore2
+227: ObjDel "メッセージボックス右クリック"
+228: Calc __メッセージ終了 = 0
+229: If シナリオジャンプ
+230: Calc シナリオジャンプ = 0
+235: WhileLoop  130
+235: Calc 選択インスタンス数 = 選択インスタンス数 - 1
+236: Exit 1
+237: Label ボタン押下
+238: Calc 入力OK = @Sender == "文字列入力ダイアログOK"
+239: Label ボタン押下処理部
+240: If 入力OK
+241: VarNew i 1  2
+242: VarNew __s 4  2
+243: WhileInit i = 0
+243: While i < GetArraySize(入力変数) 172
+244: Exit (入力最小[i] > 0 & JLength(GetProp("エディット" ++ i, 50)) < 入力最小[i])
+245: Exit (入力最大[i] > 0 & JLength(GetProp("エディット" ++ i, 50)) > 入力最大[i])
+246: WhileLoop i = i + 1 168
+246: WhileInit i = 0
+246: While i < GetArraySize(入力変数) 177
+247: Calc __s = 入力変数[i] ++ " = GetProp("エディット"++i," ++ 50 ++ ")"
+248: Calc Calc(__s)
+249: WhileLoop i = i + 1 173
+249: Label ボタン押下破棄部
+250: ObjDel "文字列入力ダイアログ土台"
+251: VarDel 入力OK
+252: VarDel 入力変数
+253: VarDel 入力最小
+254: VarDel 入力最大
+255: Exit 1
+256: Label キー押下
+257: If Int(@ParamStr[0]) == 13
+258: Calc 入力OK = 1
+259: Jump ノベルシステム\メッセージボックス\文字列入力.lsb:163 1
+260: Elseif (Int(@ParamStr[0]) == 27 & Exists("文字列入力ダイアログCANCEL"))
+261: Jump ノベルシステム\メッセージボックス\文字列入力.lsb:177 1
+262: Elseif Int(@ParamStr[0]) == 9
+263: VarNew __s 4  2
+264: Calc __s = "エディット" ++ Int(JCopy(@Sender, JLength("エディット") + 1, JLength(@Sender))) + 1
+265: If Exists(__s)
+266: Calc @ActiveCompo = __s
+267: Else
+268: Calc @ActiveCompo = "エディット0"

@@ -1,0 +1,6 @@
+# Direct LMScript command inventory for ノベルシステム/■シーン回想フラグ.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Calc 戻り値フラグ = 0
+1: Exit @ParamCount <= 0
+2: Calc 戻り値フラグ = IndexOfStr(ステータスシーン回想クリア, StrToIntDef("$" ++ @ParamStr[0], 0)) >= 0

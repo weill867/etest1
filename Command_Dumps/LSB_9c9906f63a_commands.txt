@@ -1,0 +1,86 @@
+# Direct LMScript command inventory for ノベルシステム/選択メニュー/■選択実行.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+8: VarNew align 1 1 2
+9: If GetArraySize(@ParamStr) >= 8
+10: Calc align = @ParamStr[7]
+11: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+12: Calc 選択インスタンス数 = 選択インスタンス数 + 1
+13: VarNew PrevIndex 1 選択インスタンス数 2
+14: VarNew __selstrx 4 @ParamStr[2] 0
+15: VarNew __selstry 4 @ParamStr[3] 0
+16: VarNew pri 1  2
+17: Call ノベルシステム\■関数.lsb:0 pri 1
+20: VarNew im 1  2
+21: If @ParamStr[1]
+22: Calc im = 0
+23: Else
+24: Calc im = 4
+25: Calc 選択値 = ""
+26: Calc 選択番号 = -1
+27: Calc 選択タイムアウト = 0
+29: If @ParamStr[5] != ""
+30: Sound "SEメニューホバー" @ParamStr[5]  1 StatusSEVolume 0    0 1
+31: If @ParamStr[6] != ""
+32: Sound "SEメニュー選択" @ParamStr[6]  1 StatusSEVolume 0    0 1
+34: If 0
+35: Menu "選択メニュー"    -1   255 pri + 1 "ＭＳ Ｐゴシック" 28  6 0  16758197  16777215 1 100          1 20 @ParamStr[0] 0 0 align "" "" "" "" "" "" "" "" "" 0 0 0 0 0 0   1 "ノベルシステム\選択メニュー\選択.lsc" @ParamStr[1] "ノベルシステム\選択メニュー\オープン前.lsc"    im    "ノベルシステム\選択メニュー\■選択実行.lsc:ホバー時"                1
+36: Else
+37: Menu "選択メニュー"    -1   255 pri + 1 "ＭＳ Ｐゴシック" 28  6 0  16758197  16777215 1 100          1 20 @ParamStr[0] 0 0 align "ノベルシステム\画像\menu_tl.gal" "ノベルシステム\画像\menu_tb.gal" "ノベルシステム\画像\menu_tr.gal" "ノベルシステム\画像\menu_lr.gal" "ノベルシステム\画像\menu_bg.gal" "ノベルシステム\画像\menu_lr.gal" "ノベルシステム\画像\menu_bl.gal" "ノベルシステム\画像\menu_tb.gal" "ノベルシステム\画像\menu_br.gal" 0 0 0 0 0 0   1 "ノベルシステム\選択メニュー\選択.lsc" @ParamStr[1] "ノベルシステム\選択メニュー\オープン前.lsc"    im    "ノベルシステム\選択メニュー\■選択実行.lsc:ホバー時"                1
+38: Calc 右クリックメニュー一時禁止 = 0
+40: If UpperCase(ExtractFileExt(@ParamStr[4])) == ".LCM"
+41: Cinema "選択用カウントダウン"  @ParamStr[4]   pri + 2   0  0         "ノベルシステム\選択メニュー\■選択実行.lsc:カウントダウン終了"  1 0 1        0 0    0    0
+42: Elseif Int(@ParamStr[4]) > 0
+43: Timer "選択用カウントダウン" @ParamStr[4] 0 "ノベルシステム\選択メニュー\■選択実行.lsc:カウントダウン終了" 1
+45: If __ユーザーイベント != ""
+46: Wait Exists("選択メニュー") 0 0
+47: Else
+48: WhileInit
+48: While Exists("選択メニュー") 64
+49: If __ユーザーイベント != ""
+50: VarNew __saveignore 1 GetProp("メッセージボックス", 80) 2
+51: VarNew __saveignore2 1 GetProp("メッセージボックスコントロール", 80) 2
+52: SetProp "メッセージボックス" 80 1
+53: SetProp "メッセージボックス" 81 1
+54: SetProp "メッセージボックスコントロール" 80 1
+55: SetProp "選択メニュー" 27 1
+56: SetProp "選択メニュー" 80 1
+57: MesNew "メッセージボックス右クリック"    640 480              0  "ノベルシステム\メッセージボックス\イベント.lsc"         "ノベルシステム\メッセージボックス\右クリック時終了.lsc"  0 1 0                0    1
+58: Call ノベルシステム\プレビューメニュー\■選択実行.lsb:155  1
+59: If __ユーザーイベント == "rclick"
+63: Elseif __ユーザーイベント == "link"
+67: Elseif __ユーザーイベント == "mesctrl"
+71: Calc __ユーザーイベント = ""
+72: Call ノベルシステム\プレビューメニュー\■選択実行.lsb:200  1
+73: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+74: SetProp "選択メニュー" 27 0
+75: SetProp "選択メニュー" 80 im
+76: SetProp "メッセージボックス" 81 0
+77: SetProp "メッセージボックス" 80 __saveignore
+78: SetProp "メッセージボックスコントロール" 80 __saveignore2
+79: VarDel __saveignore
+80: VarDel __saveignore2
+81: ObjDel "メッセージボックス右クリック"
+82: Calc __メッセージ終了 = 0
+83: If シナリオジャンプ
+84: Calc シナリオジャンプ = 0
+88: WhileLoop  35
+88: Wait GetProp("SEメニュー選択", 138) 0 0
+89: ObjDel "選択用カウントダウン"
+90: ObjDel "SEメニューホバー"
+91: ObjDel "SEメニュー選択"
+92: VarDel __selstrx
+93: VarDel __selstry
+95: Calc 選択インスタンス数 = 選択インスタンス数 - 1
+96: Calc 最終選択値 = 選択値
+97: Calc 最終選択番号 = 選択番号
+98: Calc 最終選択状態 = 選択状態
+99: Calc 最終選択タイムアウト = 選択タイムアウト
+100: Exit 1
+101: Label カウントダウン終了
+102: Calc 選択タイムアウト = 1
+103: MenuClose "選択メニュー"
+104: Exit 1
+105: Label ホバー時
+106: MediaPlay "SEメニューホバー"
+107: Exit 1

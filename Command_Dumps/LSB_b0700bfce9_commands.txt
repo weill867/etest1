@@ -1,0 +1,127 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/アイドル時.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Exit Exists("履歴用メッセージボックス")
+1: Exit Exists("メッセージボックス右クリック")
+2: Exit テキスト停止
+3: If (自動送り & Not(選択実行中))
+4: If (((((@LClick | @RClick) | @KeyClick[13]) | @KeyClick[32]) | (@KeyPush[17] & CTRLスキップON)) | @KeyClick[27])
+5: ObjDel "自動送りタイマー"
+6: Calc 自動送り = 0
+7: Calc 自動送りフラグ = 0
+8: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+9: If (既読メッセージスキップ & ((((@LClick | @RClick) | @KeyClick[13]) | @KeyClick[32]) | @KeyClick[27]))
+11: Calc メッセージスキップ = 0
+12: Calc 既読メッセージスキップ = 0
+13: Calc 既読スキップ使用済み = 1
+14: If Not(既読)
+15: SetProp メッセージボックス 82 StatusTextSpeed
+16: SetProp メッセージボックス 26 0
+17: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+18: Elseif (Exists("メッセージカーソル") | 選択実行中)
+20: VarNew S 4  2
+21: GetProp "メッセージカーソル" 151 S
+22: If (((@RClick | @KeyClick[27]) & Not(右クリックメニュー禁止)) & Not(右クリックメニュー一時禁止))
+23: If 0
+24: Calc __ユーザーイベント = "rclick"
+25: Exit 1
+27: ObjDel "自動送りタイマー"
+28: Calc 自動送り = 0
+29: Calc 自動送りフラグ = 0
+30: Calc メッセージスキップ = 0
+31: Calc 既読スキップ使用済み = 1
+32: Call ノベルシステム\システムメニュー\初期化.lsb:0  1
+33: Exit 1
+34: Elseif (@KeyClick[32] & @ActiveCompo == "")
+36: VarNew i 1  2
+37: VarNew ss 4  2
+38: VarNew selnm 4 "" 2
+39: VarNew selvis 3 0 2
+40: If Exists(メッセージボックス土台)
+41: Exit Not(GetProp(メッセージボックス土台, 47))
+42: SetProp メッセージボックス土台 47 0
+43: Else
+44: Exit Not(GetProp(@Sender, 47))
+45: SetProp メッセージボックス 47 0
+46: SetProp "テキスト顔" 47 0
+47: SetProp "名前ラベル" 47 0
+48: If Exists("選択メニュー")
+49: If GetProp("選択メニュー", 1) != ""
+50: GetProp "選択メニュー" 1 selnm
+51: Else
+52: Calc selnm = "選択メニュー"
+53: GetProp selnm 47 selvis
+54: SetProp selnm 47 0
+55: Calc ListCompo(ss)
+56: WhileInit i = 0
+56: While i < GetArraySize(ss) 59
+57: If (Not(IsDelimiter("#", ss[i], 1)) | Not(GetProp(ss[i], 47)))
+58: Calc ____d_1 = ""
+59: Else
+60: SetProp ss[i] 47 0
+61: WhileLoop i = i + 1 53
+61: Wait 1 1 0
+62: Wait ((Not(@KeyClick[32]) & Not(@LClick)) & Not(@RClick)) 0 0
+63: Wait ((@KeyPush[32] | @LPush) | @RPush) 0 0
+64: If Exists(メッセージボックス土台)
+65: SetProp メッセージボックス土台 47 1
+66: Else
+67: SetProp @Sender 47 1
+68: SetProp "テキスト顔" 47 1
+69: SetProp "名前ラベル" 47 1
+70: If selnm != ""
+71: SetProp selnm 47 selvis
+72: WhileInit i = 0
+72: While i < GetArraySize(ss) 75
+73: If ss[i] != ""
+74: SetProp ss[i] 47 1
+75: WhileLoop i = i + 1 71
+75: Elseif (Not(選択実行中) & ((((((1 & @KeyClick[256]) | @LClick) | @KeyClick[13]) | (@KeyPush[17] & CTRLスキップON)) | 既読メッセージスキップ) | 自動送りフラグ))
+76: ObjDel "メッセージカーソル"
+78: If 自動送り
+79: Calc メッセージスキップ = 0
+80: Calc 既読スキップ使用済み = 1
+81: If S == "一時停止"
+83: SetProp メッセージボックス 81 0
+84: If (Not(既読メッセージスキップ) & Not(自動送りフラグ))
+85: MediaPlay "SEテキスト一時停止音"
+86: If (既読メッセージスキップ | (@KeyPush[17] & CTRLスキップON))
+87: SetProp メッセージボックス 82 0
+88: SetProp メッセージボックス 26 0
+89: Else
+91: VarNew n 1  2
+92: GetProp メッセージボックス 44 n
+93: If Exists("VOICE")
+94: If Not(GetProp("VOICE", 29))
+95: MovieStop "VOICE" 50 1
+96: If Exists("VOICE2")
+97: If Not(GetProp("VOICE2", 29))
+98: MovieStop "VOICE2" 50 1
+99: If Not(既読メッセージスキップ)
+100: MediaPlay "SEテキストクリック音"
+101: If n < GetProp(メッセージボックス, 45) - 1
+102: SetProp メッセージボックス 44 n + 1
+103: Else
+104: TextClr メッセージボックス
+105: If (Not(既読メッセージスキップ) & Not((@KeyPush[17] & CTRLスキップON)))
+106: SetProp メッセージボックス 82 StatusTextSpeed
+107: SetProp メッセージボックス 26 0
+108: If (@KeyPush[17] & CTRLスキップON)
+109: Calc 既読スキップ使用済み = 1
+110: Calc 自動送りフラグ = 0
+111: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+112: Elseif ((@KeyClick[38] & @ActiveCompo == "") | (1 & @KeyClick[257]))
+113: If (GetHistoryCount(メッセージボックス名) > 0 & Not(選択実行中))
+114: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:196  1
+115: CallHist "履歴用メッセージボックス" 履歴インデックス GetProp("履歴用メッセージボックス", 6) 0 メッセージボックス名
+116: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+117: Else
+119: If ((((@LClick | @RClick) | @KeyClick[13]) | (@KeyPush[17] & CTRLスキップON)) | (1 & @KeyClick[256]))
+120: If (既読メッセージスキップ & Not((@KeyPush[17] & CTRLスキップON)))
+121: Calc メッセージスキップ = 0
+122: Calc 既読スキップ使用済み = 1
+123: SetProp メッセージボックス 82 StatusTextSpeed
+124: SetProp メッセージボックス 26 0
+125: Else
+126: SetProp メッセージボックス 82 0
+127: SetProp メッセージボックス 26 0

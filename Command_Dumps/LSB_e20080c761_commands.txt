@@ -1,0 +1,6 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/右クリック時.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Exit テキスト停止
+1: If 選択実行中
+3: Call ノベルシステム\システムメニュー\初期化.lsb:0  1

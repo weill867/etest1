@@ -1,0 +1,74 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/画面揺らし.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Exit Exists("画面揺らしモーションX0")
+1: VarNew i 1  2
+2: VarNew x 1  2
+3: VarNew y 1  2
+4: VarNew tp 1  2
+5: Calc 画面揺らしステップ = (画面揺らしステップ + 1 & 3)
+6: Calc x = Max(0, 画面揺らしX - 画面揺らし減衰X)
+7: Calc y = Max(0, 画面揺らしY - 画面揺らし減衰Y)
+8: If (x == 0 & y == 0)
+9: Call ノベルシステム\メッセージボックス\画面揺らし.lsb:50  1
+10: ObjDel @Sender
+11: Exit 1
+12: If (画面揺らしステップ & 1) == 0
+13: Calc tp = 1
+14: Else
+15: Calc tp = 2
+16: If 画面揺らしタイプ == "QUAKE"
+17: If (画面揺らしステップ & 1) == 0
+18: If Random(2) == 0
+19: Calc x = 0 - x
+20: If Random(2) == 0
+21: Calc y = 0 - y
+22: Else
+23: Calc x = 0
+24: Calc y = 0
+25: Elseif 画面揺らしタイプ == "WAVE"
+26: If 画面揺らしステップ == 1
+27: Calc x = 0 - x
+28: Calc y = 0 - y
+29: Elseif 画面揺らしステップ != 3
+30: Calc x = 0
+31: Calc y = 0
+32: Elseif 画面揺らしタイプ == "BOUND"
+33: If (画面揺らしステップ & 1) == 1
+34: Calc x = 0 - x
+35: Calc y = 0 - y
+36: Else
+37: If (画面揺らしステップ & 1) == 0
+38: Calc x = 0 - x
+39: Calc y = 0 - y
+40: WhileInit i = 0
+40: While i < GetArraySize(画面揺らしリスト) 49
+41: If 画面揺らしランダム
+42: PropMotion "画面揺らしモーションX" ++ i 画面揺らしリスト[i] 159 x * 51 + Random(50) / 100 画面揺らし周期 / 2 tp 0
+43: PropMotion "画面揺らしモーションY" ++ i 画面揺らしリスト[i] 160 y * 51 + Random(50) / 100 画面揺らし周期 / 2 tp 0
+44: Else
+45: PropMotion "画面揺らしモーションX" ++ i 画面揺らしリスト[i] 159 x 画面揺らし周期 / 2 tp 0
+46: PropMotion "画面揺らしモーションY" ++ i 画面揺らしリスト[i] 160 y 画面揺らし周期 / 2 tp 0
+47: WhileLoop i = i + 1 41
+47: Exit 1
+48: Label end
+49: Exit (GetArraySize(画面揺らしリスト) <= 1 & 画面揺らしリスト == "")
+50: VarNew i 1  2
+51: WhileInit i = 0
+51: While i < GetArraySize(画面揺らしリスト) 60
+52: ObjDel "画面揺らしモーションX" ++ i
+53: ObjDel "画面揺らしモーションY" ++ i
+54: SetProp 画面揺らしリスト[i] 159 0
+55: SetProp 画面揺らしリスト[i] 160 0
+56: WhileLoop i = i + 1 54
+56: ObjDel "画面揺らしタイマー"
+57: Calc 画面揺らしリスト = ""
+58: Exit 1
+59: Label stoptimer
+60: If Exists("画面揺らしモーションX0")
+61: VarNew tm 1 @TickCount - GetProp(@Sender, 151) 0
+62: Calc 画面揺らし減衰Y = Min(tm * 画面揺らしY / 画面揺らし時間, 画面揺らしY)
+63: Calc 画面揺らし減衰X = Min(tm * 画面揺らしX / 画面揺らし時間, 画面揺らしX)
+64: Else
+65: Call ノベルシステム\メッセージボックス\画面揺らし.lsb:50  1
+66: ObjDel @Sender

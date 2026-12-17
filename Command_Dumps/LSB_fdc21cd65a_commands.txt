@@ -1,0 +1,25 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/オプションメニュー作成.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: VarNew S 4 "" 2
+2: VarNew val 4  2
+3: VarNew i 1  2
+4: WhileInit i = 0
+4: While i < GetArraySize(システムメニュー項目名) 9
+5: Calc val = システムメニュー項目値[i]
+6: If (Pos("オプション_", val) > 0 & Pos("オプション_音量調節_", val) <= 0)
+7: Calc S = AddDelimiter("\r\n", S) ++ システムメニュー項目名[i]
+27: WhileLoop i = i + 1 4
+27: VarNew chk 4 "ノベルシステム\画像\メニューチェック.gal" 2
+28: If "" != ""
+29: Calc chk = ""
+30: Menu @ParamStr[0] @ParamStr[1] 145 73 -1     "ＭＳ Ｐゴシック" 24 0 18 16777215 0 16777088 0  1           1 10 S   0                 chk 0 "ノベルシステム\システムメニュー\オプション選択時.lsc" 1 "ノベルシステム\■オプションメニュー.lsc:開く前"   "ノベルシステム\システムメニュー\オプションクローズ時.lsc" 0  "ノベルシステム\画像\hand.cur"            0 1 0    1    1 0 0 0
+37: Calc i = IndexOfStr(システムメニュー項目値, "オプション_読んだ文章を自動的に飛ばす")
+38: If (i >= 0 & StatusSkipRead)
+39: Calc SetCheck(@ParamStr[0], IndexOfMenu(@ParamStr[0], システムメニュー項目名[i]), 1)
+40: Calc i = IndexOfStr(システムメニュー項目値, "オプション_サウンドを再生する")
+41: If i >= 0
+42: Calc SetCheck(@ParamStr[0], IndexOfMenu(@ParamStr[0], システムメニュー項目名[i]), StatusSoundON)
+43: Calc i = IndexOfStr(システムメニュー項目値, "オプション_フルスクリーン")
+44: If i >= 0
+45: Calc SetCheck(@ParamStr[0], IndexOfMenu(@ParamStr[0], システムメニュー項目名[i]), @FullScr)

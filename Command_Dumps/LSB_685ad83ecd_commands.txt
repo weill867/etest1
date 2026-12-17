@@ -1,0 +1,37 @@
+# Direct LMScript command inventory for ノベルシステム/■オプション_自動送り時間.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: VarNew x 1  2
+2: VarNew y 1  2
+3: VarNew pri 1  2
+4: Call ノベルシステム\■関数.lsb:0 pri 1
+5: BoxNew "メニュー背景"   0 0 @ScrWidth @ScrHeight -1    pri + 1   0 0     "ノベルシステム\■シナリオ回想.lsc:右ボタンダウン"     1 0 0        0    0
+6: If "" == ""
+7: BoxNew "待ち時間背景" "メニュー背景"    280 50 4194304 1 16777215  GetProp("システムオプションメニュー", 12) + 1   0 0          1 0 1        0    0
+8: Else
+9: ImgNew "待ち時間背景" "メニュー背景" ""     GetProp("システムオプションメニュー", 12) + 1    0 0             1 0 1             0    0
+10: If @ParamCount >= 1
+11: Calc x = @ParamStr[0]
+12: Else
+13: Calc x = Max(4, Min(@ScrWidth - GetProp("待ち時間背景", 5) - 4, @MouseX))
+14: If @ParamCount >= 2
+15: Calc y = @ParamStr[1]
+16: Else
+17: Calc y = Max(4, Min(@ScrHeight - GetProp("待ち時間背景", 6) - 4, @MouseY))
+18: SetProp "待ち時間背景" 3 x
+19: SetProp "待ち時間背景" 4 y
+20: If "" == ""
+21: SliderNew "スライダー待ち時間" "待ち時間背景" "ノベルシステム\画像\スライダー・バー.gal" 16 16     0 "ノベルシステム\システムメニュー\オプション待ち時間スライダー変化時.lsc"     "ノベルシステム\システムメニュー\右クリック時.lsc"    1 0 1        "ノベルシステム\画像\スライダー・つまみ.gal" "ノベルシステム\画像\スライダー・ボタン.gal" 0 10 StatusAutoTextWait / 1000 0 1   "ノベルシステム\システムメニュー\スライダー・キー押下.lsc"   1
+22: Else
+23: SliderNew "スライダー待ち時間" "待ち時間背景" "" 0 0     0 "ノベルシステム\システムメニュー\オプション待ち時間スライダー変化時.lsc"     "ノベルシステム\システムメニュー\右クリック時.lsc"    1 0 1        "" "" 0 10 StatusAutoTextWait / 1000 0 1   "ノベルシステム\システムメニュー\スライダー・キー押下.lsc"   1    0
+24: Caption "ラベル待ち時間値" "待ち時間背景"  GetProp("スライダー待ち時間", 3) + GetProp("スライダー待ち時間", 5) + 4 GetProp("スライダー待ち時間", 4) + GetProp("スライダー待ち時間", 6) - 24 / 2      "ＭＳ ゴシック" 24 1  16777215 1 0 0           1 "10秒" 0 0 1  0        0    0
+25: If "" == ""
+26: If "" == ""
+27: SetProp "待ち時間背景" 5 GetProp("ラベル待ち時間値", 3) + GetProp("ラベル待ち時間値", 5) + 16
+28: Else
+29: SetProp "待ち時間背景" 5 GetProp("ラベル待ち時間値", 3) + GetProp("ラベル待ち時間値", 5) + 0
+30: SetProp "待ち時間背景" 6 0 + GetProp("スライダー待ち時間", 6)
+31: SetProp "ラベル待ち時間値" 50 StatusAutoTextWait / 1000 ++ "秒"
+32: Calc @ActiveCompo = "スライダー待ち時間"
+33: Wait Exists("待ち時間背景") 0 0
+34: ObjDel "メニュー背景"

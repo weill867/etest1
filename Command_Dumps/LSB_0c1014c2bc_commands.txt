@@ -1,0 +1,6 @@
+# Direct LMScript command inventory for ノベルシステム/■オプション_既読スキップ設定.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: If @ParamCount > 0
+2: Calc StatusSkipRead = @ParamStr[0]
+3: Calc 既読スキップ使用済み = 0

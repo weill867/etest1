@@ -1,0 +1,10 @@
+# Direct LMScript command inventory for ノベルシステム/CGモード/■フラグON.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: If IndexOfStr(CGモードリスト, @ParamStr[0], 0) >= 0
+2: If IndexOfStr(ステータスCGモードクリア, @ParamStr[0], 0) < 0
+3: If ステータスCGモードクリア[0] == ""
+4: Calc ____d_1 = @ParamStr[0]
+5: Else
+6: Calc SetArray(ステータスCGモードクリア, GetArraySize(ステータスCGモードクリア) + 1)
+7: Calc ____d_2 = @ParamStr[0]

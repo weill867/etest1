@@ -1,0 +1,19 @@
+# Direct LMScript command inventory for ノベルシステム/選択メニュー/オープン前.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: If __selstrx == "L"
+1: SetProp "選択メニュー" 3 0
+2: Elseif __selstrx == "C"
+3: SetProp "選択メニュー" 3 @ScrWidth - GetProp("選択メニュー", 5) / 2
+4: Elseif __selstrx == "R"
+5: SetProp "選択メニュー" 3 @ScrWidth - GetProp("選択メニュー", 5)
+6: Else
+7: SetProp "選択メニュー" 3 __selstrx
+8: If __selstry == "T"
+9: SetProp "選択メニュー" 4 0
+10: Elseif __selstry == "C"
+11: SetProp "選択メニュー" 4 @ScrHeight - GetProp("選択メニュー", 91) / 2
+12: Elseif __selstry == "B"
+13: SetProp "選択メニュー" 4 @ScrHeight - GetProp("選択メニュー", 91)
+14: Else
+15: SetProp "選択メニュー" 4 __selstry

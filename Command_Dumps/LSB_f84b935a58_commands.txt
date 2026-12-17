@@ -1,0 +1,61 @@
+# Direct LMScript command inventory for ノベルシステム/CGモード/■開始.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: VarNew mesbox 4 メッセージボックス 2
+1: VarNew メッセージボックス表画面 3 0 2
+2: VarNew メッセージボックス可視 3  2
+3: If Exists(メッセージボックス土台)
+4: Calc mesbox = メッセージボックス土台
+5: If InPrimary(mesbox)
+6: SetProp mesbox 1 ""
+7: Calc メッセージボックス表画面 = 1
+8: GetProp mesbox 47 メッセージボックス可視
+9: SaveCabinet "ＣＧキャビネット" 0 メッセージボックス メッセージボックス土台
+10: VarNew s 4  2
+11: VarNew CGモード表示番号 1 0 0
+12: VarNew CGモード終了 1 0 0
+13: If FileExists("グラフィック\メッセージボックス等\cgbg.gal")
+14: Calc s = UpperCase(ExtractFileExt("グラフィック\メッセージボックス等\cgbg.gal"))
+15: If (s == ".GAL" | s == ".LMT")
+16: ImgNew "CGモード背景" "" "グラフィック\メッセージボックス等\cgbg.gal" 0 0       0 0             1 0 1 0  0  0 0       0    0
+17: Else
+18: Cinema "CGモード背景" "" "グラフィック\メッセージボックス等\cgbg.gal" 0 0    0  1           1 0 1        0 1    0
+19: If FileExists("グラフィック\メッセージボックス等\cgボタン.lpm")
+20: PrevMenuNew "CGモードメニュー" "" "グラフィック\メッセージボックス等\cgボタン.lpm" 0 0 50   0 "ノベルシステム\CGモード\メニュー処理.lsc" 1 0  0 4         0    0
+22: VarNew perc 1 0 2
+23: VarNew i 1  2
+24: If "" != ""
+25: VarNew num 1 49 2
+26: Calc num = GetArraySize(CGモードリスト) + num - 1 / num
+27: Calc s = "1"
+28: WhileInit
+28: While Length(s) < Length(num) 31
+29: Calc s = " " ++ s
+30: WhileLoop  28
+30: CGCaption "ページキャプション" "" "" 1090 640  100    0         1 s 0 1        "0123456789" GetProp("ページキャプション", 90) / 10 GetProp("ページキャプション", 91) 0    0
+32: If "グラフィック\メッセージボックス等2\num.gal" != ""
+33: WhileInit i = 0
+33: While i < GetArraySize(ステータスCGモードクリア) 38
+34: If ステータスCGモードクリア[i] != ""
+35: Calc perc = perc + 1
+36: WhileLoop i = i + 1 34
+36: Calc s = perc * 100 / GetArraySize(CGモードリスト)
+37: WhileInit
+37: While Length(s) < 3 43
+38: Calc s = " " ++ s
+39: WhileLoop  40
+39: CGCaption "パーセントキャプション" "" "グラフィック\メッセージボックス等2\num.gal" 260 692  100    0         1 s 0 1        "0123456789" GetProp("パーセントキャプション", 90) / 10 GetProp("パーセントキャプション", 91) 0    0
+41: Call ノベルシステム\■関数.lsb:37  1 "サウンド\BGM\回想モード.ogg"
+42: Flip 1 500 0 1  1  0 0
+43: Call ノベルシステム\CGモード\サムネイル準備.lsb:0  1
+44: Wait (Not(CGモード終了) & Not(@RClick)) 0 0
+45: Calc CGモード終了 = 1
+46: MovieStop "BGM" 1000 0 0
+47: Flip 1 500 0 1  1  0 0
+48: VarDel CGモード表示番号
+49: VarDel CGモード終了
+50: VarDel CGモード表示中
+51: LoadCabinet "ＣＧキャビネット" 1
+52: If メッセージボックス表画面
+53: SetProp mesbox 1 ""
+54: SetProp mesbox 47 メッセージボックス可視

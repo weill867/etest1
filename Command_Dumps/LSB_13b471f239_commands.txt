@@ -1,0 +1,89 @@
+# Direct LMScript command inventory for ノベルシステム/シナリオ回想/初期化.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: SetProp "システムメニュー" 47 0
+1: VarNew dx 1 @ScrWidth - 4 + 履歴用ボックス幅 + 16 + 4 / 2 2
+2: VarNew dy 1 @ScrHeight - 4 + 履歴用ボックス高さ + 4 / 2 2
+3: VarNew __y 1  2
+4: VarNew __fontname 4  2
+5: BoxNew "履歴用シネマ" "メニュー背景"      -1       0 0          1 0 1        0    0
+7: VarNew s 4  2
+8: Calc SetArray(s, 9)
+9: If 0
+10: Calc ____d_0 = ""
+11: Calc ____d_0 = ""
+12: Calc ____d_0 = ""
+13: Calc ____d_0 = ""
+14: Calc ____d_0 = ""
+15: Calc ____d_0 = ""
+16: Calc ____d_0 = ""
+17: Calc ____d_0 = ""
+18: Calc ____d_0 = ""
+19: Else
+20: Calc ____d_1 = "ノベルシステム\画像\履歴ボックス左上.gal"
+21: Calc ____d_1 = "ノベルシステム\画像\履歴ボックス上.gal"
+22: Calc ____d_1 = "ノベルシステム\画像\履歴ボックス右上.gal"
+23: Calc ____d_1 = "ノベルシステム\画像\履歴ボックス左.gal"
+24: Calc ____d_0 = 16744576
+25: Calc ____d_1 = "ノベルシステム\画像\履歴ボックス右.gal"
+26: Calc ____d_1 = "ノベルシステム\画像\履歴ボックス左下.gal"
+27: Calc ____d_1 = "ノベルシステム\画像\履歴ボックス下.gal"
+28: Calc ____d_1 = "ノベルシステム\画像\履歴ボックス右下.gal"
+30: VarNew sc 4  2
+31: Calc SetArray(sc, 3)
+32: If 0
+33: Calc ____d_0 = ""
+34: Calc ____d_0 = ""
+35: Calc ____d_0 = ""
+36: Else
+37: Calc ____d_1 = "ノベルシステム\画像\履歴スクロールバー.gal"
+38: Calc ____d_1 = "ノベルシステム\画像\履歴スクロールつまみ.gal"
+39: Calc ____d_1 = "ノベルシステム\画像\履歴スクロール矢印.gal"
+41: ImgNew "tmp" "" s[0]         0 0             1 0 1 0  0  0 0       0    0
+42: ImgNew "tmp2" "" sc[2]         0 0             1 0 1 0  0  0 0       0    0
+43: ScrollbarNew "履歴用スクロールバー" "履歴用シネマ" sc[0] GetProp("tmp", 5) + 履歴用ボックス幅 GetProp("tmp", 6)     0 "ノベルシステム\シナリオ回想\初期化.lsc:履歴呼び出し"         1 0 0   "ノベルシステム\シナリオ回想\初期化.lsc:アイドル時"     sc[1] sc[2] 0 @HistoryCount - 履歴用ボックス高さ @HistoryCount - 履歴用ボックス高さ 1 履歴用フォントサイズ + 履歴用行間 履歴用ボックス高さ / 2   "ノベルシステム\シナリオ回想\初期化.lsc:キーダウン"   1    履歴用ボックス高さ - GetProp("tmp2", 6) * 2
+44: ObjDel "tmp"
+45: ObjDel "tmp2"
+47: ImgNew "履歴用枠左上" "履歴用シネマ" s[0] 0 0       0 0             1 0 1 0  0  0 0       0    0
+48: TileNew "履歴用枠上" "履歴用シネマ" s[1] GetProp("履歴用枠左上", 5) 0 履歴用ボックス幅 + GetProp("履歴用スクロールバー", 5) GetProp("履歴用枠左上", 6)    0          1 1     0 0         0    0
+49: ImgNew "履歴用枠右上" "履歴用シネマ" s[2] GetProp("履歴用枠左上", 5) + 履歴用ボックス幅 + GetProp("履歴用スクロールバー", 5) 0       0 0             1 0 1 0  0  0 0       0    0
+51: TileNew "履歴用枠左" "履歴用シネマ" s[3] 0 GetProp("履歴用枠左上", 6) GetProp("履歴用枠左上", 5) 履歴用ボックス高さ    0          1 1     0 0         0    0
+52: TileNew "履歴用枠右" "履歴用シネマ" s[5] GetProp("履歴用枠左上", 5) + 履歴用ボックス幅 + GetProp("履歴用スクロールバー", 5) GetProp("履歴用枠左上", 6) GetProp("履歴用枠右上", 5) 履歴用ボックス高さ    0          1 1     0 0         0    0
+54: ImgNew "履歴用枠左下" "履歴用シネマ" s[6] 0 GetProp("履歴用枠左上", 6) + 履歴用ボックス高さ       0 0             1 0 1 0  0  0 0       0    0
+55: TileNew "履歴用枠下" "履歴用シネマ" s[7] GetProp("履歴用枠左下", 5) GetProp("履歴用枠左上", 6) + 履歴用ボックス高さ 履歴用ボックス幅 + GetProp("履歴用スクロールバー", 5) GetProp("履歴用枠左下", 6)    0          1 1     0 0         0    0
+56: ImgNew "履歴用枠右下" "履歴用シネマ" s[8] GetProp("履歴用枠左下", 5) + 履歴用ボックス幅 + GetProp("履歴用スクロールバー", 5) GetProp("履歴用枠左上", 6) + 履歴用ボックス高さ       0 0             1 0 1 0  0  0 0       0    0
+58: If 0
+59: TileNew "履歴用背景" "履歴用シネマ" s[4] GetProp("履歴用枠左上", 5) GetProp("履歴用枠左上", 6) 履歴用ボックス幅 + GetProp("履歴用スクロールバー", 5) 履歴用ボックス高さ   -1 0          1 1               0    0
+60: Else
+61: BoxNew "履歴用背景" "履歴用シネマ"  GetProp("履歴用枠左上", 5) GetProp("履歴用枠左上", 6) 履歴用ボックス幅 + GetProp("履歴用スクロールバー", 5) 履歴用ボックス高さ s[4]    -1   0 0          1 0 1        0    0
+63: If 1
+64: Calc __fontname = StatusFontName
+65: Else
+66: Calc __fontname = ""
+67: MesNew "履歴用メッセージボックス" "履歴用背景" 8 0 履歴用ボックス幅 - 16 履歴用ボックス高さ     __fontname 履歴用フォントサイズ 履歴用行間 履歴用フォント色 履歴用フォントリンク色 履歴用フォント縁色  履歴用アンチエイリアス  0             1 1 0 -1         履歴用フォント影色 履歴用フォント縁 履歴用フォント影    0
+68: SetProp "履歴用シネマ" 3 @ScrWidth - GetProp("履歴用枠左上", 5) + 履歴用ボックス幅 + GetProp("履歴用スクロールバー", 5) + GetProp("履歴用枠右上", 5) / 2
+69: If Exists("タイトル背景")
+70: Calc __y = 16
+71: Else
+72: Calc __y = 0
+73: SetProp "履歴用シネマ" 4 __y + @ScrHeight - __y - GetProp("履歴用枠左上", 6) + 履歴用ボックス高さ + GetProp("履歴用枠左下", 6) / 2
+74: SetProp "履歴用シネマ" 5 GetProp("履歴用枠左上", 5) + 履歴用ボックス幅 + GetProp("履歴用スクロールバー", 5) + GetProp("履歴用枠右上", 5)
+75: SetProp "履歴用シネマ" 6 GetProp("履歴用枠左上", 6) + 履歴用ボックス高さ + GetProp("履歴用枠左下", 6)
+76: CallHist "履歴用メッセージボックス" @HistoryCount - GetProp("履歴用メッセージボックス", 6) GetProp("履歴用メッセージボックス", 6) 0
+77: Exit 1
+78: Label 履歴呼び出し
+79: CallHist "履歴用メッセージボックス" @ParamStr[0] GetProp("履歴用メッセージボックス", 6) 0
+80: Exit 1
+81: Label キーダウン
+82: If @KeyClick[27]
+83: ObjDel "履歴用シネマ"
+84: SetProp "システムメニュー" 47 1
+85: SetProp "タイトルラベル" 50 "システム画面"
+86: Exit 1
+87: Label アイドル時
+88: If @WheelUp
+89: SetProp "履歴用スクロールバー" 125 GetProp("履歴用スクロールバー", 125) - 履歴用フォントサイズ * 3
+90: CallHist "履歴用メッセージボックス" GetProp("履歴用スクロールバー", 125) GetProp("履歴用メッセージボックス", 6) 0
+91: Elseif @WheelDown
+92: SetProp "履歴用スクロールバー" 125 GetProp("履歴用スクロールバー", 125) + 履歴用フォントサイズ * 3
+93: CallHist "履歴用メッセージボックス" GetProp("履歴用スクロールバー", 125) GetProp("履歴用メッセージボックス", 6) 0

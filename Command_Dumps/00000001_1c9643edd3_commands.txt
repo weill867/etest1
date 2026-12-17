@@ -1,0 +1,335 @@
+# Direct LMScript command inventory for 00000001.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: If Not(VarExists("第一END分岐フラグ"))
+1: VarNew 第一END分岐フラグ 3 0 1
+2: Jump 00000001.lsb:6 1
+3: Label 変数削除
+4: VarDel 第一END分岐フラグ
+5: Exit 1
+6: Label 00000002
+7: Jump 00000001.lsb:119 1
+8: Wait 1 0 0
+9: Label 00000003
+10: Calc __メッセージ終了 = 0
+11: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F8274910> "メッセージボックス" 1 0 0
+12: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+13: Jump 00000001.lsb:63 回想番号 >= 0
+14: Jump 00000001.lsb:270 1
+15: Wait 1 0 0
+16: Label 00000005
+17: Calc __メッセージ終了 = 0
+18: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F8274F50> "メッセージボックス" 1 0 0
+19: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+20: Jump 00000001.lsb:63 回想番号 >= 0
+21: Jump 00000001.lsb:95 1
+22: Wait 1 0 0
+23: Label 00000006
+24: Calc __メッセージ終了 = 0
+25: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F13D68B0> "メッセージボックス" 1 0 0
+26: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+27: Jump 00000001.lsb:63 回想番号 >= 0
+28: Jump 00000001.lsb:99 1
+29: Wait 1 0 0
+30: Label 00000007
+31: Calc __メッセージ終了 = 0
+32: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F13D6D70> "メッセージボックス" 1 0 0
+33: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+34: Jump 00000001.lsb:103 1
+35: Wait 1 0 0
+36: Label 00000008
+37: Calc __メッセージ終了 = 0
+38: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F8270710> "メッセージボックス" 1 0 0
+39: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+40: Jump 00000001.lsb:63 回想番号 >= 0
+41: Jump 00000001.lsb:107 1
+42: Wait 1 0 0
+43: Label 00000009
+44: Calc __メッセージ終了 = 0
+45: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294FEC98490> "メッセージボックス" 1 0 0
+46: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+47: Jump 00000001.lsb:63 回想番号 >= 0
+48: Jump 00000001.lsb:162 1
+49: Wait 1 0 0
+50: Label 0000000A
+51: Calc __メッセージ終了 = 0
+52: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294FEC988D0> "メッセージボックス" 1 0 0
+53: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+54: Jump 00000001.lsb:63 回想番号 >= 0
+55: Jump 00000001.lsb:111 1
+56: Wait 1 0 0
+57: Label 0000000B
+58: Exit 1
+59: Label 00000014
+60: Call ノベルシステム\CGモード\■開始.lsb:0  1
+61: Jump 00000001.lsb:143 1
+62: Wait 1 0 0
+63: Label 00000015
+64: Call ノベルシステム\シーン回想\■開始.lsb:0  1
+65: Jump 00000001.lsb:143 1
+66: Wait 1 0 0
+67: Label 00000016
+68: Call ノベルシステム\シーン回想\■フラグON.lsb:0  1 23
+69: Jump 00000001.lsb:16 1
+70: Wait 1 0 0
+71: Label 00000017
+72: Jump 00000001.lsb:9 1
+73: Wait 1 0 0
+74: Label 00000018
+75: Jump 00000001.lsb:16 1
+76: Wait 1 0 0
+77: Label 00000019
+78: Jump 00000001.lsb:23 1
+79: Wait 1 0 0
+80: Label 0000001A
+81: Jump 00000001.lsb:30 1
+82: Wait 1 0 0
+83: Label 0000001B
+84: Jump 00000001.lsb:36 1
+85: Wait 1 0 0
+86: Label 0000001C
+87: Jump 00000001.lsb:43 1
+88: Wait 1 0 0
+89: Label 0000001D
+90: Jump 00000001.lsb:50 1
+91: Wait 1 0 0
+92: Label 0000001E
+93: Jump 00000001.lsb:155 1
+94: Wait 1 0 0
+95: Label 00000021
+96: Call ノベルシステム\シーン回想\■フラグON.lsb:0  1 24
+97: Jump 00000001.lsb:23 1
+98: Wait 1 0 0
+99: Label 00000022
+100: Call ノベルシステム\シーン回想\■フラグON.lsb:0  1 25
+101: Jump 00000001.lsb:30 1
+102: Wait 1 0 0
+103: Label 00000024
+104: Call ノベルシステム\シーン回想\■フラグON.lsb:0  1 26
+105: Jump 00000001.lsb:36 1
+106: Wait 1 0 0
+107: Label 00000026
+108: Call ノベルシステム\シーン回想\■フラグON.lsb:0  1 27
+109: Jump 00000001.lsb:43 1
+110: Wait 1 0 0
+111: Label 00000028
+112: Call ノベルシステム\シーン回想\■フラグON.lsb:0  1 29
+113: Jump 00000001.lsb:155 1
+114: Wait 1 0 0
+115: Label 00000029
+116: Call ノベルシステム\■ロード.lsb:0  1
+117: Jump 00000001.lsb:125 1
+118: Wait 1 0 0
+119: Label 0000002A
+120: Calc __メッセージ終了 = 0
+121: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F634A750> "メッセージボックス" 1 0 0
+122: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+123: Jump 00000001.lsb:143 1
+124: Wait 1 0 0
+125: Label 0000002B
+126: Wait (GetProp("メッセージボックス", 138) & Not(選択実行中)) 0 0
+127: Calc 選択実行中 = 1
+128: VarNew _tmp 4  2
+129: VarNew _tmp2 4  2
+130: VarNew _tmp3 4  2
+131: Call ノベルシステム\プレビューメニュー\■選択実行.lsb:0  1 "" "グラフィック\メッセージボックス等\タイトルメニュー.lpm" 50 500 "サウンド\SE\po.ogg" "サウンド\SE\tm2_switch002.wav" 0 _tmp _tmp2 0 _tmp3
+132: Calc 選択実行中 = 0
+133: ObjDel "VOICE"
+134: VarDel _tmp
+135: VarDel _tmp2
+136: VarDel _tmp3
+137: Jump 00000001.lsb:9 選択値 == "01"
+138: Jump 00000001.lsb:115 選択値 == "ロード"
+139: Jump 00000001.lsb:63 選択値 == "回想"
+140: Jump 00000001.lsb:59 選択値 == "CGモード"
+141: Jump 00000001.lsb:326 選択値 == "クレジット"
+142: Wait 1 0 0
+143: Label 0000002C
+144: Calc __メッセージ終了 = 0
+145: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F634AB50> "メッセージボックス" 1 0 0
+146: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+147: Jump 00000001.lsb:125 1
+148: Wait 1 0 0
+149: Label 00000030
+150: Calc __メッセージ終了 = 0
+151: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F7F4A7B0> "メッセージボックス" 1 0 0
+152: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+153: Jump 00000001.lsb:119 1
+154: Wait 1 0 0
+155: Label 00000035
+156: Calc __メッセージ終了 = 0
+157: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F7F4A990> "メッセージボックス" 1 0 0
+158: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+159: Jump 00000001.lsb:63 回想番号 >= 0
+160: Jump 00000001.lsb:166 1
+161: Wait 1 0 0
+162: Label 0000003F
+163: Call ノベルシステム\シーン回想\■フラグON.lsb:0  1 28
+164: Jump 00000001.lsb:50 1
+165: Wait 1 0 0
+166: Label 0000004E
+167: Call ノベルシステム\シーン回想\■フラグON.lsb:0  1 30
+168: Jump 00000001.lsb:225 1
+169: Wait 1 0 0
+170: Label 0000006E
+171: Calc __メッセージ終了 = 0
+172: TextIns <livemaker.lsb.novel.TpWord object at 0x0000029486B10D70> "メッセージボックス" 1 0 0
+173: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+174: Wait 1 0 0
+175: Label 00000079
+176: Wait (GetProp("メッセージボックス", 138) & Not(選択実行中)) 0 0
+177: Calc 選択実行中 = 1
+178: VarNew _tmp 4  2
+179: VarNew _tmp2 4  2
+180: VarNew _tmp3 4  2
+181: Call ノベルシステム\プレビューメニュー\■選択実行.lsb:0  1 "" "グラフィック\ske\sb1.lpm" 500 500 "" "" 0 _tmp _tmp2 0 _tmp3
+182: Calc 選択実行中 = 0
+183: ObjDel "VOICE"
+184: VarDel _tmp
+185: VarDel _tmp2
+186: VarDel _tmp3
+187: Wait 1 0 0
+188: Label 00000093
+189: Calc __メッセージ終了 = 0
+190: TextIns <livemaker.lsb.novel.TpWord object at 0x0000029486C58F30> "メッセージボックス" 1 0 0
+191: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+192: Wait 1 0 0
+193: Label 000000B8
+194: Jump 00000001.lsb:149 1
+195: Wait 1 0 0
+196: Label 000000B9
+197: Calc __メッセージ終了 = 0
+198: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F8262750> "メッセージボックス" 1 0 0
+199: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+200: Jump 00000001.lsb:193 1
+201: Wait 1 0 0
+202: Label 000000BA
+203: Calc __メッセージ終了 = 0
+204: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F7711CD0> "メッセージボックス" 1 0 0
+205: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+206: Jump 00000001.lsb:222 1
+207: Wait 1 0 0
+208: Label 000000BB
+209: Calc __メッセージ終了 = 0
+210: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F7711E50> "メッセージボックス" 1 0 0
+211: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+212: Call メッセージボックス作成.lsb:0  1 "(標準)"
+213: Calc __メッセージ終了 = 0
+214: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F6B173E0> "メッセージボックス" 1 0 0
+215: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+216: Wait 1 0 0
+217: Label 000000BC
+218: Calc __メッセージ終了 = 0
+219: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F6B176A0> "メッセージボックス" 1 0 0
+220: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+221: Wait 1 0 0
+222: Label 000000F0
+223: Call 00000001.lsb:3  1
+224: Jump 000000BD.lsb:0 1
+225: Label 000000F2
+226: Wait ((GetProp("メッセージボックス", 81) | GetProp("メッセージボックス", 138)) & Not(選択実行中)) 0 0
+227: Calc 選択実行中 = 1
+228: VarNew _tmp 4  2
+229: VarNew _tmpno 1  2
+230: VarNew _tmpid 4  2
+231: Calc AddArray(_tmp, "ラブリリィに関するすべての記憶と記録を抹消する")
+232: Calc _tmpno = 0
+233: Calc _tmpid = AddDelimiter("\r\n", _tmpid) ++ _tmpno
+234: If 分岐前提フラグ == 1
+235: Calc AddArray(_tmp, "その前にシャミィに確かめたいことがある")
+236: Calc _tmpno = 1
+237: Calc _tmpid = AddDelimiter("\r\n", _tmpid) ++ _tmpno
+238: Calc TrimArray(_tmp)
+239: If ArrayToString(_tmp) != ""
+240: If 1
+241: Call ノベルシステム\選択メニュー\■選択実行.lsb:0  1 ArrayToString(_tmp) 0 "C" "C" 0 "" "" 1
+242: Calc 選択実行中 = 0
+243: Calc StringToArray(_tmpid, _tmpid)
+244: If 選択番号 >= 0
+245: Calc 選択番号 = _tmpid[選択番号]
+246: Else
+247: Calc 選択値 = _tmp
+248: Calc 選択番号 = _tmpno
+249: Calc 選択実行中 = 0
+250: Calc 右クリックメニュー一時禁止 = 0
+251: Call ノベルシステム\メッセージボックス\終了.lsb:0  1
+252: Wait GetProp("メッセージボックス", 50) != "" 0 0
+253: ObjDel "VOICE"
+254: VarDel _tmp
+255: VarDel _tmpno
+256: VarDel _tmpid
+257: Jump 00000001.lsb:196 選択値 == "ラブリリィに関するすべての記憶と記録を抹消する"
+258: Jump 00000001.lsb:202 選択値 == "その前にシャミィに確かめたいことがある"
+259: Wait 1 0 0
+260: Label 000000F3
+261: Calc 分岐前提フラグ = "TRUE"
+262: Jump 00000001.lsb:264 1
+263: Wait 1 0 0
+264: Label 000000FA
+265: Calc __メッセージ終了 = 0
+266: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294FA99CB90> "メッセージボックス" 1 0 0
+267: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+268: Jump 00000001.lsb:67 1
+269: Wait 1 0 0
+270: Label 000000FB
+271: Wait ((GetProp("メッセージボックス", 81) | GetProp("メッセージボックス", 138)) & Not(選択実行中)) 0 0
+272: Calc 選択実行中 = 1
+273: VarNew _tmp 4  2
+274: VarNew _tmpno 1  2
+275: VarNew _tmpid 4  2
+276: Calc AddArray(_tmp, "不思議な偶然だね")
+277: Calc _tmpno = 0
+278: Calc _tmpid = AddDelimiter("\r\n", _tmpid) ++ _tmpno
+279: Calc AddArray(_tmp, "それっておかしくない？")
+280: Calc _tmpno = 1
+281: Calc _tmpid = AddDelimiter("\r\n", _tmpid) ++ _tmpno
+282: Calc TrimArray(_tmp)
+283: If ArrayToString(_tmp) != ""
+284: If 1
+285: Call ノベルシステム\選択メニュー\■選択実行.lsb:0  1 ArrayToString(_tmp) 0 "C" "C" 0 "サウンド\SE\po.ogg" "サウンド\SE\ok.ogg" 1
+286: Calc 選択実行中 = 0
+287: Calc StringToArray(_tmpid, _tmpid)
+288: If 選択番号 >= 0
+289: Calc 選択番号 = _tmpid[選択番号]
+290: Else
+291: Calc 選択値 = _tmp
+292: Calc 選択番号 = _tmpno
+293: Calc 選択実行中 = 0
+294: Calc 右クリックメニュー一時禁止 = 0
+295: Call ノベルシステム\メッセージボックス\終了.lsb:0  1
+296: Wait GetProp("メッセージボックス", 50) != "" 0 0
+297: ObjDel "VOICE"
+298: VarDel _tmp
+299: VarDel _tmpno
+300: VarDel _tmpid
+301: Jump 00000001.lsb:304 選択値 == "不思議な偶然だね"
+302: Jump 00000001.lsb:310 選択値 == "それっておかしくない？"
+303: Wait 1 0 0
+304: Label 000000FC
+305: Calc __メッセージ終了 = 0
+306: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294FA99CCD0> "メッセージボックス" 1 0 0
+307: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+308: Jump 00000001.lsb:264 1
+309: Wait 1 0 0
+310: Label 000000FD
+311: Calc __メッセージ終了 = 0
+312: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F5E9BB60> "メッセージボックス" 1 0 0
+313: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+314: Jump 00000001.lsb:260 1
+315: Wait 1 0 0
+316: Label 000000FF
+317: Calc __メッセージ終了 = 0
+318: TextIns <livemaker.lsb.novel.TpWord object at 0x0000029488AF32D0> "メッセージボックス" 1 0 0
+319: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+320: Wait 1 0 0
+321: Label 00000100
+322: Calc __メッセージ終了 = 0
+323: TextIns <livemaker.lsb.novel.TpWord object at 0x0000029488BD37D0> "メッセージボックス" 1 0 0
+324: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+325: Wait 1 0 0
+326: Label 00000102
+327: Calc __メッセージ終了 = 0
+328: TextIns <livemaker.lsb.novel.TpWord object at 0x0000029488987D20> "メッセージボックス" 1 0 0
+329: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+330: Jump 00000001.lsb:143 1
+331: Wait 1 0 0

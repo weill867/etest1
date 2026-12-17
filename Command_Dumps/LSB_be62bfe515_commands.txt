@@ -1,0 +1,8 @@
+# Direct LMScript command inventory for ノベルシステム/■既読スキップ.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Calc メッセージスキップ = 1
+1: Calc 既読メッセージスキップ = 1
+2: Calc 既読スキップ使用済み = 0
+3: SetProp メッセージボックス 82 -1
+4: SetProp メッセージボックス 26 0

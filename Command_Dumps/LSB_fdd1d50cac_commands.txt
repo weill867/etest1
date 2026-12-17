@@ -1,0 +1,4 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/オプションテキスト速度スライダー変化時.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Calc StatusTextSpeed = @ParamStr[0] * 64

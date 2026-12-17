@@ -1,0 +1,160 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/セーブメモ.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Calc @Result = 0
+1: VarNew セーブメモ入力OK 3 0 0
+2: VarNew セーブメモ入力変数 4  0
+3: VarNew セーブメモ入力最大 1  0
+4: VarNew セーブメモ入力最小 1  0
+5: Calc SetArray(セーブメモ入力変数, @ParamCount - 4)
+6: Calc SetArray(セーブメモ入力最大, @ParamCount - 4)
+7: Calc SetArray(セーブメモ入力最小, @ParamCount - 4)
+9: VarNew i 1  2
+10: VarNew wd 1  2
+11: VarNew edwd 1 0 2
+12: VarNew ht 1  2
+13: VarNew x 1  2
+14: VarNew y 1  2
+15: VarNew no 1  2
+16: VarNew __ss 4  2
+18: BoxNew "セーブメモ土台"   0 0 @ScrWidth @ScrHeight -1    10999              0  0            0
+20: Calc y = 16
+21: Caption "セーブメモキャプション" "セーブメモ土台"   y   1   "ＭＳ ゴシック" 18 1 4 0 0             1 @ParamStr[0] 0 0 1  0            0
+22: Calc y = y + GetProp("セーブメモキャプション", 6) + 8
+24: Calc wd = GetProp("セーブメモキャプション", 5)
+25: WhileInit i = 2
+25: While i < @ParamCount - 2 39
+26: Calc no = i - 2
+27: Calc StringToArray(@ParamStr[i], __ss, ",")
+28: Caption "セーブメモプロンプト" ++ no "セーブメモ土台"   y   1   "ＭＳ Ｐゴシック" 16 0 4 0 0             1 __ss[0] 0  1  0            0
+29: Calc AssignTemp(__ss[3])
+30: BoxNew "セーブメモエディット枠" ++ no "セーブメモ土台"   y 2 + 260 2 + 16 + 2 16777215 1 12632256  1   0 0          1 0 1        0    0
+31: EditNew "セーブメモエディット" ++ no "セーブメモエディット枠" ++ no 1 2 260 16 16777215   "ＭＳ Ｐゴシック" 16 0 0 0 "ノベルシステム\システムメニュー\セーブメモ.lsc:キー押下" 0 @Temp 0
+32: If GetProp("セーブメモプロンプト" ++ no, 6) < GetProp("セーブメモエディット枠" ++ no, 6)
+33: SetProp "セーブメモプロンプト" ++ no 4 y + GetProp("セーブメモエディット枠" ++ no, 6) - GetProp("セーブメモプロンプト" ++ no, 6) / 2
+34: Else
+35: SetProp "セーブメモエディット枠" ++ no 4 y + GetProp("セーブメモプロンプト" ++ no, 6) - GetProp("セーブメモエディット枠" ++ no, 6) / 2
+36: Calc edwd = Max(edwd, GetProp("セーブメモプロンプト" ++ no, 5) + 4 + GetProp("セーブメモエディット枠" ++ no, 5))
+37: Calc ____d_1 = __ss[1]
+38: Calc ____d_1 = __ss[2]
+39: Calc ____d_1 = __ss[3]
+40: Calc y = y + Max(GetProp("セーブメモプロンプト" ++ no, 6), GetProp("セーブメモエディット枠" ++ no, 6)) + 8
+41: WhileLoop i = i + 1 22
+41: If edwd > wd
+42: Calc wd = edwd
+43: Calc edwd = 0
+44: Else
+45: Calc edwd = wd - edwd / 2
+47: Calc y = y - 8 + 8
+48: If "" == ""
+49: Button "セーブメモOK" "セーブメモ土台" "ノベルシステム\画像\btn.gal"  y   1   "ＭＳ Ｐゴシック" 12 0 0 0 0  "ノベルシステム\システムメニュー\セーブメモ.lsc:ボタン押下"     1 "OK" 0 0 "ノベルシステム\画像\btn_hover.gal" "ノベルシステム\画像\btn_down.gal"  0 0 1  0           0    1
+50: Else
+51: Button "セーブメモOK" "セーブメモ土台" ""  y   1   "ＭＳ Ｐゴシック" 12 0 0 0 0  "ノベルシステム\システムメニュー\セーブメモ.lsc:ボタン押下"     1 "OK" 0 0 "" ""  0 0 1  0           0    1
+52: Calc wd = Max(wd, GetProp("セーブメモOK", 5))
+53: If @ParamStr[1] == "1"
+54: If "" == ""
+55: Button "セーブメモCANCEL" "セーブメモ土台" "ノベルシステム\画像\btn.gal"  y   1   "ＭＳ Ｐゴシック" 12 0 0 0 0  "ノベルシステム\システムメニュー\セーブメモ.lsc:ボタン押下"     1 "キャンセル" 0 0 "ノベルシステム\画像\btn_hover.gal" "ノベルシステム\画像\btn_down.gal"  0 0 1  0           0    0
+56: Else
+57: Button "セーブメモCANCEL" "セーブメモ土台" ""  y   1   "ＭＳ Ｐゴシック" 12 0 0 0 0  "ノベルシステム\システムメニュー\セーブメモ.lsc:ボタン押下"     1 "キャンセル" 0 0 "" ""  0 0 1  0           0    0
+58: Calc wd = Max(wd, GetProp("セーブメモOK", 5) + 8 + GetProp("セーブメモCANCEL", 5))
+59: Calc y = y + GetProp("セーブメモOK", 6)
+61: Calc wd = wd + 32
+62: Calc ht = y + 16
+63: If @ParamStr[@ParamCount - 2] == "L"
+64: Calc x = 0
+65: Elseif @ParamStr[@ParamCount - 2] == "C"
+66: Calc x = @ScrWidth - wd / 2
+67: Elseif @ParamStr[@ParamCount - 2] == "R"
+68: Calc x = @ScrWidth - wd
+69: Else
+70: Calc x = @ParamStr[@ParamCount - 2]
+71: If @ParamStr[@ParamCount - 1] == "T"
+72: Calc y = 0
+73: Elseif @ParamStr[@ParamCount - 1] == "C"
+74: Calc y = @ScrHeight - ht / 2
+75: Elseif @ParamStr[@ParamCount - 1] == "B"
+76: Calc y = @ScrHeight - ht
+77: Else
+78: Calc y = @ParamStr[@ParamCount - 1]
+79: If "" == ""
+80: ImgNew "セーブメモダイアログ左上" "セーブメモ土台" "ノベルシステム\画像\ダイアログ画像左上.gal" x y       0 0             1 0 0 0  0  0 0       0    0
+81: ImgNew "セーブメモダイアログ右上" "セーブメモ土台" "ノベルシステム\画像\ダイアログ画像右上.gal" x + wd - GetProp("セーブメモダイアログ左上", 5) y       0 0             1 0 0 0  0  0 0       0    0
+82: ImgNew "セーブメモダイアログ左下" "セーブメモ土台" "ノベルシステム\画像\ダイアログ画像左下.gal" x y + ht - GetProp("セーブメモダイアログ左下", 6)       0 0             1 0 0 0  0  0 0       0    0
+83: ImgNew "セーブメモダイアログ右下" "セーブメモ土台" "ノベルシステム\画像\ダイアログ画像右下.gal" x + wd - GetProp("セーブメモダイアログ右下", 5) y + ht - GetProp("セーブメモダイアログ右下", 6)       0 0             1 0 0 0  0  0 0       0    0
+84: TileNew "セーブメモダイアログ上" "セーブメモ土台" "ノベルシステム\画像\ダイアログ画像上.gal" x + GetProp("セーブメモダイアログ左上", 5) y wd - GetProp("セーブメモダイアログ左上", 5) - GetProp("セーブメモダイアログ右上", 5) GetProp("セーブメモダイアログ上", 91)    0          1 0     0 0         0    0
+85: TileNew "セーブメモダイアログ下" "セーブメモ土台" "ノベルシステム\画像\ダイアログ画像下.gal" x + GetProp("セーブメモダイアログ左上", 5) y + ht - GetProp("セーブメモダイアログ下", 91) wd - GetProp("セーブメモダイアログ左上", 5) - GetProp("セーブメモダイアログ右上", 5) GetProp("セーブメモダイアログ下", 91)    0          1 0     0 0         0    0
+86: TileNew "セーブメモダイアログ左" "セーブメモ土台" "ノベルシステム\画像\ダイアログ画像左.gal" x y + GetProp("セーブメモダイアログ左上", 6) GetProp("セーブメモダイアログ左", 90) ht - GetProp("セーブメモダイアログ左上", 6) - GetProp("セーブメモダイアログ左下", 6)    0          1 0     0 0         0    0
+87: TileNew "セーブメモダイアログ右" "セーブメモ土台" "ノベルシステム\画像\ダイアログ画像右.gal" x + wd - GetProp("セーブメモダイアログ右", 90) y + GetProp("セーブメモダイアログ左上", 6) GetProp("セーブメモダイアログ右", 90) ht - GetProp("セーブメモダイアログ左上", 6) - GetProp("セーブメモダイアログ左下", 6)    0          1 0     0 0         0    0
+88: TileNew "セーブメモダイアログ背景" "セーブメモ土台" "ノベルシステム\画像\ダイアログ画像背景.gal" x + GetProp("セーブメモダイアログ左上", 5) y + GetProp("セーブメモダイアログ左上", 6) wd - GetProp("セーブメモダイアログ左上", 5) - GetProp("セーブメモダイアログ右上", 5) ht - GetProp("セーブメモダイアログ左上", 6) - GetProp("セーブメモダイアログ左下", 6)    0          1 0     0 0         0    0
+89: Else
+90: ImgNew "セーブメモダイアログ左上" "セーブメモ土台" "" x y       0 0             1 0 0 0  0  0 0       0    0
+91: ImgNew "セーブメモダイアログ右上" "セーブメモ土台" "" x + wd - GetProp("セーブメモダイアログ左上", 5) y       0 0             1 0 0 0  0  0 0       0    0
+92: ImgNew "セーブメモダイアログ左下" "セーブメモ土台" "" x y + ht - GetProp("セーブメモダイアログ左下", 6)       0 0             1 0 0 0  0  0 0       0    0
+93: ImgNew "セーブメモダイアログ右下" "セーブメモ土台" "" x + wd - GetProp("セーブメモダイアログ右下", 5) y + ht - GetProp("セーブメモダイアログ右下", 6)       0 0             1 0 0 0  0  0 0       0    0
+94: TileNew "セーブメモダイアログ上" "セーブメモ土台" "" x + GetProp("セーブメモダイアログ左上", 5) y wd - GetProp("セーブメモダイアログ左上", 5) - GetProp("セーブメモダイアログ右上", 5) GetProp("セーブメモダイアログ上", 91)    0          1 0     0 0         0    0
+95: TileNew "セーブメモダイアログ下" "セーブメモ土台" "" x + GetProp("セーブメモダイアログ左上", 5) y + ht - GetProp("セーブメモダイアログ下", 91) wd - GetProp("セーブメモダイアログ左上", 5) - GetProp("セーブメモダイアログ右上", 5) GetProp("セーブメモダイアログ下", 91)    0          1 0     0 0         0    0
+96: TileNew "セーブメモダイアログ左" "セーブメモ土台" "" x y + GetProp("セーブメモダイアログ左上", 6) GetProp("セーブメモダイアログ左", 90) ht - GetProp("セーブメモダイアログ左上", 6) - GetProp("セーブメモダイアログ左下", 6)    0          1 0     0 0         0    0
+97: TileNew "セーブメモダイアログ右" "セーブメモ土台" "" x + wd - GetProp("セーブメモダイアログ右", 90) y + GetProp("セーブメモダイアログ左上", 6) GetProp("セーブメモダイアログ右", 90) ht - GetProp("セーブメモダイアログ左上", 6) - GetProp("セーブメモダイアログ左下", 6)    0          1 0     0 0         0    0
+98: TileNew "セーブメモダイアログ背景" "セーブメモ土台" "" x + GetProp("セーブメモダイアログ左上", 5) y + GetProp("セーブメモダイアログ左上", 6) wd - GetProp("セーブメモダイアログ左上", 5) - GetProp("セーブメモダイアログ右上", 5) ht - GetProp("セーブメモダイアログ左上", 6) - GetProp("セーブメモダイアログ左下", 6)    0          1 0     0 0         0    0
+100: SetProp "セーブメモキャプション" 3 x + wd - GetProp("セーブメモキャプション", 5) / 2
+101: SetProp "セーブメモキャプション" 4 y + GetProp("セーブメモキャプション", 4)
+102: WhileInit i = 2
+102: While i < @ParamCount - 2 105
+103: Calc no = i - 2
+104: SetProp "セーブメモプロンプト" ++ no 3 x + 16 + edwd
+105: SetProp "セーブメモプロンプト" ++ no 4 y + GetProp("セーブメモプロンプト" ++ no, 4)
+106: SetProp "セーブメモエディット枠" ++ no 3 x + wd - 16 - GetProp("セーブメモエディット枠" ++ no, 5) - edwd
+107: SetProp "セーブメモエディット枠" ++ no 4 y + GetProp("セーブメモエディット枠" ++ no, 4)
+108: WhileLoop i = i + 1 98
+108: SetProp "セーブメモOK" 3 x + wd - GetProp("セーブメモOK", 5) - 8 - GetProp("セーブメモCANCEL", 5) / 2
+109: SetProp "セーブメモOK" 4 y + GetProp("セーブメモOK", 4)
+110: SetProp "セーブメモCANCEL" 3 GetProp("セーブメモOK", 3) + GetProp("セーブメモOK", 5) + 8
+111: SetProp "セーブメモCANCEL" 4 y + GetProp("セーブメモCANCEL", 4)
+112: SetProp "セーブメモ土台" 47 1
+113: WhileInit i = 2
+113: While i < @ParamCount - 2 115
+114: Calc no = i - 2
+115: SetProp "セーブメモエディット" ++ no 47 1
+116: WhileLoop i = i + 1 111
+116: Calc @ActiveCompo = "セーブメモエディット0"
+117: Wait Exists("セーブメモ土台") 0 0
+118: Calc @Result = セーブメモ入力OK
+119: VarDel セーブメモ入力OK
+120: VarDel セーブメモ入力変数
+121: VarDel セーブメモ入力最小
+122: VarDel セーブメモ入力最大
+123: Exit 1
+124: Label ボタン押下
+125: Calc セーブメモ入力OK = @Sender == "セーブメモOK"
+126: Label ボタン押下処理部
+127: If セーブメモ入力OK
+128: VarNew i 1  2
+129: WhileInit i = 0
+129: While i < GetArraySize(セーブメモ入力変数) 137
+130: If (セーブメモ入力最小[i] > 0 & Length(GetProp("セーブメモエディット" ++ i, 50)) < セーブメモ入力最小[i])
+131: Call ノベルシステム\メッセージダイアログ\■ダイアログ表示.lsb:0  1 "文字列が短すぎます" 0
+132: Exit 1
+133: If (セーブメモ入力最大[i] > 0 & Length(GetProp("セーブメモエディット" ++ i, 50)) > セーブメモ入力最大[i])
+134: Call ノベルシステム\メッセージダイアログ\■ダイアログ表示.lsb:0  1 "文字列が長すぎます" 0
+135: Exit 1
+136: WhileLoop i = i + 1 129
+136: WhileInit i = 0
+136: While i < GetArraySize(セーブメモ入力変数) 141
+137: Calc Calc(セーブメモ入力変数[i] ++ " = GetProp("セーブメモエディット"++i," ++ 50 ++ ")")
+138: WhileLoop i = i + 1 138
+138: Label ボタン押下破棄部
+139: ObjDel "セーブメモ土台"
+140: Exit 1
+141: Label キー押下
+142: If Int(@ParamStr[0]) == 13
+143: Calc セーブメモ入力OK = 1
+144: Jump ノベルシステム\システムメニュー\セーブメモ.lsb:125 1
+145: Elseif (Int(@ParamStr[0]) == 27 & Exists("セーブメモCANCEL"))
+146: Jump ノベルシステム\システムメニュー\セーブメモ.lsb:141 1
+147: Elseif Int(@ParamStr[0]) == 9
+148: VarNew __s 4  2
+149: Calc __s = "セーブメモエディット" ++ Int(JCopy(@Sender, JLength("セーブメモエディット") + 1, JLength(@Sender))) + 1
+150: If Exists(__s)
+151: Calc @ActiveCompo = __s
+152: Else
+153: Calc @ActiveCompo = "セーブメモエディット0"

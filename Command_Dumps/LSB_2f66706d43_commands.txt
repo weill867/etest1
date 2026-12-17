@@ -1,0 +1,218 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/プレビューメニュー処理.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: SetProp @Sender 80 4
+1: SetProp "メッセージボックス" 113 "ノベルシステム\メッセージボックス\アイドル時.lsc"
+2: Exit テキスト停止
+3: If @ParamStr[0] == "システム"
+5: Exit テキスト停止
+6: Calc テキスト停止 = 1
+7: ObjDel "自動送りタイマー"
+8: Calc 自動送り = 0
+9: Calc 自動送りフラグ = 0
+10: Calc メッセージスキップ = 0
+11: Calc 既読スキップ使用済み = 1
+12: Call ノベルシステム\システムメニュー\初期化.lsb:0  1
+13: Calc SetEnabled("メッセージボックスコントロール", "システム", 0)
+14: Calc テキスト停止 = 0
+15: Exit 1
+16: Elseif @ParamStr[0] == "閉じる"
+18: Exit テキスト停止
+19: VarNew i 1  2
+20: VarNew ss 4  2
+21: VarNew selnm 4 "" 2
+22: VarNew selvis 3 0 2
+23: If Exists(メッセージボックス土台)
+24: Exit Not(GetProp(メッセージボックス土台, 47))
+25: SetProp メッセージボックス土台 47 0
+26: Else
+27: Exit Not(GetProp(@Sender, 47))
+28: SetProp メッセージボックス 47 0
+29: Calc テキスト停止 = 1
+30: SetProp "テキスト顔" 47 0
+31: SetProp "名前ラベル" 47 0
+32: If Exists("選択メニュー")
+33: If GetProp("選択メニュー", 1) != ""
+34: GetProp "選択メニュー" 1 selnm
+35: Else
+36: Calc selnm = "選択メニュー"
+37: GetProp selnm 47 selvis
+38: SetProp selnm 47 0
+39: Calc ListCompo(ss)
+40: WhileInit i = 0
+40: While i < GetArraySize(ss) 45
+41: If (Not(IsDelimiter("#", ss[i], 1)) | Not(GetProp(ss[i], 47)))
+42: Calc ____d_1 = ""
+43: Else
+44: SetProp ss[i] 47 0
+45: WhileLoop i = i + 1 39
+45: Wait 1 1 0
+46: Wait ((Not(@KeyClick[32]) & Not(@LClick)) & Not(@RClick)) 0 0
+47: Wait ((@KeyPush[32] | @LPush) | @RPush) 0 0
+48: If Exists(メッセージボックス土台)
+49: SetProp メッセージボックス土台 47 1
+50: Else
+51: SetProp @Sender 47 1
+52: SetProp "テキスト顔" 47 1
+53: SetProp "名前ラベル" 47 1
+54: If selnm != ""
+55: SetProp selnm 47 selvis
+56: WhileInit i = 0
+56: While i < GetArraySize(ss) 61
+57: If ss[i] != ""
+58: SetProp ss[i] 47 1
+59: WhileLoop i = i + 1 57
+59: Calc テキスト停止 = 0
+84: Elseif @ParamStr[0] == "オート"
+86: ObjDel "自動送りタイマー"
+87: Calc 自動送り = GetSelected(@Sender, "オート")
+88: Calc 自動送りフラグ = GetSelected(@Sender, "オート")
+90: If GetSelected(@Sender, "オート")
+91: Calc メッセージスキップ = 0
+92: Calc 既読メッセージスキップ = 0
+93: Calc 既読スキップ使用済み = 1
+94: If Not(既読)
+95: SetProp メッセージボックス 82 StatusTextSpeed
+96: SetProp メッセージボックス 26 0
+97: Elseif @ParamStr[0] == "スキップ"
+99: If GetSelected(@Sender, "スキップ")
+100: Calc メッセージスキップ = 1
+101: Calc 既読メッセージスキップ = 1
+102: Calc 既読スキップ使用済み = 0
+103: SetProp メッセージボックス 82 -1
+104: SetProp メッセージボックス 26 0
+106: ObjDel "自動送りタイマー"
+107: Calc 自動送り = GetSelected(@Sender, "オート")
+108: Calc 自動送りフラグ = GetSelected(@Sender, "オート")
+109: Else
+110: Calc メッセージスキップ = 0
+111: Calc 既読メッセージスキップ = 0
+112: Calc 既読スキップ使用済み = 1
+113: If Not(既読)
+114: SetProp メッセージボックス 82 StatusTextSpeed
+115: SetProp メッセージボックス 26 0
+116: Elseif @ParamStr[0] == "セーブ"
+118: If 1
+119: VarNew cx 1 Float(@ScrWidth) * [0.      1.84375] 2
+120: VarNew cy 1 Float(@ScrHeight) * [0.      1.84375] 2
+121: Calc SaveScreen("mem:__savescr.gal", cx, cy)
+122: Call ノベルシステム\■セーブ.lsb:0  1
+123: ObjDel "自動送りタイマー"
+124: Calc 自動送り = 0
+125: Calc 自動送りフラグ = 0
+126: Calc メッセージスキップ = 0
+127: Calc 既読スキップ使用済み = 1
+128: Elseif @ParamStr[0] == "ロード"
+130: Call ノベルシステム\■ロード.lsb:0  1
+131: ObjDel "自動送りタイマー"
+132: Calc 自動送り = 0
+133: Calc 自動送りフラグ = 0
+134: Calc メッセージスキップ = 0
+135: Calc 既読スキップ使用済み = 1
+136: Else
+137: Calc 選択値 = @ParamStr[0]
+138: Calc __ユーザーイベント = "mesctrl"
+139: Exit 1
+140: Label 許可設定
+141: Exit Not(VarExists("テキスト停止"))
+142: Exit Not(VarExists("右クリックメニュー禁止"))
+143: Exit Not(VarExists("自動送り"))
+144: Exit Not(VarExists("既読メッセージスキップ"))
+145: Exit Not(VarExists("セーブロード禁止"))
+146: Exit Not(VarExists("メッセージボックス高さ"))
+147: Calc SetEnabled("メッセージボックスコントロール", "システム", ((((Not(テキスト停止) & (Exists("メッセージカーソル") | 選択実行中)) & Not(右クリックメニュー禁止)) & Not(右クリックメニュー一時禁止)) & Not(Exists("履歴用メッセージボックス"))))
+148: If VarExists("選択実行中")
+149: Calc SetEnabled("メッセージボックスコントロール", "閉じる", ((Not(テキスト停止) & (Exists("メッセージカーソル") | 選択実行中)) & Not(Exists("履歴用メッセージボックス"))))
+150: Else
+151: Calc SetEnabled("メッセージボックスコントロール", "閉じる", ((Not(テキスト停止) & Exists("メッセージカーソル")) & Not(Exists("履歴用メッセージボックス"))))
+152: If VarExists("選択実行中")
+153: Calc SetEnabled("メッセージボックスコントロール", "オート", ((((Not(テキスト停止) & Not(選択実行中)) & Not(Exists("選択メニュー"))) & Not(Exists("履歴用メッセージボックス"))) & Exists("メッセージカーソル")))
+154: Else
+155: Calc SetEnabled("メッセージボックスコントロール", "オート", (Not(テキスト停止) & Not(Exists("履歴用メッセージボックス"))))
+156: Calc SetSelected("メッセージボックスコントロール", "オート", 自動送り)
+157: If VarExists("選択実行中")
+158: Calc SetEnabled("メッセージボックスコントロール", "スキップ", ((((((Not(テキスト停止) & Not(選択実行中)) & Not(Exists("選択メニュー"))) & 回想番号 < 0) & 既読) & Not(Exists("履歴用メッセージボックス"))) & Exists("メッセージカーソル")))
+159: Else
+160: Calc SetEnabled("メッセージボックスコントロール", "スキップ", ((Not(テキスト停止) & Not(Exists("履歴用メッセージボックス"))) & Exists("メッセージカーソル")))
+161: Calc SetSelected("メッセージボックスコントロール", "スキップ", 既読メッセージスキップ)
+162: Calc SetEnabled("メッセージボックスコントロール", "セーブ", ((((Not(テキスト停止) & (Exists("メッセージカーソル") | 選択実行中)) & Not(セーブロード禁止)) & Not(Exists("履歴用メッセージボックス"))) & 回想番号 < 0))
+163: Calc SetEnabled("メッセージボックスコントロール", "ロード", ((((Not(テキスト停止) & (Exists("メッセージカーソル") | 選択実行中)) & Not(セーブロード禁止)) & Not(Exists("履歴用メッセージボックス"))) & 回想番号 < 0))
+164: VarNew i 1 0 2
+165: VarNew ss 4 "" 2
+166: VarNew s 4 "" 2
+167: VarNew f 3  2
+168: If VarExists("選択実行中")
+169: Calc f = ((Not(テキスト停止) & (Exists("メッセージカーソル") | 選択実行中)) & Not(Exists("履歴用メッセージボックス")))
+170: Else
+171: Calc f = ((Not(テキスト停止) & Exists("メッセージカーソル")) & Not(Exists("履歴用メッセージボックス")))
+172: Calc StringToArray("システム\r\n閉じる\r\nオート\r\nスキップ\r\nセーブ\r\nロード", ss)
+173: WhileInit i = 0
+173: While i < GetProp("メッセージボックスコントロール", 45) 150
+174: If IndexOfStr(ss, GetItem("メッセージボックスコントロール", i)) < 0
+175: Calc SetEnabled("メッセージボックスコントロール", i, f)
+176: WhileLoop i = i + 1 146
+176: If VarExists("選択実行中")
+177: SetProp "メッセージボックスバー" 124 1 + Max(GetHistoryCount(メッセージボックス名) - メッセージボックス高さ, 0)
+178: SetProp "メッセージボックスバー" 27 ((((Not(Exists("メッセージカーソル")) & Not(選択実行中)) | GetHistoryCount(メッセージボックス名) <= 0) | 自動送り) | メッセージスキップ)
+179: Else
+180: SetProp "メッセージボックスバー" 27 0
+181: If VarExists("履歴インデックス")
+182: SetProp "メッセージボックスバー" 125 履歴インデックス
+183: Else
+184: SetProp "メッセージボックスバー" 125 GetProp("メッセージボックスバー", 124)
+185: Exit 1
+186: Label 選択時
+187: SetProp @Sender 80 1
+188: SetProp "メッセージボックス" 113 ""
+189: SetProp "メッセージボックスバー" 27 1
+190: Exit 1
+191: Label 右クリック監視
+192: If @RClick
+193: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:205  1
+194: Elseif (@KeyRepeat[38] | @KeyClick[257])
+195: If 履歴インデックス > 0
+196: Calc 履歴インデックス = Max(履歴インデックス - GetProp("履歴用メッセージボックス", 16) - GetProp("履歴用メッセージボックス", 18), 0)
+197: CallHist "履歴用メッセージボックス" 履歴インデックス GetProp("履歴用メッセージボックス", 6) 0 メッセージボックス名
+198: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+199: Elseif (@KeyRepeat[40] | @KeyClick[256])
+200: Calc 履歴インデックス = 履歴インデックス + GetProp("履歴用メッセージボックス", 16) + GetProp("履歴用メッセージボックス", 18)
+201: If 履歴インデックス > GetHistoryCount(メッセージボックス名) - GetProp("履歴用メッセージボックス", 6)
+202: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:205  1
+203: Else
+204: CallHist "履歴用メッセージボックス" 履歴インデックス GetProp("履歴用メッセージボックス", 6) 0 メッセージボックス名
+205: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+206: Elseif @KeyClick[27]
+207: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:205  1
+208: Exit 1
+209: Label バークリック時
+210: If Not(VarExists("履歴インデックス"))
+211: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:196  1
+212: SetProp "メッセージボックスバー" 125 履歴インデックス
+213: CallHist "履歴用メッセージボックス" 履歴インデックス GetProp("履歴用メッセージボックス", 6) 0 メッセージボックス名
+214: Else
+215: If (Int(@ParamStr[0]) > GetHistoryCount(メッセージボックス名) - GetProp("履歴用メッセージボックス", 6) & 履歴インデックス >= GetHistoryCount(メッセージボックス名) - GetProp("履歴用メッセージボックス", 6))
+216: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:205  1
+217: Else
+218: Calc 履歴インデックス = Min(@ParamStr[0], GetHistoryCount(メッセージボックス名) - GetProp("履歴用メッセージボックス", 6))
+219: CallHist "履歴用メッセージボックス" 履歴インデックス GetProp("履歴用メッセージボックス", 6) 0 メッセージボックス名
+220: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+221: Exit 1
+222: Label 初期化
+223: Calc テキスト停止 = 1
+224: SetProp "メッセージボックス" 47 0
+225: SetProp "メッセージカーソル" 47 0
+226: SetProp "選択メニュー" 47 0
+227: MesNew "履歴用メッセージボックス" GetProp("メッセージボックス", 1) GetProp("メッセージボックス", 3) GetProp("メッセージボックス", 4) GetProp("メッセージボックス", 5) GetProp("メッセージボックス", 6)  GetProp("メッセージボックス", 12) GetProp("メッセージボックス", 13) GetProp("メッセージボックス", 14) GetProp("メッセージボックス", 15) GetProp("メッセージボックス", 16) GetProp("メッセージボックス", 18) GetProp("メッセージボックス", 19) GetProp("メッセージボックス", 20) GetProp("メッセージボックス", 21) GetProp("メッセージボックス", 22) GetProp("メッセージボックス", 25) 0 0             1 1 0 -1         GetProp("メッセージボックス", 141) GetProp("メッセージボックス", 142) GetProp("メッセージボックス", 143)    0    0
+228: VarNew 履歴インデックス 1 Max(GetHistoryCount(メッセージボックス名) - GetProp("履歴用メッセージボックス", 6), 0) 0
+229: Timer "右クリック監視タイマー" 0 0 "ノベルシステム\メッセージボックス\プレビューメニュー処理.lsc:右クリック監視" 0
+230: Exit 1
+231: Label 破棄
+232: ObjDel "右クリック監視タイマー"
+233: ObjDel "履歴用メッセージボックス"
+234: SetProp "メッセージボックス" 47 1
+235: SetProp "メッセージカーソル" 47 1
+236: SetProp "選択メニュー" 47 1
+237: VarDel 履歴インデックス
+238: Calc テキスト停止 = 0
+239: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+240: Exit 1

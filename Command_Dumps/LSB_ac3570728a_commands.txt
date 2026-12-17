@@ -1,0 +1,9 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/スライダー・キー押下.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: If @KeyClick[27]
+1: If @Sender == "スライダーテキスト速度"
+2: ObjDel "テキスト速度背景"
+3: Else
+4: ObjDel "待ち時間背景"
+5: SetProp "システムオプションメニュー" 80 0

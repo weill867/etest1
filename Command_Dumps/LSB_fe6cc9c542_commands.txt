@@ -1,0 +1,14 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/オプションフォント選択時.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: VarNew S 4  2
+1: VarNew n 1  2
+2: GetProp "システムオプションフォントメニュー" 50 S
+3: Calc StringToArray(S, S)
+4: Calc n = IndexOfStr(S, StatusFontName)
+5: If n >= 0
+6: Calc SetCheck(@Sender, n, 0)
+7: Calc StatusFontName = S[@ParamStr[1]]
+8: Calc SetCheck(@Sender, @ParamStr[1], 1)
+9: If Exists(メッセージボックス)
+10: SetProp メッセージボックス 15 StatusFontName

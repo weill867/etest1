@@ -1,0 +1,5 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/オプション待ち時間スライダー変化時.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Calc StatusAutoTextWait = @ParamStr[0] * 1000
+1: SetProp "ラベル待ち時間値" 50 StatusAutoTextWait / 1000 ++ "秒"

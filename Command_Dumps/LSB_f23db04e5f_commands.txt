@@ -1,0 +1,5 @@
+# Direct LMScript command inventory for 変数初期化.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: VarNew 分岐設定 1 0 0
+1: VarNew 分岐前提フラグ 3 0 0

@@ -1,0 +1,10 @@
+# Direct LMScript command inventory for ノベルシステム/隠し選択肢/■初期化.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: If GetArraySize(ステータス隠し選択肢) < Int(@ParamStr[0])
+1: VarNew i 1  2
+2: Calc SetArray(ステータス隠し選択肢, @ParamStr[0])
+3: WhileInit i = 0
+3: While i < Int(@ParamStr[0]) 4294967295
+4: Calc ____d_0 = 0
+5: WhileLoop i = i + 1 4

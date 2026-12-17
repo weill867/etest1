@@ -1,0 +1,4 @@
+# Direct LMScript command inventory for ノベルシステム/■終了時.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Calc ステータスフルスクリーン = @FullScr

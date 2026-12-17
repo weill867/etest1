@@ -1,0 +1,29 @@
+# Direct LMScript command inventory for メッセージボックス座標.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: VarNew x 1  2
+2: If __テキスト顔位置合わせ == "座標"
+4: If __テキスト用ボックス座標
+5: SetProp メッセージボックス土台 3 __テキスト用ボックスX - GetProp(メッセージボックス土台, 5) / 2
+6: Else
+7: SetProp メッセージボックス土台 3 @ScrWidth - GetProp(メッセージボックス土台, 5) / 2
+8: SetProp "テキスト顔" 3 __テキスト顔座標X
+9: SetProp "テキスト顔" 4 __テキスト顔座標Y
+10: Else
+12: VarNew y 1  2
+13: Calc x = GetProp(メッセージボックス土台, 5)
+14: Calc y = ToScreenY(メッセージボックス土台, 0) + GetProp(メッセージボックス土台, 6) / 2
+15: If Exists("テキスト顔")
+16: Calc x = x + GetProp("テキスト顔", 5) + __テキスト顔横スペース
+17: If __テキスト用ボックス座標
+18: Calc x = __テキスト用ボックスX - x / 2
+19: Else
+20: Calc x = @ScrWidth - x / 2
+21: If Exists("テキスト顔")
+22: SetProp "テキスト顔" 3 x
+23: SetProp "テキスト顔" 4 y
+24: Calc x = x + __テキスト顔横スペース + GetProp("テキスト顔", 5)
+25: SetProp メッセージボックス土台 3 x
+26: If Exists("名前ラベル")
+27: SetProp "名前ラベル" 3 ToScreenX(メッセージボックス, 0)
+28: SetProp "名前ラベル" 4 ToScreenY(メッセージボックス, 0) - 10 - GetProp("名前ラベル", 6)

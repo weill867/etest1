@@ -1,0 +1,6 @@
+# Direct LMScript command inventory for ノベルシステム/選択メニュー/選択.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Calc 選択値 = @ParamStr[0]
+1: Calc 選択番号 = @ParamStr[1]
+2: MediaPlay "SEメニュー選択"

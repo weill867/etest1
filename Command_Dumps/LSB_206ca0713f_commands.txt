@@ -1,0 +1,155 @@
+# Direct LMScript command inventory for ノベルシステム/シーン回想/■開始.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: VarNew 抽出回想リスト 4  0
+2: VarNew i 1  2
+3: VarNew cnt 1 0 2
+4: VarNew scnt 1 0 2
+5: VarNew s 4  2
+6: VarNew ss 4  2
+7: VarNew ids 1  2
+8: VarNew tags 4  2
+9: VarNew files 4  2
+10: VarNew 背景ファイル 4  2
+11: VarNew クリアID 1  2
+12: If 回想ターゲット != ""
+13: VarNew 抽出回想番号 1  0
+14: Calc 抽出回想リスト = ""
+15: Calc StringToArray("23\r\n24\r\n25\r\n26\r\n27\r\n28\r\n29\r\n30", ids)
+16: Calc StringToArray("\r\n\r\n\r\n\r\n\r\n\r\n\r\n", tags)
+17: WhileInit i = 0
+17: While i < GetArraySize(tags) 31
+18: If tags[i] == 回想ターゲット
+19: Calc cnt = cnt + 1
+20: Calc SetArray(抽出回想リスト, cnt)
+21: Calc s = シーン回想リスト[IndexOfStr(シーン回想リスト, "/" ++ ids[i], 1, 1)]
+22: Calc StringToArray(s, ss, "/")
+23: Calc ____d_3 = ss[0] ++ "/" ++ ids[i]
+24: If IndexOfStr(ステータスシーン回想クリア, ids[i]) >= 0
+25: Calc scnt = scnt + 1
+26: Calc SetArray(クリアID, scnt)
+27: Calc ____d_1 = ids[i]
+28: Calc SetArray(抽出回想番号, cnt)
+29: Calc ____d_0 = i
+30: WhileLoop i = i + 1 17
+30: Else
+31: Calc CopyArray(抽出回想リスト, シーン回想リスト)
+32: Calc CopyArray(クリアID, ステータスシーン回想クリア)
+33: Calc StringToArray("グラフィック\メッセージボックス等2\cbg.gal", files)
+34: Calc StringToArray("", tags)
+35: Calc i = IndexOfStr(tags, 回想ターゲット)
+36: If i >= 0
+37: Calc 背景ファイル = files[i]
+39: VarNew mesbox 4 メッセージボックス 2
+40: VarNew メッセージボックス表画面 3 0 2
+41: VarNew メッセージボックス可視 3  2
+42: VarNew perc 1 0 2
+43: VarNew num 1 8 2
+44: If Exists(メッセージボックス土台)
+45: Calc mesbox = メッセージボックス土台
+46: If InPrimary(mesbox)
+47: SetProp mesbox 1 ""
+48: Calc メッセージボックス表画面 = 1
+49: GetProp mesbox 47 メッセージボックス可視
+50: SaveCabinet "回想キャビネット" 0 メッセージボックス メッセージボックス土台
+51: Calc メッセージボックス表示 = "OFF"
+52: VarNew シーン回想表示番号 1 0 0
+53: VarNew シーン回想終了 1 0 0
+54: VarNew OLDBGM 4  2
+55: VarNew OLDVOL 1  2
+56: Calc SetArray(OLDBGM, 2)
+57: Calc SetArray(OLDVOL, 2)
+58: If (Exists("BGM") & GetProp("BGM", 29))
+59: Calc ____d_2 = GetProp("BGM", 2)
+60: Calc ____d_1 = BGMVolumePer[0]
+61: If (Exists("BGM2") & GetProp("BGM2", 29))
+62: Calc ____d_2 = GetProp("BGM2", 2)
+63: Calc ____d_1 = BGMVolumePer[1]
+64: WhileInit
+64: While 1 139
+65: Calc 回想番号 = -1
+66: If FileExists(背景ファイル)
+67: Calc s = UpperCase(ExtractFileExt(背景ファイル))
+68: If (s == ".GAL" | s == ".LMT")
+69: ImgNew "シーン回想背景" "" 背景ファイル 0 0       0 0             1 0 1 0  0  0 0       0    0
+70: Else
+71: Cinema "シーン回想背景" "" 背景ファイル 0 0    0  1           1 0 1        0 1    0
+72: Calc StringToArray("", ss)
+73: Calc i = IndexOfStr(ss, 回想ターゲット)
+74: If i >= 0
+75: Calc StringToArray("グラフィック\メッセージボックス等\回想ボタン.lpm", ss)
+76: If FileExists(ss[i])
+77: PrevMenuNew "シーン回想メニュー" "" ss[i] 0 0 50   0 "ノベルシステム\シーン回想\メニュー処理.lsc" 1 0  0 4         0    0
+79: If "" != ""
+80: Calc i = GetArraySize(抽出回想リスト) + num - 1 / num
+81: Calc s = 1 + シーン回想表示番号 / num
+82: WhileInit
+82: While Length(s) < Length(i) 86
+83: Calc s = " " ++ s
+84: WhileLoop  83
+84: CGCaption "ページキャプション" "" "" 173 735  100    0         1 s 0 1        "0123456789" GetProp("ページキャプション", 90) / 10 GetProp("ページキャプション", 91) 0    0
+86: If "" != ""
+87: Calc perc = 0
+88: WhileInit i = 0
+88: While i < GetArraySize(クリアID) 94
+89: If クリアID[i] > 0
+90: Calc perc = perc + 1
+91: WhileLoop i = i + 1 90
+91: Calc s = perc * 100 / GetArraySize(抽出回想リスト)
+92: WhileInit
+92: While Length(s) < 3 99
+93: Calc s = " " ++ s
+94: WhileLoop  96
+94: CGCaption "パーセントキャプション" "" "" 1040 660  100    0         1 s 0 1        "0123456789" GetProp("パーセントキャプション", 90) / 10 GetProp("パーセントキャプション", 91) 0    0
+96: Flip 1 500 0 1  1  0 0
+97: Call ノベルシステム\■関数.lsb:37  1 "サウンド\BGM\回想モード.ogg"
+98: Call ノベルシステム\シーン回想\サムネイル準備.lsb:0  1
+99: Wait ((Not(シーン回想終了) & Not(@RClick)) & 回想番号 < 0) 0 0
+100: If 回想番号 < 0
+101: Calc シーン回想終了 = 1
+102: Wait Exists("SE") 0 0
+103: MovieStop "BGM" 1000 0
+104: Break 回想番号 < 0 139
+105: Flip 1 500 0 1  1  0 0
+107: Call 変数初期化.lsb:0  1
+108: ClrHist
+109: LoadCabinet "回想キャビネット" 1
+110: SetProp mesbox 47 0
+111: SetProp "メッセージボックス" 81 0
+112: If (GetProp(メッセージボックス土台, 47) & GetProp(メッセージボックス土台, 1) == "")
+113: Calc メッセージボックス表示 = "ON"
+114: Else
+115: Calc メッセージボックス表示 = "OFF"
+116: Call シーン回想.lsb:0  1 回想番号
+117: Call ノベルシステム\メッセージボックス\画面揺らし.lsb:50  1
+118: SetProp "メッセージボックス" 81 0
+119: MovieStop "BGM" 1000 0
+120: MovieStop "BGM2" 1000 0
+121: MovieStop "VOICE" 1000 0
+122: MovieStop "VOICE2" 1000 0
+123: MovieStop "SE" 1000 0
+124: MovieStop "SE2" 1000 0
+125: SetProp mesbox 1 ""
+126: SaveCabinet "回想キャビネット" 0 メッセージボックス メッセージボックス土台
+127: Calc メッセージボックス表示 = "OFF"
+128: ClrHist
+129: If OLDBGM[0] != ""
+130: Calc ____d_1 = OLDVOL[0]
+131: Sound "BGM" OLDBGM[0]  0 StatusBGMVolume * BGMVolumePer[0] / 1000 1    0 1
+132: If OLDBGM[1] != ""
+133: Calc ____d_1 = OLDVOL[1]
+134: Sound "BGM2" OLDBGM[1]  0 StatusBGMVolume * BGMVolumePer[1] / 1000 1    0 1
+135: WhileLoop  65
+135: Flip 1 500 0 1  1  0 0
+136: VarDel シーン回想表示番号
+137: VarDel シーン回想終了
+138: VarDel 抽出回想リスト
+139: VarDel 抽出回想番号
+140: LoadCabinet "回想キャビネット" 1
+141: If メッセージボックス表画面
+142: SetProp mesbox 1 ""
+143: SetProp mesbox 47 メッセージボックス可視
+144: If (GetProp(メッセージボックス土台, 47) & GetProp(メッセージボックス土台, 1) == "")
+145: Calc メッセージボックス表示 = "ON"
+146: Else
+147: Calc メッセージボックス表示 = "OFF"

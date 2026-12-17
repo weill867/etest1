@@ -1,0 +1,35 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/終了待ち.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: WhileInit
+0: While Not(__メッセージ終了) 28
+1: If __ユーザーイベント != ""
+2: VarNew __savetextstop 3 GetProp("メッセージボックス", 81) 2
+3: VarNew __saveignore 1 GetProp("メッセージボックス", 80) 2
+4: VarNew __saveignore2 1 GetProp("メッセージボックスコントロール", 80) 2
+5: SetProp "メッセージボックス" 81 1
+6: SetProp "メッセージボックス" 80 1
+7: SetProp "メッセージボックスコントロール" 80 1
+8: MesNew "メッセージボックス右クリック"    640 480              0  "ノベルシステム\メッセージボックス\イベント.lsc"         "ノベルシステム\メッセージボックス\右クリック時終了.lsc"  0 1 0                0    1
+9: Call ノベルシステム\プレビューメニュー\■選択実行.lsb:155  1
+10: If __ユーザーイベント == "rclick"
+14: Elseif __ユーザーイベント == "link"
+18: Elseif __ユーザーイベント == "mesctrl"
+22: Calc __ユーザーイベント = ""
+23: Call ノベルシステム\プレビューメニュー\■選択実行.lsb:200  1
+24: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+25: SetProp "メッセージボックス" 81 __savetextstop
+26: SetProp "メッセージボックス" 80 __saveignore
+27: SetProp "メッセージボックスコントロール" 80 __saveignore2
+28: Calc __メッセージ終了 = 0
+29: ObjDel "メッセージボックス右クリック"
+30: VarDel __savetextstop
+31: VarDel __saveignore
+32: VarDel __saveignore2
+33: If シナリオジャンプ
+34: Calc シナリオジャンプ = 0
+38: WhileLoop  1
+38: Exit 1
+39: Label イベント内コール用
+40: Wait Not(__メッセージ終了) 0 0
+41: Exit 1

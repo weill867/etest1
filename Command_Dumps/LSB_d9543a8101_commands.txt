@@ -1,0 +1,16 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/再生開始.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: ObjDel "メッセージカーソル"
+1: Calc 既読 = Int(@ParamStr[0]) != 0
+2: If ((既読 & Not(既読スキップ使用済み)) & ((StatusSkipRead & 回想番号 < 0) | メッセージスキップ))
+3: Calc 既読メッセージスキップ = 1
+4: Else
+5: Calc 既読メッセージスキップ = 0
+6: If 既読メッセージスキップ
+7: SetProp メッセージボックス 82 -1
+8: SetProp メッセージボックス 26 0
+9: Else
+10: SetProp メッセージボックス 82 StatusTextSpeed
+11: SetProp メッセージボックス 26 0
+12: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1

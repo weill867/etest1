@@ -1,0 +1,23 @@
+# Direct LMScript command inventory for ゲームメイン.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Call 変数初期化.lsb:0  1
+1: VarNew メッセージボックス 4  0
+2: VarNew メッセージボックス土台 4  0
+3: VarNew __テキスト用ボックス座標 3 0 0
+4: VarNew __テキスト用ボックスX 1 0 0
+5: VarNew __テキスト用ボックスY 1 0 0
+6: VarNew __テキスト顔位置合わせ 4 "自動" 0
+7: VarNew __テキスト顔横スペース 1 0 0
+8: VarNew __テキスト顔座標X 1 0 0
+9: VarNew __テキスト顔座標Y 1 0 0
+10: VarNew __テキスト用カーソル改ページ 4 "" 0
+11: VarNew __テキスト用カーソル一時停止 4 "" 0
+12: VarNew __テキスト用カーソルX 1 -1 0
+13: VarNew __テキスト用カーソルY 1 -1 0
+14: VarNew __ユーザーイベント 4 "" 0
+15: VarNew シナリオジャンプ 3 0 0
+16: Call メッセージボックス作成.lsb:86  1 "(標準)"
+17: Call メッセージボックス作成.lsb:0  1 "(標準)"
+18: Call ノベルシステム\■初期化.lsb:0  1 "メッセージボックス" "メッセージボックス土台"
+19: Jump 00000001.lsb:0 1

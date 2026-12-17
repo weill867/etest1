@@ -1,0 +1,12 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/リンク.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Calc 選択値 = @ParamStr[1]
+1: Calc __ユーザーイベント = "link"
+2: Exit 1
+3: Label クリア
+4: SetProp メッセージボックス 82 StatusTextSpeed
+5: SetProp メッセージボックス 26 0
+6: Calc メッセージスキップ = 0
+7: TextClr メッセージボックス
+8: Calc 選択実行中 = 0

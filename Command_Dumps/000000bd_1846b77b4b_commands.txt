@@ -1,0 +1,350 @@
+# Direct LMScript command inventory for 000000bd.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: If Not(VarExists("P_NAME"))
+1: VarNew P_NAME 4 "ラブリリィ" 1
+2: If Not(VarExists("P_HP"))
+3: VarNew P_HP 1 0 1
+4: If Not(VarExists("P_MAXHP"))
+5: VarNew P_MAXHP 1 0 1
+6: If Not(VarExists("P_TP"))
+7: VarNew P_TP 1 0 1
+8: If Not(VarExists("P_MAXTP"))
+9: VarNew P_MAXTP 1 0 1
+10: If Not(VarExists("P_ATK"))
+11: VarNew P_ATK 1 0 1
+12: If Not(VarExists("P_DEF"))
+13: VarNew P_DEF 1 0 1
+14: If Not(VarExists("P_AG"))
+15: VarNew P_AG 1 0 1
+16: If Not(VarExists("E_NAME"))
+17: VarNew E_NAME 4 "シャミィ" 1
+18: If Not(VarExists("E_HP"))
+19: VarNew E_HP 1 0 1
+20: If Not(VarExists("E_MAXHP"))
+21: VarNew E_MAXHP 1 0 1
+22: If Not(VarExists("E_TP"))
+23: VarNew E_TP 1 0 1
+24: If Not(VarExists("E_MAXTP"))
+25: VarNew E_MAXTP 1 0 1
+26: If Not(VarExists("E_ATK"))
+27: VarNew E_ATK 1 0 1
+28: If Not(VarExists("E_DEF"))
+29: VarNew E_DEF 1 0 1
+30: If Not(VarExists("E_AG"))
+31: VarNew E_AG 1 0 1
+32: If Not(VarExists("AG_SEED"))
+33: VarNew AG_SEED 1 0 1
+34: If Not(VarExists("与えるダメージ"))
+35: VarNew 与えるダメージ 1 0 1
+36: Jump 000000BD.lsb:57 1
+37: Label 変数削除
+38: VarDel P_NAME
+39: VarDel P_HP
+40: VarDel P_MAXHP
+41: VarDel P_TP
+42: VarDel P_MAXTP
+43: VarDel P_ATK
+44: VarDel P_DEF
+45: VarDel P_AG
+46: VarDel E_NAME
+47: VarDel E_HP
+48: VarDel E_MAXHP
+49: VarDel E_TP
+50: VarDel E_MAXTP
+51: VarDel E_ATK
+52: VarDel E_DEF
+53: VarDel E_AG
+54: VarDel AG_SEED
+55: VarDel 与えるダメージ
+56: Exit 1
+57: Label 000000BE
+58: Jump 000000BD.lsb:60 1
+59: Wait 1 0 0
+60: Label 000000BF
+61: Jump 000000BD.lsb:76 1
+62: Wait 1 0 0
+63: Label 000000C0
+64: Calc __メッセージ終了 = 0
+65: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F29217F0> "メッセージボックス" 1 0 0
+66: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+67: Call メッセージボックス作成.lsb:0  1 "戦闘用"
+68: Calc __メッセージ終了 = 0
+69: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F2921CC0> "メッセージボックス" 1 0 0
+70: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+71: Jump 000000BD.lsb:73 1
+72: Wait 1 0 0
+73: Label 000000C1
+74: Jump 000000BD.lsb:103 1
+75: Wait 1 0 0
+76: Label 000000C2
+77: Calc P_HP = 520
+78: Calc P_MAXHP = 520
+79: Calc P_TP = 999
+80: Calc P_MAXTP = 999
+81: Calc P_ATK = 620
+82: Calc P_DEF = 128
+83: Calc P_AG = 5
+84: Calc E_HP = 2820
+85: Calc E_MAXHP = 2820
+86: Calc E_TP = 64
+87: Calc E_MAXTP = 64
+88: Calc E_ATK = 200
+89: Calc E_DEF = 76
+90: Calc E_AG = 10
+91: Jump 000000BD.lsb:93 1
+92: Wait 1 0 0
+93: Label 000000C3
+94: Calc P_HP = P_MAXHP
+95: Calc P_TP = P_MAXTP
+96: Calc E_HP = E_MAXHP
+97: Calc E_TP = E_MAXTP
+98: Jump 000000BD.lsb:63 1
+99: Wait 1 0 0
+100: Label 000000C4
+101: Jump 000000BD.lsb:103 1
+102: Wait 1 0 0
+103: Label 000000C5
+104: Calc SetProp("ステータス1-2MSG", 50, "ＨＰ " ++ StringOfChar(" ", 3 - JLength(P_HP)) ++ StringOfChar(" ", 4 - JLength(P_MAXHP)) ++ HanToZen(P_HP) ++ "/" ++ HanToZen(P_MAXHP))
+105: Calc SetProp("ステータス1-3MSG", 50, "ＴＰ " ++ StringOfChar(" ", 3 - JLength(P_TP)) ++ StringOfChar(" ", 4 - JLength(P_MAXTP)) ++ HanToZen(P_TP) ++ "/" ++ HanToZen(P_MAXTP))
+106: Calc SetProp("ステータス2-2MSG", 50, "ＨＰ " ++ StringOfChar(" ", 3 - JLength(E_HP)) ++ StringOfChar(" ", 4 - JLength(E_MAXHP)) ++ HanToZen(E_HP) ++ "/" ++ HanToZen(E_MAXHP))
+107: Calc SetProp("ステータス2-3MSG", 50, "ＴＰ " ++ StringOfChar(" ", 3 - JLength(E_TP)) ++ StringOfChar(" ", 4 - JLength(E_MAXTP)) ++ HanToZen(E_TP) ++ "/" ++ HanToZen(E_MAXTP))
+108: Calc SetProp("行動ゲージ1", 5, GetProp("行動ゲージ1", 90) * P_AG / 100)
+109: Calc SetProp("行動ゲージ2", 5, GetProp("行動ゲージ2", 90) * E_AG / 100)
+110: Jump 000000BD.lsb:131 1
+111: Wait 1 0 0
+112: Label 000000C8
+113: Calc P_AG = P_AG + AG_SEED % 8 + 1
+114: Calc P_AG = Min(P_AG, 100)
+115: Jump 000000BD.lsb:100 1
+116: Wait 1 0 0
+117: Label 000000C9
+118: Calc E_AG = E_AG + AG_SEED % 6 + 1
+119: Calc E_AG = Min(E_AG, 100)
+120: Jump 000000BD.lsb:100 1
+121: Wait 1 0 0
+122: Label 000000CA
+123: Calc AG_SEED = Random(100)
+124: Jump 000000BD.lsb:112 AG_SEED < 50
+125: Jump 000000BD.lsb:117 1
+126: Wait 1 0 0
+127: Label 000000CB
+128: Jump 000000BD.lsb:143 P_HP == 0
+129: Jump 000000BD.lsb:139 1
+130: Wait 1 0 0
+131: Label 000000CC
+132: Jump 000000BD.lsb:149 E_HP == 0
+133: Jump 000000BD.lsb:127 1
+134: Wait 1 0 0
+135: Label 000000CD
+136: Jump 000000BD.lsb:122 (P_HP != 0 & E_HP != 0)
+137: Jump 000000BD.lsb:103 1
+138: Wait 1 0 0
+139: Label 000000CE
+140: Jump 000000BD.lsb:156 P_AG == 100
+141: Jump 000000BD.lsb:191 1
+142: Wait 1 0 0
+143: Label 000000CF
+144: Calc __メッセージ終了 = 0
+145: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F296B3F0> "メッセージボックス" 1 0 0
+146: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+147: Jump 000000BD.lsb:302 1
+148: Wait 1 0 0
+149: Label 000000D0
+150: Calc __メッセージ終了 = 0
+151: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F296B930> "メッセージボックス" 1 0 0
+152: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+153: Jump 000000BD.lsb:217 P_TP <= 666
+154: Jump 000000BD.lsb:286 1
+155: Wait 1 0 0
+156: Label 000000D1
+157: Calc __メッセージ終了 = 0
+158: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F296BF50> "メッセージボックス" 1 0 0
+159: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+160: Jump 000000BD.lsb:162 1
+161: Wait 1 0 0
+162: Label 000000D2
+163: Calc P_AG = 0
+164: Jump 000000BD.lsb:331 1
+165: Wait 1 0 0
+166: Label 000000D3
+167: Calc __メッセージ終了 = 0
+168: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F2B8C750> "メッセージボックス" 1 0 0
+169: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+170: Jump 000000BD.lsb:191 1
+171: Wait 1 0 0
+172: Label 000000D4
+173: Calc __メッセージ終了 = 0
+174: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F2B8CC90> "メッセージボックス" 1 0 0
+175: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+176: Jump 000000BD.lsb:187 1
+177: Wait 1 0 0
+178: Label 000000D5
+179: Calc 与えるダメージ = P_DEF / 2 + 100
+180: Calc 与えるダメージ = Max(与えるダメージ, 1)
+181: Calc 与えるダメージ = 与えるダメージ + 与えるダメージ * Random(5) + 1 / 100
+182: Calc SetProp("プレイヤーダメージMSG", 50, HanToZen(与えるダメージ))
+183: Calc P_TP = P_TP - 50
+184: Calc P_HP = P_HP + 与えるダメージ
+185: Jump 000000BD.lsb:172 1
+186: Wait 1 0 0
+187: Label 000000D6
+188: Calc SetProp("プレイヤーダメージMSG", 50, "")
+189: Jump 000000BD.lsb:166 1
+190: Wait 1 0 0
+191: Label 000000DB
+192: Jump 000000BD.lsb:223 1
+193: Wait 1 0 0
+194: Label 000000DD
+195: Calc E_HP = E_HP - 与えるダメージ
+196: Calc E_HP = Max(E_HP, 0)
+197: Jump 000000BD.lsb:166 1
+198: Wait 1 0 0
+199: Label 000000DE
+200: Calc __メッセージ終了 = 0
+201: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F2B8E4A0> "メッセージボックス" 1 0 0
+202: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+203: Jump 000000BD.lsb:213 1
+204: Wait 1 0 0
+205: Label 000000DF
+206: Calc 与えるダメージ = P_ATK - E_DEF / 2
+207: Calc 与えるダメージ = Max(与えるダメージ, 1)
+208: Calc 与えるダメージ = 与えるダメージ + 与えるダメージ * Random(5) + 1 / 100
+209: Calc SetProp("エネミーダメージMSG", 50, HanToZen(与えるダメージ))
+210: Calc P_TP = P_TP - 10
+211: Jump 000000BD.lsb:199 1
+212: Wait 1 0 0
+213: Label 000000E0
+214: Calc SetProp("エネミーダメージMSG", 50, "")
+215: Jump 000000BD.lsb:194 1
+216: Wait 1 0 0
+217: Label 000000E1
+218: Calc __メッセージ終了 = 0
+219: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F2B8F690> "メッセージボックス" 1 0 0
+220: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+221: Jump 000000BD.lsb:312 1
+222: Wait 1 0 0
+223: Label 000000E2
+224: Jump 000000BD.lsb:227 E_AG == 100
+225: Jump 000000BD.lsb:283 1
+226: Wait 1 0 0
+227: Label 000000E3
+228: Calc __メッセージ終了 = 0
+229: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F2B8FE70> "メッセージボックス" 1 0 0
+230: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+231: Jump 000000BD.lsb:233 1
+232: Wait 1 0 0
+233: Label 000000E4
+234: Calc E_AG = 0
+235: Jump 000000BD.lsb:255 1
+236: Wait 1 0 0
+237: Label 000000E7
+238: Calc __メッセージ終了 = 0
+239: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F2C00670> "メッセージボックス" 1 0 0
+240: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+241: Jump 000000BD.lsb:251 1
+242: Wait 1 0 0
+243: Label 000000E8
+244: Calc 与えるダメージ = P_ATK * 2 - E_DEF / 2
+245: Calc 与えるダメージ = Max(与えるダメージ, 1)
+246: Calc 与えるダメージ = 与えるダメージ + 与えるダメージ * Random(5) + 1 / 100
+247: Calc SetProp("エネミーダメージMSG", 50, HanToZen(与えるダメージ))
+248: Calc P_TP = P_TP - 99
+249: Jump 000000BD.lsb:237 1
+250: Wait 1 0 0
+251: Label 000000E9
+252: Calc SetProp("エネミーダメージMSG", 50, "")
+253: Jump 000000BD.lsb:194 1
+254: Wait 1 0 0
+255: Label 000000EA
+256: Calc 与えるダメージ = E_ATK - P_DEF / 2
+257: Calc 与えるダメージ = Max(与えるダメージ, 1)
+258: Calc 与えるダメージ = 与えるダメージ + 与えるダメージ * Random(5) + 1 / 100
+259: Calc SetProp("プレイヤーダメージMSG", 50, HanToZen(与えるダメージ))
+260: Jump 000000BD.lsb:262 1
+261: Wait 1 0 0
+262: Label 000000EB
+263: Calc __メッセージ終了 = 0
+264: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F2C02120> "メッセージボックス" 1 0 0
+265: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+266: Jump 000000BD.lsb:268 1
+267: Wait 1 0 0
+268: Label 000000EC
+269: Calc SetProp("プレイヤーダメージMSG", 50, "")
+270: Jump 000000BD.lsb:278 1
+271: Wait 1 0 0
+272: Label 000000ED
+273: Calc __メッセージ終了 = 0
+274: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F2C029E0> "メッセージボックス" 1 0 0
+275: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+276: Jump 000000BD.lsb:283 1
+277: Wait 1 0 0
+278: Label 000000EE
+279: Calc P_HP = P_HP - 与えるダメージ
+280: Calc P_HP = Max(P_HP, 0)
+281: Jump 000000BD.lsb:272 1
+282: Wait 1 0 0
+283: Label 000000EF
+284: Jump 000000BD.lsb:135 1
+285: Wait 1 0 0
+286: Label 000000F4
+287: Calc __メッセージ終了 = 0
+288: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F2C03460> "メッセージボックス" 1 0 0
+289: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+290: Call メッセージボックス作成.lsb:0  1 "(標準)"
+291: Calc __メッセージ終了 = 0
+292: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F2C03930> "メッセージボックス" 1 0 0
+293: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+294: Jump 000000BD.lsb:322 1
+295: Wait 1 0 0
+296: Label 000000F5
+297: Calc __メッセージ終了 = 0
+298: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F2C03E70> "メッセージボックス" 1 0 0
+299: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+300: Jump 000000BD.lsb:322 1
+301: Wait 1 0 0
+302: Label 000000F6
+303: Calc __メッセージ終了 = 0
+304: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F7750440> "メッセージボックス" 1 0 0
+305: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+306: Call メッセージボックス作成.lsb:0  1 "(標準)"
+307: Calc __メッセージ終了 = 0
+308: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F7750910> "メッセージボックス" 1 0 0
+309: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+310: Jump 000000BD.lsb:296 1
+311: Wait 1 0 0
+312: Label 000000F7
+313: Calc __メッセージ終了 = 0
+314: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F7750E50> "メッセージボックス" 1 0 0
+315: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+316: Call メッセージボックス作成.lsb:0  1 "(標準)"
+317: Calc __メッセージ終了 = 0
+318: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F7751320> "メッセージボックス" 1 0 0
+319: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+320: Jump 000000BD.lsb:296 1
+321: Wait 1 0 0
+322: Label 000000F8
+323: Calc __メッセージ終了 = 0
+324: TextIns <livemaker.lsb.novel.TpWord object at 0x00000294F7751860> "メッセージボックス" 1 0 0
+325: Call ノベルシステム\メッセージボックス\終了待ち.lsb:0  1
+326: Jump 000000BD.lsb:328 1
+327: Wait 1 0 0
+328: Label 000000F9
+329: Call 000000BD.lsb:37  1
+330: Jump 00000001.lsb:0 1
+331: Label 00000101
+332: Wait (GetProp("メッセージボックス", 138) & Not(選択実行中)) 0 0
+333: Calc 選択実行中 = 1
+334: VarNew _tmp 4  2
+335: VarNew _tmp2 4  2
+336: VarNew _tmp3 4  2
+337: Call ノベルシステム\プレビューメニュー\■選択実行.lsb:0  1 "" "グラフィック\メッセージボックス等\戦闘コマンド.lpm" 100 100 "サウンド\SE\po.ogg" "サウンド\SE\ok.ogg" 0 _tmp _tmp2 0 _tmp3
+338: Calc 選択実行中 = 0
+339: ObjDel "VOICE"
+340: VarDel _tmp
+341: VarDel _tmp2
+342: VarDel _tmp3
+343: Jump 000000BD.lsb:178 選択値 == "エリスリトール"
+344: Jump 000000BD.lsb:205 選択値 == "アルーラレッド"
+345: Jump 000000BD.lsb:243 選択値 == "ブリリアントブルー"
+346: Wait 1 0 0

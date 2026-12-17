@@ -1,0 +1,4 @@
+# Direct LMScript command inventory for ノベルシステム/隠し選択肢/■フラグ立て.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Calc ____d_1 = 1

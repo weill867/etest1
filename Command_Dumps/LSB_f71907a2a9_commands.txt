@@ -1,0 +1,238 @@
+# Direct LMScript command inventory for ノベルシステム/プレビューメニュー/■選択実行.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+11: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+12: Calc 選択インスタンス数 = 選択インスタンス数 + 1
+13: VarNew プレビュー選択実行中 3 1 0
+14: VarNew s 4 "" 2
+15: VarNew i 1  2
+16: VarNew f 3  2
+17: VarNew im 1  2
+18: Calc 選択値 = ""
+19: Calc 選択番号 = -1
+20: Calc 選択タイムアウト = 0
+21: If @ParamStr[6]
+22: Calc im = 0
+23: Else
+24: Calc im = 4
+25: If @ParamStr[4] != ""
+26: Sound "SEメニューホバー" @ParamStr[4]  1 StatusSEVolume 0    0 1
+27: If @ParamStr[5] != ""
+28: Sound "SEメニュー選択" @ParamStr[5]  1 StatusSEVolume 0    0 1
+29: If @ParamStr[0] != ""
+30: PrevMenuNew "選択メニュー" @ParamStr[0] @ParamStr[1]   10000   0 "ノベルシステム\プレビューメニュー\■選択実行.lsc:決定" 1 0 "ノベルシステム\プレビューメニュー\■選択実行.lsc:クリック" @ParamStr[6] im  "ノベルシステム\プレビューメニュー\■選択実行.lsc:ホバー"       0    1
+31: Else
+32: PrevMenuNew "選択メニュー" "" @ParamStr[1]   10000   0 "ノベルシステム\プレビューメニュー\■選択実行.lsc:決定" 1 0 "ノベルシステム\プレビューメニュー\■選択実行.lsc:クリック" @ParamStr[6] im  "ノベルシステム\プレビューメニュー\■選択実行.lsc:ホバー"       0    1
+33: VarNew dis 4  2
+34: If @ParamStr[7] != ""
+35: Calc StringToArray(@ParamStr[7], dis)
+36: WhileInit i = 0
+36: While i < GetArraySize(dis) 29
+37: Calc SetEnabled("選択メニュー", dis[i], 0)
+38: WhileLoop i = i + 1 26
+38: If @ParamStr[8] != ""
+39: Calc StringToArray(@ParamStr[8], dis)
+40: WhileInit i = 0
+40: While i < GetArraySize(dis) 35
+41: Calc SetVisible("選択メニュー", dis[i], 0)
+42: WhileLoop i = i + 1 32
+42: Calc SetArray(選択状態, GetProp("選択メニュー", 45))
+43: Calc FillMem(選択状態, 0)
+44: If @ParamStr[10] != ""
+45: Calc StringToArray(@ParamStr[10], dis)
+46: WhileInit i = 0
+46: While i < GetArraySize(dis) 44
+47: Calc SetSelected("選択メニュー", dis[i], 1)
+48: Calc ____d_4 = 1
+50: WhileLoop i = i + 1 40
+50: Calc f = 0
+51: WhileInit i = 0
+51: While i < GetProp("選択メニュー", 45) 51
+52: If GetVisible("選択メニュー", i)
+53: Calc f = 1
+54: Break 1 51
+55: WhileLoop i = i + 1 46
+55: If Not(f)
+56: ObjDel "選択メニュー"
+57: ObjDel "SEメニューホバー"
+58: ObjDel "SEメニュー選択"
+59: VarDel プレビュー選択実行中
+60: Jump ノベルシステム\プレビューメニュー\■選択実行.lsb:121 1
+61: If Exists("裏待機キャビネット")
+62: Calc ListCompo(s, 0, "裏待機キャビネット")
+63: WhileInit i = 0
+63: While i < GetArraySize(s) 63
+64: Calc ____d_2 = s[i] ++ "_2"
+65: WhileLoop i = i + 1 60
+65: LoadCabinet "裏待機キャビネット" 1
+66: VarNew tm 1 @ParamStr[2] 2
+67: If Exists("選択メニュー_2")
+68: Calc tm = 0
+69: VarNew 右クリックメニュー禁止保存 3 右クリックメニュー禁止 2
+70: Calc 右クリックメニュー禁止 = 1
+71: Flip 1 tm 0 0 ArrayToString(s) "選択メニュー_2" 1  0 1
+72: Calc 右クリックメニュー一時禁止 = 0
+73: Calc 右クリックメニュー禁止 = 右クリックメニュー禁止保存
+74: ObjDel "選択メニュー_2"
+76: If UpperCase(ExtractFileExt(@ParamStr[9])) == ".LCM"
+77: Cinema "選択用カウントダウン"  @ParamStr[9]   10001   0  0         "ノベルシステム\プレビューメニュー\■選択実行.lsc:カウントダウン終了"  1 0 1        0 0    0    0
+78: Elseif @ParamStr[9] > 0
+79: Timer "選択用カウントダウン" @ParamStr[9] 0 "ノベルシステム\プレビューメニュー\■選択実行.lsc:カウントダウン終了" 1
+81: If __ユーザーイベント != ""
+82: Wait (プレビュー選択実行中 & Exists("選択メニュー")) 0 0
+83: Else
+84: WhileInit
+84: While (プレビュー選択実行中 & Exists("選択メニュー")) 110
+85: If __ユーザーイベント != ""
+86: VarNew __saveignore 1 GetProp("メッセージボックス", 80) 2
+87: VarNew __saveignore2 1 GetProp("メッセージボックスコントロール", 80) 2
+88: SetProp "メッセージボックス" 80 1
+89: SetProp "メッセージボックス" 81 1
+90: SetProp "メッセージボックスコントロール" 80 1
+91: SetProp "選択メニュー" 27 1
+92: SetProp "選択メニュー" 80 1
+93: MesNew "メッセージボックス右クリック"    640 480              0  "ノベルシステム\メッセージボックス\イベント.lsc"         "ノベルシステム\メッセージボックス\右クリック時終了.lsc"  0 1 0                0    1
+94: Call ノベルシステム\プレビューメニュー\■選択実行.lsb:155  1
+95: If __ユーザーイベント == "rclick"
+99: Elseif __ユーザーイベント == "link"
+103: Elseif __ユーザーイベント == "mesctrl"
+107: Calc __ユーザーイベント = ""
+108: Call ノベルシステム\プレビューメニュー\■選択実行.lsb:200  1
+109: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+110: SetProp "選択メニュー" 27 0
+111: SetProp "選択メニュー" 80 im
+112: SetProp "メッセージボックス" 81 0
+113: SetProp "メッセージボックス" 80 __saveignore
+114: SetProp "メッセージボックスコントロール" 80 __saveignore2
+115: VarDel __saveignore
+116: VarDel __saveignore2
+117: ObjDel "メッセージボックス右クリック"
+118: Calc __メッセージ終了 = 0
+119: If シナリオジャンプ
+120: Calc シナリオジャンプ = 0
+124: WhileLoop  81
+124: ObjDel "選択用カウントダウン"
+125: VarNew compo 4 "選択メニュー" 2
+126: If @ParamStr[0] != ""
+127: Calc compo = @ParamStr[0]
+128: If @ParamStr[3] >= 0
+129: Flip 1 @ParamStr[3] 0 0 compo 1  0 1
+133: VarDel プレビュー選択実行中
+134: Wait GetProp("SEメニュー選択", 138) 0 0
+135: ObjDel "SEメニューホバー"
+136: ObjDel "SEメニュー選択"
+137: Calc テキスト停止 = 0
+138: Label 終了処理
+139: Calc 選択インスタンス数 = 選択インスタンス数 - 1
+140: Calc 最終選択値 = 選択値
+141: Calc 最終選択番号 = 選択番号
+142: Calc 最終選択状態 = 選択状態
+143: Calc 最終選択タイムアウト = 選択タイムアウト
+144: Exit 1
+145: Label ホバー
+146: If (Exists("SEメニューホバー") & GetEnabled(@Sender, @ParamStr[1]))
+147: MediaPlay "SEメニューホバー"
+148: Exit 1
+149: Label クリック
+150: If Exists("SEメニュー選択")
+151: MediaPlay "SEメニュー選択"
+152: If GetGroupIndex(@Sender, @ParamStr[1]) != 0
+153: Calc ____d_4 = GetSelected(@Sender, @ParamStr[1])
+154: Else
+155: SetProp @Sender 147 0
+156: SetProp @Sender 80 1
+157: ObjDel "選択用カウントダウン"
+158: Calc テキスト停止 = 1
+159: Exit 1
+160: Label 決定
+161: If GetGroupIndex(@Sender, @ParamStr[1]) == 0
+162: Calc 選択値 = @ParamStr[0]
+163: Calc 選択番号 = @ParamStr[1]
+164: Calc プレビュー選択実行中 = 0
+165: Exit 1
+166: Label カウントダウン終了
+167: Calc プレビュー選択実行中 = 0
+168: Calc 選択タイムアウト = 1
+169: SetProp "選択メニュー" 147 0
+170: SetProp "選択メニュー" 80 1
+171: Exit 1
+172: Label 状態保存
+173: VarNew cnt 1 選択インスタンス数 + 1 2
+174: VarNew n 1 選択インスタンス数 2
+175: Calc SetProp("SEメニューホバー", 0, "SEメニューホバー" ++ n)
+176: Calc SetProp("SEメニュー選択", 0, "SEメニュー選択" ++ n)
+177: Calc SetProp("選択メニュー", 27, 1)
+178: Calc SetProp("選択メニュー", 0, "選択メニュー" ++ n)
+179: Calc SetProp("選択用カウントダウン", 27, 1)
+180: Calc SetProp("選択用カウントダウン", 0, "選択用カウントダウン" ++ n)
+181: Calc SetArray(保存_選択値, cnt)
+182: Calc ____d_0 = 選択値
+183: Calc SetArray(保存_選択番号, cnt)
+184: Calc ____d_0 = 選択番号
+185: Calc SetArray(保存_選択状態, cnt)
+186: Calc ____d_0 = 選択状態
+187: Calc SetArray(保存_選択タイムアウト, cnt)
+188: Calc ____d_0 = 選択タイムアウト
+189: Calc SetArray(保存_プレビュー選択実行中, cnt)
+190: Calc ____d_0 = 0
+191: If VarExists("プレビュー選択実行中")
+192: Calc ____d_0 = プレビュー選択実行中
+193: If Exists("ダイアログ土台")
+194: VarNew ss 4  2
+195: VarNew i 1  2
+196: Calc ListCompo(ss, 0, "ダイアログ土台", 1)
+197: WhileInit i = 0
+197: While i < GetArraySize(ss) 188
+198: If GetProp(ss[i], 140) == 5
+199: Calc SetProp(ss[i], 98, 1)
+200: Else
+201: Calc SetProp(ss[i], 27, 1)
+202: Calc SetProp(ss[i], 0, ss[i] ++ "_" ++ n)
+203: WhileLoop i = i + 1 181
+203: Calc SetProp("ダイアログ土台", 12, GetProp("ダイアログ土台", 12) - 1)
+204: Calc SetProp("ダイアログ土台", 0, "ダイアログ土台" ++ "_" ++ n)
+205: If VarExists("入力OK")
+206: Calc SetArray(保存_入力OK, cnt)
+207: Calc ____d_0 = 入力OK
+208: Calc SetArray(保存_入力変数, cnt)
+209: Calc ____d_0 = 入力変数
+210: Calc SetArray(保存_入力最大, cnt)
+211: Calc ____d_0 = 入力最大
+212: Calc SetArray(保存_入力最小, cnt)
+213: Calc ____d_0 = 入力最小
+214: Exit 1
+215: Label 状態復帰
+216: VarNew n 1 選択インスタンス数 2
+217: Calc SetProp("選択メニュー" ++ n, 0, "選択メニュー")
+218: Calc SetProp("選択メニュー", 27, 0)
+219: Calc SetProp("選択用カウントダウン" ++ n, 0, "選択用カウントダウン")
+220: Calc SetProp("選択用カウントダウン", 27, 0)
+221: Calc SetProp("SEメニューホバー" ++ n, 0, "SEメニューホバー")
+222: Calc SetProp("SEメニュー選択" ++ n, 0, "SEメニュー選択")
+223: Calc 選択値 = 保存_選択値[n]
+224: Calc 選択番号 = 保存_選択番号[n]
+225: Calc 選択状態 = 保存_選択状態[n]
+226: Calc 選択タイムアウト = 保存_選択タイムアウト[n]
+227: If 保存_プレビュー選択実行中[n]
+228: VarNew プレビュー選択実行中 3 1 0
+229: Calc 選択実行中 = 選択インスタンス数 > 0
+230: If Exists("ダイアログ土台" ++ "_" ++ n)
+231: VarNew ss 4  2
+232: VarNew i 1  2
+233: Calc ListCompo(ss, 0, "ダイアログ土台" ++ "_" ++ n, 1)
+234: WhileInit i = 0
+234: While i < GetArraySize(ss) 227
+235: If GetProp(ss[i], 140) == 5
+236: Calc SetProp(ss[i], 98, 0)
+237: Else
+238: Calc SetProp(ss[i], 27, 0)
+239: Calc SetProp(ss[i], 0, Copy(ss[i], 1, Length(ss[i]) - 1 - Length(n)))
+240: WhileLoop i = i + 1 220
+240: Calc SetProp("ダイアログ土台" ++ "_" ++ n, 0, "ダイアログ土台")
+241: Calc SetProp("ダイアログ土台", 12, GetProp("ダイアログ土台", 12) + 1)
+242: If GetArraySize(保存_入力OK) > n
+243: VarNew 入力OK 3 保存_入力OK[n] 0
+244: VarNew 入力変数 4 保存_入力変数[n] 0
+245: VarNew 入力最大 1 保存_入力最大[n] 0
+246: VarNew 入力最小 1 保存_入力最小[n] 0
+247: Exit 1

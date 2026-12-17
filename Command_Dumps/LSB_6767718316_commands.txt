@@ -1,0 +1,10 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/履歴アイドル時.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Exit Not(@RClick)
+1: Label 履歴終了
+2: ObjDel "履歴用メッセージボックス"
+3: If VarExists("メッセージスクロールバー")
+4: SetProp メッセージスクロールバー 125 @HistoryCount
+5: SetProp メッセージボックス 47 1
+6: SetProp "メッセージカーソル" 47 1

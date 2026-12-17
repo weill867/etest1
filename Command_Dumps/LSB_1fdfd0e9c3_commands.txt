@@ -1,0 +1,15 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/スキップクリアチェック.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: If 自動送り
+2: If (((((@LClick | @RClick) | @KeyClick[13]) | @KeyClick[32]) | (@KeyPush[17] & CTRLスキップON)) | @KeyClick[27])
+3: ObjDel "自動送りタイマー"
+4: Calc 自動送り = 0
+5: Calc 自動送りフラグ = 0
+6: If 既読メッセージスキップ
+8: If ((((@LClick | @RClick) | @KeyClick[13]) | @KeyClick[32]) | @KeyClick[27])
+9: Calc メッセージスキップ = 0
+10: Calc 既読スキップ使用済み = 1
+11: If Not(既読)
+12: SetProp メッセージボックス 82 StatusTextSpeed
+13: SetProp メッセージボックス 26 0

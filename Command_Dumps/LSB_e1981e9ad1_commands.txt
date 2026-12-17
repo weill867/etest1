@@ -1,0 +1,20 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/ディスプレイモード確認.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: BoxNew "ダミー背景"   0 0 @ScrWidth @ScrHeight 0   128 GetProp("システムオプションディスプレイメニュー", 12) + 1   0 0          1 0 1        0    0
+1: Call ノベルシステム\メッセージダイアログ\■ダイアログ表示.lsb:9  1 "この設定を保存しますか？\r\nあと10秒で元に戻ります" 1
+2: VarNew yesno 3  0
+3: VarNew sec 1 10000 2
+4: VarNew tm 1 @TickCount 2
+5: WhileInit
+5: While (sec > 0 & Exists("ダイアログ土台")) 11
+6: Calc sec = 10999 - @TickCount - tm
+7: SetProp "ダイアログキャプション" 50 "この設定を保存しますか？\r\nあと" ++ sec / 1000 ++ "秒で元に戻ります"
+8: DoEvent
+9: WhileLoop  6
+9: If sec <= 0
+10: Calc @Result = yesno
+11: VarDel yesno
+12: ObjDel "ダイアログ土台"
+13: ObjDel "ダミー背景"
+14: Exit 1

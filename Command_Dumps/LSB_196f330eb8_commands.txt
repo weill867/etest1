@@ -1,0 +1,30 @@
+# Direct LMScript command inventory for ノベルシステム/■オプション_フォント選択.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: VarNew x 1  2
+2: VarNew y 1  2
+3: VarNew pri 1  2
+4: Call ノベルシステム\■関数.lsb:0 pri 1
+5: BoxNew "メニュー背景"   0 0 @ScrWidth @ScrHeight -1    pri + 1   0 0     "ノベルシステム\■シナリオ回想.lsc:右ボタンダウン"     1 0 0        0    0
+6: If @ParamCount >= 1
+7: Calc x = @ParamStr[0]
+8: Else
+9: Calc x = @MouseX
+10: If @ParamCount >= 2
+11: Calc y = @ParamStr[1]
+12: Else
+13: Calc y = @MouseY
+14: If "" == ""
+15: Menu "システムオプションフォントメニュー" "メニュー背景" x y 4194304 1 12632256  GetProp("システムオプションメニュー", 12) + 1 "ＭＳ Ｐゴシック" 21 1 8 8421504  16777215 1 -1 1           1 10 @Fonts 16 8 0                "ノベルシステム\画像\メニュースクロールバー.gal" "ノベルシステム\画像\メニューチェック.gal" 0 "ノベルシステム\システムメニュー\オプションフォント選択時.lsc" 1 "ノベルシステム\システムメニュー\オプションオープン前.lsc"   "ノベルシステム\システムメニュー\オプションフォントクローズ後.lsc" 0  "ノベルシステム\画像\hand.cur"                  1
+16: Else
+17: Menu "システムオプションフォントメニュー" "メニュー背景" x y -1 0 -1  GetProp("システムオプションメニュー", 12) + 1 "ＭＳ Ｐゴシック" 21 1 8 8421504  16777215 1 -1 1           1 10 @Fonts 16 8 0 "" "" "" "" "" "" "" "" ""       "" "" 0 "ノベルシステム\システムメニュー\オプションフォント選択時.lsc" 1 "ノベルシステム\システムメニュー\オプションオープン前.lsc"   "ノベルシステム\システムメニュー\オプションフォントクローズ後.lsc" 0  "ノベルシステム\画像\hand.cur"                  1
+18: VarNew S 4  2
+19: VarNew n 1  2
+20: GetProp "システムオプションフォントメニュー" 50 S
+21: Calc StringToArray(S, S)
+22: Calc n = IndexOfStr(S, StatusFontName)
+23: If n >= 0
+24: Calc SetCheck("システムオプションフォントメニュー", n, 1)
+25: SetProp "システムオプションフォントメニュー" 97 n
+26: Wait Exists("システムオプションフォントメニュー") 0 0
+27: ObjDel "メニュー背景"

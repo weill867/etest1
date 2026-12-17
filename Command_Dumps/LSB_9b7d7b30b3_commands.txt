@@ -1,0 +1,6 @@
+# Direct LMScript command inventory for ノベルシステム/隠し選択肢/■ゲーム開始時.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: VarNew 隠し選択肢 3  0
+1: Calc SetArray(隠し選択肢, GetArraySize(ステータス隠し選択肢))
+2: Calc CopyMem(隠し選択肢, ステータス隠し選択肢)

@@ -1,0 +1,11 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/右クリック時終了.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: If GetProp(@Sender, 81)
+1: SetProp @Sender 81 0
+2: VarNew n 1  2
+3: GetProp @Sender 44 n
+4: If n < GetProp(@Sender, 45) - 1
+5: SetProp @Sender 44 n + 1
+6: Else
+7: TextClr @Sender

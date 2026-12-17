@@ -1,0 +1,5 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージダイアログ/ボタン押下.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Calc yesno = @Sender == "ダイアログOK"
+1: ObjDel "ダイアログ土台"

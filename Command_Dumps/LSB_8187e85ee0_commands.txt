@@ -1,0 +1,59 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/セーブ.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: VarNew S 4 セーブキャプション 2
+2: VarNew SS 4  2
+3: VarNew n 1  2
+5: If S == ""
+6: GetProp メッセージボックス 50 S
+7: Calc S = StringReplace(S, "\r\n", "　", 1)
+8: If (選択実行中 & S == "")
+9: Calc S = "行動選択中"
+10: Calc S = FixStr(Copy(S, 1, 34))
+12: VarNew f 3  2
+13: SetProp @Sender 80 1
+14: If (1 & True)
+15: VarNew __セーブメモ 4  0
+16: Calc __セーブメモ = S
+17: Call ノベルシステム\システムメニュー\セーブメモ.lsb:0 f 1 1 + @ParamStr[1] ++ "番にセーブします" 1 "メモ,1," ++ 34 ++ ",__セーブメモ" "C" "C"
+18: Calc S = __セーブメモ
+19: Calc S = FixStr(Copy(__セーブメモ, 1, 34))
+20: Else
+21: Call ノベルシステム\メッセージダイアログ\■ダイアログ表示.lsb:0 f 1 1 + @ParamStr[1] ++ "番にセーブします" 1
+22: SetProp @Sender 80 0
+23: Exit Not(f)
+25: If ステータス最終セーブ番号 >= 0
+26: Calc SetCheck(@Sender, ステータス最終セーブ番号, 0)
+28: VarNew __s 4 "" 2
+29: If True
+30: Calc __s = Copy(@Year, 3, 2) ++ "/" ++ IntToStr(@Month, 2) ++ "/" ++ IntToStr(@Day, 2) ++ " "
+31: Elseif False
+32: Calc __s = IntToStr(@Month, 2) ++ "/" ++ IntToStr(@Day, 2) ++ " "
+33: If False
+34: Calc __s = __s ++ IntToStr(@Hour, 2) ++ ":" ++ IntToStr(@Min, 2) ++ ":" ++ IntToStr(@Sec, 2) ++ " "
+35: Elseif True
+36: Calc __s = __s ++ IntToStr(@Hour, 2) ++ ":" ++ IntToStr(@Min, 2) ++ " "
+37: Calc S = Trim(__s ++ S)
+39: Calc S = IntToStr(1 + @ParamStr[1], 2) ++ ". " ++ S
+40: GetProp @Sender 97 n
+41: GameSave @ParamStr[1] ノベルシステム\システムメニュー\セーブ.lsb 46 Container: \n    entries = ListContainer: \n        Container: \n            type = (enum) To 1\n            name = u'____arg' (total 7)\n            count = 1\n            func = None\n            operands = ListContainer: \n                Container: \n                    type = (enum) Var 0\n                    value = u'S' (total 1)
+42: Calc CopyFile("mem:__savescr.gal", "save:__savescr" ++ @ParamStr[1] ++ ".gal")
+44: GetProp @Sender 50 SS
+45: Calc StringToArray(SS, SS)
+46: Calc ____d_1 = S
+47: SetProp @Sender 50 ArrayToString(SS)
+48: SetProp @Sender 97 n
+49: Calc ステータス最終セーブ番号 = @ParamStr[1]
+50: Calc SetCheck(@Sender, @ParamStr[1], 1)
+51: SetProp @Sender 3 @ScrWidth - GetProp(@Sender, 5) / 2
+52: Exit 1
+53: Label ロード後コール
+54: LoadCabinet "キャビネット" 1
+55: Call ノベルシステム\システムメニュー\音量再設定.lsb:0  1
+56: ObjDel "セーブメニュー"
+57: ObjDel "タイトルライン"
+58: ObjDel "タイトル背景"
+59: ObjDel "メニュー背景"
+63: ImgNew "__tmpscreen"  "mem:screen.gal"     10000000    0 0             1 0 1 0  0  0 0       0    0
+64: VarNew ___count 1 @StackCount 0
+65: Flip 1 500 0 0 "__tmpscreen" 1 "" 0 1 0 0

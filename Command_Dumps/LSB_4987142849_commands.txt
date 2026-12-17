@@ -1,0 +1,6 @@
+# Direct LMScript command inventory for ノベルシステム/■オプション_サウンド再生.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: If @ParamCount > 0
+2: Calc StatusSoundON = @ParamStr[0]
+3: Calc @SoundON = StatusSoundON

@@ -1,0 +1,89 @@
+# Direct LMScript command inventory for ノベルシステム/■オプション_音量調節.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: VarNew x 1  2
+2: VarNew y 1  2
+3: VarNew pri 1  2
+4: Call ノベルシステム\■関数.lsb:0 pri 1
+5: BoxNew "メニュー背景"   0 0 @ScrWidth @ScrHeight -1    pri + 1   0 0     "ノベルシステム\■シナリオ回想.lsc:右ボタンダウン"     1 0 0        0    0
+6: VarNew __x1 1  2
+7: VarNew __x2 1  2
+8: VarNew __y 1  2
+9: VarNew __i 1  2
+10: VarNew __n 1  2
+11: VarNew __wd 1 0 2
+12: VarNew __vwd 1 0 2
+13: VarNew __swd 1 0 2
+14: VarNew __ht 1 0 2
+15: VarNew __aht 1 0 2
+16: VarNew __items 4  2
+17: VarNew __item 4  2
+18: VarNew __col 1  2
+19: VarNew __act 4  2
+20: VarNew __vols 1  2
+21: SetProp "システムオプションメニュー" 80 1
+22: If "" == ""
+23: BoxNew "音量背景" "メニュー背景"    376 28 4194304 1 16777215  GetProp("システムオプションメニュー", 12) + 1   0 0          1 0 1        0    0
+24: Else
+25: ImgNew "音量背景" "メニュー背景" ""     GetProp("システムオプションメニュー", 12) + 1    0 0             1 0 1             0    0
+27: Calc StringToArray("BGM\r\n効果音\r\nセリフ", __items)
+28: Calc StringToArray(StatusBGMVolume ++ "\r\n" ++ StatusSEVolume ++ "\r\n" ++ StatusVoiceVolume, __vols)
+29: Calc __y = 22
+30: Calc __aht = 0
+31: WhileInit __i = 0
+31: While __i < GetArraySize(__items) 58
+32: Calc __item = __items[__i]
+33: Calc __n = IndexOfStr(システムメニュー項目値, "オプション_音量調節_" ++ __item)
+34: Continue __n < 0 57
+35: If __aht == 0
+36: Calc __col = 16777215
+37: Else
+38: Calc __col = 12632256
+39: Caption "ラベル音量" ++ __item "音量背景"  16       "ＭＳ ゴシック" 24 1  __col 1 0 0           1 システムメニュー項目名[__n] 0 0 1  0        0    0
+40: If "" == ""
+41: SliderNew "スライダー音量" ++ __item "音量背景" "ノベルシステム\画像\スライダー・バー.gal"       0 "ノベルシステム\システムメニュー\オプションサウンドスライダー変化時.lsc"     "ノベルシステム\システムメニュー\右クリック時.lsc"    1 0 0        "ノベルシステム\画像\スライダー・つまみ.gal" "ノベルシステム\画像\スライダー・ボタン.gal" 0 1000 __vols[__i] 0 10   "ノベルシステム\システムメニュー\音量キー押下.lsc"   1
+42: Else
+43: SliderNew "スライダー音量" ++ __item "音量背景" ""       0 "ノベルシステム\システムメニュー\オプションサウンドスライダー変化時.lsc"     "ノベルシステム\システムメニュー\右クリック時.lsc"    1 0 0        "" "" 0 1000 __vols[__i] 0 10   "ノベルシステム\システムメニュー\音量キー押下.lsc"   1    0
+44: Caption "ラベル音量" ++ __item ++ "値" "音量背景"  309       "ＭＳ ゴシック" 24 1  __col 1 0 0           1 "Mute" 0 0 1  0        0    0
+45: Calc __ht = Max(GetProp("ラベル音量" ++ __item, 6), GetProp("スライダー音量" ++ __item, 6))
+46: SetProp "ラベル音量" ++ __item 4 __y + __ht - GetProp("ラベル音量" ++ __item, 6) / 2
+47: SetProp "スライダー音量" ++ __item 4 __y + __ht - GetProp("スライダー音量" ++ __item, 6) / 2
+48: SetProp "ラベル音量" ++ __item ++ "値" 4 GetProp("ラベル音量" ++ __item, 4)
+49: If __act == ""
+50: Calc __act = "スライダー音量" ++ __item
+51: Calc __wd = Max(__wd, GetProp("ラベル音量" ++ __item, 5))
+52: Calc __vwd = GetProp("ラベル音量" ++ __item ++ "値", 5)
+53: Calc __swd = GetProp("スライダー音量" ++ __item, 5)
+54: Calc __y = __y + __ht + 16
+55: If __aht > 0
+56: Calc __aht = __aht + 16
+57: Calc __aht = __aht + __ht
+58: WhileLoop __i = __i + 1 30
+58: Calc __aht = __aht + 44
+60: Calc __x1 = 16 + __wd + 4
+61: Calc __x2 = __x1 + __swd + 4
+62: WhileInit __i = 0
+62: While __i < GetArraySize(__items) 68
+63: Calc __item = __items[__i]
+64: SetProp "ラベル音量" ++ __item 3 16 + __wd - GetProp("ラベル音量" ++ __item, 5)
+65: SetProp "スライダー音量" ++ __item 3 __x1
+66: SetProp "ラベル音量" ++ __item ++ "値" 3 __x2
+67: WhileLoop __i = __i + 1 62
+67: If "" == ""
+68: SetProp "音量背景" 5 __x2 + __vwd + 16
+69: SetProp "音量背景" 6 __aht
+70: If @ParamCount >= 1
+71: Calc x = @ParamStr[0]
+72: Else
+73: Calc x = Max(4, Min(@ScrWidth - GetProp("音量背景", 5) - 4, @MouseX))
+74: If @ParamCount >= 2
+75: Calc y = @ParamStr[1]
+76: Else
+77: Calc y = Max(4, Min(@ScrHeight - GetProp("音量背景", 6) - 4, @MouseY))
+78: SetProp "音量背景" 3 x
+79: SetProp "音量背景" 4 y
+80: Call ノベルシステム\システムメニュー\オプションサウンドスライダー変化時.lsb:11  1
+81: If __act != ""
+82: Calc @ActiveCompo = __act
+83: Wait Exists("音量背景") 0 0
+84: ObjDel "メニュー背景"

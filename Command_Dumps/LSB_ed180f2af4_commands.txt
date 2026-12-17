@@ -1,0 +1,47 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/終了.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: If GetProp(メッセージボックス, 81)
+1: ObjDel "メッセージカーソル"
+2: SetProp メッセージボックス 81 0
+3: VarNew vis 3 0 2
+4: If Exists(メッセージボックス土台)
+5: Calc vis = GetProp(メッセージボックス土台, 47)
+6: Else
+7: Calc vis = GetProp(メッセージボックス, 47)
+8: VarNew s 4 GetProp(メッセージボックス, 50) 2
+9: If s == "\r\n"
+10: Calc s = ""
+11: If ((Not(vis) | s == "") | 強制テキストクリア)
+12: Calc 強制テキストクリア = 0
+13: VarNew n 1  2
+14: GetProp メッセージボックス 44 n
+15: If n < GetProp(メッセージボックス, 45) - 1
+16: SetProp メッセージボックス 44 n + 1
+17: Else
+18: TextClr メッセージボックス
+19: Elseif (Not(選択実行中) & __要改ページ)
+20: VarNew x 1 __テキスト用カーソルX 2
+21: VarNew y 1 __テキスト用カーソルY 2
+22: If x < 0
+23: Calc x = GetProp(メッセージボックス, 3) + GetProp(メッセージボックス, 78)
+24: If __テキスト用カーソル改ページ != ""
+25: ImgNew "メッセージカーソル" メッセージボックス土台 __テキスト用カーソル改ページ x    GetProp(メッセージボックス, 12) + 1    0 1             1 0 1 0  0          0    0
+26: Else
+27: ImgNew "メッセージカーソル" メッセージボックス土台 "ノベルシステム\画像\メッセージ次のページ.gal" x    GetProp(メッセージボックス, 12) + 1    0 1             1 0 1 0  0          0    0
+28: If y < 0
+29: Calc y = GetProp(メッセージボックス, 4) + GetProp(メッセージボックス, 79) + Max(GetProp("メッセージカーソル", 6), GetProp(メッセージボックス, 161)) - GetProp("メッセージカーソル", 6) / 2
+30: SetProp "メッセージカーソル" 4 y
+31: If 自動送り
+32: VarNew tm 1 0 2
+33: If StatusVoiceVolume > 0
+34: If ((Exists("VOICE") & GetProp("VOICE", 138)) & Not(GetProp("VOICE", 29)))
+35: Calc tm = GetProp("VOICE", 45) - GetProp("VOICE", 44)
+36: If ((Exists("VOICE2") & GetProp("VOICE2", 138)) & Not(GetProp("VOICE2", 29)))
+37: Calc tm = Max(tm, GetProp("VOICE2", 45) - GetProp("VOICE2", 44))
+38: Timer "自動送りタイマー" StatusAutoTextWait + tm 0 "ノベルシステム\メッセージボックス\自動送り.lsc" 1
+39: Calc __要改ページ = 1
+40: If VarExists("メッセージスクロールバー")
+41: SetProp メッセージスクロールバー 124 @HistoryCount
+42: SetProp メッセージスクロールバー 125 @HistoryCount
+43: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1

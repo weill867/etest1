@@ -1,0 +1,19 @@
+# Direct LMScript command inventory for シーン回想.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: If Int(@ParamStr[0]) == 0
+1: Call 00000001.lsb:71  1
+2: Elseif Int(@ParamStr[0]) == 1
+3: Call 00000001.lsb:74  1
+4: Elseif Int(@ParamStr[0]) == 2
+5: Call 00000001.lsb:77  1
+6: Elseif Int(@ParamStr[0]) == 3
+7: Call 00000001.lsb:80  1
+8: Elseif Int(@ParamStr[0]) == 4
+9: Call 00000001.lsb:83  1
+10: Elseif Int(@ParamStr[0]) == 5
+11: Call 00000001.lsb:86  1
+12: Elseif Int(@ParamStr[0]) == 6
+13: Call 00000001.lsb:89  1
+14: Elseif Int(@ParamStr[0]) == 7
+15: Call 00000001.lsb:92  1

@@ -1,0 +1,42 @@
+# Direct LMScript command inventory for ノベルシステム/■オプション_ディスプレイモード.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: Exit @DisplayModeCount == 0
+2: VarNew x 1  2
+3: VarNew y 1  2
+4: VarNew pri 1  2
+5: Call ノベルシステム\■関数.lsb:0 pri 1
+6: BoxNew "メニュー背景"   0 0 @ScrWidth @ScrHeight -1    pri + 1   0 0     "ノベルシステム\■シナリオ回想.lsc:右ボタンダウン"     1 0 0        0    0
+7: If @ParamCount >= 1
+8: Calc x = @ParamStr[0]
+9: Else
+10: Calc x = @MouseX
+11: If @ParamCount >= 2
+12: Calc y = @ParamStr[1]
+13: Else
+14: Calc y = @MouseY
+15: VarNew i 1  2
+16: VarNew wd 1  2
+17: VarNew ht 1  2
+18: VarNew bp 1  2
+19: VarNew ref 1  2
+20: VarNew S 4  2
+21: Calc SetArray(S, @DisplayModeCount)
+22: WhileInit i = 0
+22: While i < @DisplayModeCount 30
+23: Calc GetDisplayMode(i, wd, ht, bp, ref)
+24: Calc ____d_3 = wd ++ "x" ++ ht ++ "x" ++ bp ++ " "
+25: If ref > 0
+26: Calc ____d_2 = S[i] ++ ref ++ "Hz"
+27: Else
+28: Calc ____d_2 = S[i] ++ "-Hz"
+29: WhileLoop i = i + 1 22
+29: SetProp "システムオプションメニュー" 80 1
+30: If "" == ""
+31: Menu "システムオプションディスプレイメニュー" "メニュー背景" x y 4194304 1 12632256  GetProp("システムオプションメニュー", 12) + 1 "ＭＳ Ｐゴシック" 21 1 8 8421504  16777215 1 -1 1           1 10 ArrayToString(S) 16 8 0                "ノベルシステム\画像\メニュースクロールバー.gal" "ノベルシステム\画像\メニューチェック.gal" 0 "ノベルシステム\システムメニュー\オプションディスプレイ選択時.lsc" 1 "ノベルシステム\システムメニュー\オプションオープン前.lsc"   "ノベルシステム\システムメニュー\オプションフォントクローズ後.lsc" 0  "ノベルシステム\画像\hand.cur"                  1
+32: Else
+33: Menu "システムオプションディスプレイメニュー" "メニュー背景" x y -1 0 -1  GetProp("システムオプションメニュー", 12) + 1 "ＭＳ Ｐゴシック" 21 1 8 8421504  16777215 1 -1 1           1 10 ArrayToString(S) 16 8 0 "" "" "" "" "" "" "" "" ""       "" "" 0 "ノベルシステム\システムメニュー\オプションディスプレイ選択時.lsc" 1 "ノベルシステム\システムメニュー\オプションオープン前.lsc"   "ノベルシステム\システムメニュー\オプションフォントクローズ後.lsc" 0  "ノベルシステム\画像\hand.cur"                  1
+34: Calc SetCheck("システムオプションディスプレイメニュー", @DisplayModeIndex, 1)
+35: SetProp "システムオプションディスプレイメニュー" 97 @DisplayModeIndex
+36: Wait Exists("システムオプションディスプレイメニュー") 0 0
+37: ObjDel "メニュー背景"

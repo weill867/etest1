@@ -1,0 +1,54 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージダイアログ/■ダイアログ表示.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Call ノベルシステム\メッセージダイアログ\■ダイアログ表示.lsb:9  1 @ParamStr[0] @ParamStr[1]
+1: VarNew yesno 3  0
+2: WhileInit
+2: While Exists("ダイアログ土台") 6
+3: DoEvent
+4: WhileLoop  3
+4: Calc @Result = yesno
+5: VarDel yesno
+6: Exit 1
+7: Label ボックス作成
+8: BoxNew "ダイアログ土台"   0 0 @ScrWidth @ScrHeight -1    11000              1  0            0
+9: Caption "ダイアログキャプション" "ダイアログ土台"      1   "ＭＳ ゴシック" 18 1 4 0 0             1 @ParamStr[0] 0  0  0            0
+10: If "" == ""
+11: Button "ダイアログOK" "ダイアログ土台" "ノベルシステム\画像\btn.gal"     1   "ＭＳ Ｐゴシック" 12 0 0 0 0  "ノベルシステム\メッセージダイアログ\ボタン押下.lsc"     1 "OK" 0 0 "ノベルシステム\画像\btn_hover.gal" "ノベルシステム\画像\btn_down.gal"  0 0 1  0           0 "ノベルシステム\メッセージダイアログ\キー押下.lsc"   1
+12: If @ParamStr[1] == 1
+13: Button "ダイアログCANCEL" "ダイアログ土台" "ノベルシステム\画像\btn.gal"     1   "ＭＳ Ｐゴシック" 12 0 0 0 0  "ノベルシステム\メッセージダイアログ\ボタン押下.lsc"     1 "キャンセル" 0 0 "ノベルシステム\画像\btn_hover.gal" "ノベルシステム\画像\btn_down.gal"  0 0 1  0           0 "ノベルシステム\メッセージダイアログ\キー押下.lsc"   1
+14: Else
+15: Button "ダイアログOK" "ダイアログ土台" ""     1   "ＭＳ Ｐゴシック" 12 0 0 0 0  "ノベルシステム\メッセージダイアログ\ボタン押下.lsc"     1 "OK" 0 0 "" ""  0 0 1  0           0 "ノベルシステム\メッセージダイアログ\キー押下.lsc"   1
+16: If @ParamStr[1] == 1
+17: Button "ダイアログCANCEL" "ダイアログ土台" ""     1   "ＭＳ Ｐゴシック" 12 0 0 0 0  "ノベルシステム\メッセージダイアログ\ボタン押下.lsc"     1 "キャンセル" 0 0 "" ""  0 0 1  0           0 "ノベルシステム\メッセージダイアログ\キー押下.lsc"   1
+18: VarNew wd 1 Max(GetProp("ダイアログキャプション", 5) + 32, GetProp("ダイアログOK", 5) + GetProp("ダイアログCANCEL", 5) + 8 + 32) 2
+19: VarNew ht 1 32 + GetProp("ダイアログキャプション", 6) + 8 + GetProp("ダイアログOK", 6) 2
+20: VarNew x 1 @ScrWidth - wd / 2 2
+21: VarNew y 1 @ScrHeight - ht / 2 2
+22: If "" == ""
+23: ImgNew "ダイアログ左上" "ダイアログ土台" "ノベルシステム\画像\ダイアログ画像左上.gal" x y       0 0             1 0 0 0  0  0 0       0    0
+24: ImgNew "ダイアログ右上" "ダイアログ土台" "ノベルシステム\画像\ダイアログ画像右上.gal" x + wd - GetProp("ダイアログ左上", 5) y       0 0             1 0 0 0  0  0 0       0    0
+25: ImgNew "ダイアログ左下" "ダイアログ土台" "ノベルシステム\画像\ダイアログ画像左下.gal" x y + ht - GetProp("ダイアログ左下", 6)       0 0             1 0 0 0  0  0 0       0    0
+26: ImgNew "ダイアログ右下" "ダイアログ土台" "ノベルシステム\画像\ダイアログ画像右下.gal" x + wd - GetProp("ダイアログ右下", 5) y + ht - GetProp("ダイアログ右下", 6)       0 0             1 0 0 0  0  0 0       0    0
+27: TileNew "ダイアログ上" "ダイアログ土台" "ノベルシステム\画像\ダイアログ画像上.gal" x + GetProp("ダイアログ左上", 5) y wd - GetProp("ダイアログ左上", 5) - GetProp("ダイアログ右上", 5) GetProp("ダイアログ上", 91)    0          1 0     0 0         0    0
+28: TileNew "ダイアログ下" "ダイアログ土台" "ノベルシステム\画像\ダイアログ画像下.gal" x + GetProp("ダイアログ左上", 5) y + ht - GetProp("ダイアログ下", 91) wd - GetProp("ダイアログ左上", 5) - GetProp("ダイアログ右上", 5) GetProp("ダイアログ下", 91)    0          1 0     0 0         0    0
+29: TileNew "ダイアログ左" "ダイアログ土台" "ノベルシステム\画像\ダイアログ画像左.gal" x y + GetProp("ダイアログ左上", 6) GetProp("ダイアログ左", 90) ht - GetProp("ダイアログ左上", 6) - GetProp("ダイアログ左下", 6)    0          1 0     0 0         0    0
+30: TileNew "ダイアログ右" "ダイアログ土台" "ノベルシステム\画像\ダイアログ画像右.gal" x + wd - GetProp("ダイアログ右", 90) y + GetProp("ダイアログ左上", 6) GetProp("ダイアログ右", 90) ht - GetProp("ダイアログ左上", 6) - GetProp("ダイアログ左下", 6)    0          1 0     0 0         0    0
+31: TileNew "ダイアログ背景" "ダイアログ土台" "ノベルシステム\画像\ダイアログ画像背景.gal" x + GetProp("ダイアログ左上", 5) y + GetProp("ダイアログ左上", 6) wd - GetProp("ダイアログ左上", 5) - GetProp("ダイアログ右上", 5) ht - GetProp("ダイアログ左上", 6) - GetProp("ダイアログ左下", 6)    0          1 0     0 0         0    0
+32: Else
+33: ImgNew "ダイアログ左上" "ダイアログ土台" "" x y       0 0             1 0 0 0  0  0 0       0    0
+34: ImgNew "ダイアログ右上" "ダイアログ土台" "" x + wd - GetProp("ダイアログ左上", 5) y       0 0             1 0 0 0  0  0 0       0    0
+35: ImgNew "ダイアログ左下" "ダイアログ土台" "" x y + ht - GetProp("ダイアログ左下", 6)       0 0             1 0 0 0  0  0 0       0    0
+36: ImgNew "ダイアログ右下" "ダイアログ土台" "" x + wd - GetProp("ダイアログ右下", 5) y + ht - GetProp("ダイアログ右下", 6)       0 0             1 0 0 0  0  0 0       0    0
+37: TileNew "ダイアログ上" "ダイアログ土台" "" x + GetProp("ダイアログ左上", 5) y wd - GetProp("ダイアログ左上", 5) - GetProp("ダイアログ右上", 5) GetProp("ダイアログ上", 91)    0          1 0     0 0         0    0
+38: TileNew "ダイアログ下" "ダイアログ土台" "" x + GetProp("ダイアログ左上", 5) y + ht - GetProp("ダイアログ下", 91) wd - GetProp("ダイアログ左上", 5) - GetProp("ダイアログ右上", 5) GetProp("ダイアログ下", 91)    0          1 0     0 0         0    0
+39: TileNew "ダイアログ左" "ダイアログ土台" "" x y + GetProp("ダイアログ左上", 6) GetProp("ダイアログ左", 90) ht - GetProp("ダイアログ左上", 6) - GetProp("ダイアログ左下", 6)    0          1 0     0 0         0    0
+40: TileNew "ダイアログ右" "ダイアログ土台" "" x + wd - GetProp("ダイアログ右", 90) y + GetProp("ダイアログ左上", 6) GetProp("ダイアログ右", 90) ht - GetProp("ダイアログ左上", 6) - GetProp("ダイアログ左下", 6)    0          1 0     0 0         0    0
+41: TileNew "ダイアログ背景" "ダイアログ土台" "" x + GetProp("ダイアログ左上", 5) y + GetProp("ダイアログ左上", 6) wd - GetProp("ダイアログ左上", 5) - GetProp("ダイアログ右上", 5) ht - GetProp("ダイアログ左上", 6) - GetProp("ダイアログ左下", 6)    0          1 0     0 0         0    0
+42: SetProp "ダイアログキャプション" 3 x + 16
+43: SetProp "ダイアログキャプション" 4 y + 16
+44: SetProp "ダイアログOK" 3 x + wd - GetProp("ダイアログOK", 5) - GetProp("ダイアログCANCEL", 5) - 8 / 2
+45: SetProp "ダイアログOK" 4 y + ht - 16 - GetProp("ダイアログOK", 6)
+46: SetProp "ダイアログCANCEL" 3 GetProp("ダイアログOK", 3) + GetProp("ダイアログOK", 5) + 8
+47: SetProp "ダイアログCANCEL" 4 GetProp("ダイアログOK", 4)
+48: Calc @ActiveCompo = "ダイアログOK"

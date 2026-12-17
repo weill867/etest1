@@ -1,0 +1,13 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/オプションMIDI選択時.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Exit @ParamStr[0] == @MidiPort
+1: VarNew i 1  2
+2: WhileInit i = 0
+2: While i < GetProp(@Sender, 45) 6
+3: Calc SetCheck(@Sender, i, 0)
+4: WhileLoop i = i + 1 3
+4: Calc @MidiPort = @ParamStr[0]
+5: Calc i = IndexOfMenu(@Sender, @MidiPort)
+6: Calc ステータスMIDIポート = @MidiPort
+7: Calc SetCheck(@Sender, i, 1)

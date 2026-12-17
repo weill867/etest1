@@ -1,0 +1,33 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/オプションサウンドスライダー変化時.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: VarNew n 1 @ParamStr[0] / 10 * 10 2
+1: If @Sender == "スライダー音量BGM"
+2: Calc StatusBGMVolume = n
+3: Elseif @Sender == "スライダー音量セリフ"
+4: Calc StatusVoiceVolume = n
+5: Else
+6: Calc StatusSEVolume = n
+7: Call ノベルシステム\システムメニュー\オプションサウンドスライダー変化時.lsb:11  1
+8: Call ノベルシステム\システムメニュー\音量再設定.lsb:0  1
+9: Call ノベルシステム\システムメニュー\音量キー押下.lsb:20  1
+10: Exit 1
+11: Label スライダー設定
+12: If StatusBGMVolume <= 0
+13: SetProp "ラベル音量BGM値" 50 "Mute"
+14: Elseif StatusBGMVolume >= 1000
+15: SetProp "ラベル音量BGM値" 50 "MAX"
+16: Else
+17: SetProp "ラベル音量BGM値" 50 StatusBGMVolume / 10
+18: If StatusVoiceVolume <= 0
+19: SetProp "ラベル音量セリフ値" 50 "Mute"
+20: Elseif StatusVoiceVolume >= 1000
+21: SetProp "ラベル音量セリフ値" 50 "MAX"
+22: Else
+23: SetProp "ラベル音量セリフ値" 50 StatusVoiceVolume / 10
+24: If StatusSEVolume <= 0
+25: SetProp "ラベル音量効果音値" 50 "Mute"
+26: Elseif StatusSEVolume >= 1000
+27: SetProp "ラベル音量効果音値" 50 "MAX"
+28: Else
+29: SetProp "ラベル音量効果音値" 50 StatusSEVolume / 10

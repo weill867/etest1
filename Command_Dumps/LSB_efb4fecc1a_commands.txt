@@ -1,0 +1,4 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/オプションフォントクローズ後.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: SetProp "システムオプションメニュー" 80 0

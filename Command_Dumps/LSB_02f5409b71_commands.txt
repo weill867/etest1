@@ -1,0 +1,157 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/選択時.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: VarNew val 4  2
+1: If @ParamStr[0] == "回想終了"
+2: Calc val = "回想終了"
+3: Else
+4: Calc val = システムメニュー項目値[IndexOfStr(システムメニュー項目名, @ParamStr[0])]
+5: If val == "文字を消す"
+6: VarNew i 1  2
+7: VarNew ss 4  2
+8: VarNew vismes 3  2
+9: VarNew vismesb 3  2
+10: VarNew vismenu 3  2
+11: LoadCabinet "キャビネット" 1 "メッセージボックス" "メッセージボックス土台" "名前ラベル" "テキスト顔" "選択メニュー"
+12: SetProp "メニュー背景" 80 1
+13: SetProp "システムメニュー" 47 0
+14: If Exists(メッセージボックス)
+15: GetProp メッセージボックス 47 vismes
+16: SetProp メッセージボックス 47 0
+17: If (メッセージボックス土台 != "" & Exists(メッセージボックス土台))
+18: GetProp メッセージボックス土台 47 vismesb
+19: SetProp メッセージボックス土台 47 0
+20: If Exists("選択メニュー")
+21: If GetProp("選択メニュー", 1) != ""
+22: GetProp GetProp("選択メニュー", 1) 47 vismenu
+23: SetProp GetProp("選択メニュー", 1) 47 0
+24: Else
+25: GetProp "選択メニュー" 47 vismenu
+26: SetProp "選択メニュー" 47 0
+27: Calc ListCompo(ss)
+28: WhileInit i = 0
+28: While i < GetArraySize(ss) 35
+29: If (Not(IsDelimiter("#", ss[i], 1)) | Not(GetProp(ss[i], 47)))
+30: Calc ____d_1 = ""
+31: Else
+32: SetProp ss[i] 47 0
+33: WhileLoop i = i + 1 29
+33: Flip 3 200 0 1  0  0 1 8
+34: WhileInit
+34: While ((((Not(@LClick) & Not(@RClick)) & Not(@KeyClick[32])) & Not(@KeyClick[13])) & Not(@KeyClick[27])) 40
+35: DoEvent
+36: WhileLoop  37
+36: Flip 3 200 0 1  0  0 1 8
+37: If Exists(メッセージボックス)
+38: SetProp メッセージボックス 47 vismes
+39: If (メッセージボックス土台 != "" & Exists(メッセージボックス土台))
+40: SetProp メッセージボックス土台 47 vismesb
+41: If Exists("選択メニュー")
+42: If GetProp("選択メニュー", 1) != ""
+43: SetProp GetProp("選択メニュー", 1) 47 vismenu
+44: Else
+45: SetProp "選択メニュー" 47 vismenu
+46: WhileInit i = 0
+46: While i < GetArraySize(ss) 55
+47: If ss[i] != ""
+48: SetProp ss[i] 47 1
+49: WhileLoop i = i + 1 51
+49: SaveCabinet "キャビネット" 1
+50: SetProp "メニュー背景" 80 0
+51: SetProp "システムメニュー" 47 1
+52: Elseif val == "読んだ文章を飛ばす"
+53: LoadCabinet "キャビネット" 1
+54: Flip 3 200 1 0 "メニュー背景" 1  0 1
+55: Calc メッセージスキップ = 1
+56: Calc 既読メッセージスキップ = 1
+57: Calc 既読スキップ使用済み = 0
+58: SetProp メッセージボックス 82 -1
+59: SetProp メッセージボックス 26 0
+60: Elseif val == "自動テキスト送り"
+61: LoadCabinet "キャビネット" 1
+62: Flip 3 200 1 0 "メニュー背景" 1  0 1
+63: Calc 自動送り = 1
+64: Calc 自動送りフラグ = 1
+65: Elseif val == "オプション"
+66: SetProp "システムメニュー" 47 0
+67: SetProp "タイトルラベル" 50 "システム画面　＞　オプション"
+68: Call ノベルシステム\システムメニュー\オプションメニュー作成.lsb:0  1 "システムオプションメニュー" "メニュー背景"
+69: Elseif val == "シナリオ回想"
+70: Call ノベルシステム\シナリオ回想\初期化.lsb:0  1
+71: SetProp "タイトルラベル" 50 "システム画面　＞　シナリオ回想"
+72: Elseif val == "ロード"
+73: SetProp "システムメニュー" 47 0
+74: SetProp "タイトルラベル" 50 "システム画面　＞　ロード"
+75: Call ノベルシステム\■ロード.lsb:13  1
+76: SetProp "ロードメニュー" 77 "ノベルシステム\システムメニュー\オプションクローズ時.lsc"
+95: Elseif val == "セーブ"
+96: SetProp "システムメニュー" 47 0
+97: SetProp "タイトルラベル" 50 "システム画面　＞　セーブ"
+98: Call ノベルシステム\■セーブ.lsb:37  1
+99: SetProp "セーブメニュー" 77 "ノベルシステム\システムメニュー\オプションクローズ時.lsc"
+118: Elseif val == "ゲーム終了"
+119: VarNew S 4 "" 2
+120: VarNew n 1 IndexOfStr(システムメニュー項目値, "ゲーム終了_タイトル画面に戻る") 2
+121: If n >= 0
+122: Calc S = システムメニュー項目名[n]
+123: Calc n = IndexOfStr(システムメニュー項目値, "ゲーム終了_終了")
+124: If n >= 0
+125: Calc S = AddDelimiter("\r\n", S) ++ システムメニュー項目名[n]
+126: SetProp "システムメニュー" 47 0
+127: Menu "システム終了メニュー" "メニュー背景" 216 205 -1     "ＭＳ Ｐゴシック" 24 0 18 16777215 0 16777088 0  1           1 10 S   1                  0 "ノベルシステム\システムメニュー\終了選択時.lsc" 1 "ノベルシステム\システムメニュー\オープン前.lsc"   "ノベルシステム\システムメニュー\オプションクローズ時.lsc" 0  "ノベルシステム\画像\hand.cur"            0 1 0    1    1 0 0 0
+128: SetProp "タイトルラベル" 50 "システム画面　＞　終了"
+129: Elseif val == "回想終了"
+130: SetProp @Sender 27 1
+131: SetProp @Sender 47 0
+132: VarNew f 3  2
+133: Call ノベルシステム\メッセージダイアログ\■ダイアログ表示.lsb:0 f 1 "シーン選択画面に戻ります" 1
+134: If f
+135: Calc 選択実行中 = 0
+136: VarDel プレビュー選択実行中
+137: VarDel __selstrx
+138: VarDel __selstry
+139: ObjDel "選択メニュー"
+140: ObjDel "選択用カウントダウン"
+141: ObjDel "SEメニューホバー"
+142: ObjDel "SEメニュー選択"
+143: ObjDel "BGM"
+144: ObjDel "BGM2"
+145: ObjDel "VOICE"
+146: ObjDel "VOICE2"
+147: ObjDel "SE"
+148: ObjDel "SE2"
+149: If @StackCount >= 5
+150: Calc DeleteStack(4)
+151: PCReset Container: \n    Page = u'ノベルシステム\\システムメニュー\\選択時.lsb' (total 24)\n    Label = 137 0
+152: Else
+153: SetProp @Sender 27 0
+154: SetProp @Sender 47 1
+155: Else
+156: SetProp "システムメニュー" 47 0
+157: SetProp "メニュー背景" 80 1
+158: Call ノベルシステム\プレビューメニュー\■選択実行.lsb:155  1
+159: Calc 選択値 = @ParamStr[0]
+160: Calc 選択番号 = @ParamStr[1]
+161: Calc __ユーザーイベント = "menu"
+163: Call 00000001.lsb:0  1
+165: SetProp "システムメニュー" 47 1
+166: SetProp "メニュー背景" 80 0
+167: Call ノベルシステム\プレビューメニュー\■選択実行.lsb:200  1
+168: Exit 1
+169: Label 終了
+170: LoadCabinet "キャビネット" 0 メッセージボックス メッセージボックス土台
+171: ObjDel "メッセージカーソル"
+172: ObjDel "キャビネット"
+173: Calc メッセージスキップ = 0
+174: Calc 既読メッセージスキップ = 0
+175: Calc 既読スキップ使用済み = 0
+176: TextClr メッセージボックス
+177: Calc 選択実行中 = 0
+178: SetProp メッセージボックス 80 1
+179: Exit 1
+180: Label アイドル時
+181: If @WheelUp
+182: SetProp @Sender 97 GetProp(@Sender, 97) - 3
+183: Elseif @WheelDown
+184: SetProp @Sender 97 GetProp(@Sender, 97) + 3
+185: Exit 1

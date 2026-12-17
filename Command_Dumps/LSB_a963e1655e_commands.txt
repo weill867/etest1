@@ -1,0 +1,6 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージダイアログ/キー押下.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: If IndexOfStr(@ParamStr, 27) >= 0
+1: Calc yesno = 0
+2: ObjDel "ダイアログ土台"

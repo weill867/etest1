@@ -1,0 +1,4 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/自動送り.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Calc 自動送りフラグ = 1

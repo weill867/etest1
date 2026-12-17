@@ -1,0 +1,83 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/初期化.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: Exit Exists("システムメニュー")
+2: VarNew S 4 "" 2
+3: VarNew val 4  2
+4: VarNew i 1  2
+5: VarNew mes 3 Exists(メッセージボックス) 2
+6: WhileInit i = 0
+6: While i < GetArraySize(システムメニュー項目名) 33
+7: Calc val = システムメニュー項目値[i]
+8: If val == "文字を消す"
+9: If mes
+10: Calc S = AddDelimiter("\r\n", S) ++ システムメニュー項目名[i]
+11: Elseif val == "シナリオ回想"
+12: If (mes & @HistoryCount > 0)
+13: Calc S = AddDelimiter("\r\n", S) ++ システムメニュー項目名[i]
+14: Elseif val == "読んだ文章を飛ばす"
+15: If ((((mes & Not(選択実行中)) & Not(Exists("選択メニュー"))) & 回想番号 < 0) & 既読)
+16: Calc S = AddDelimiter("\r\n", S) ++ システムメニュー項目名[i]
+17: Elseif val == "自動テキスト送り"
+18: If ((mes & Not(選択実行中)) & Not(Exists("選択メニュー")))
+19: Calc S = AddDelimiter("\r\n", S) ++ システムメニュー項目名[i]
+20: Elseif (val == "セーブ" | val == "ロード")
+21: If (回想番号 < 0 & Not(セーブロード禁止))
+22: Calc S = AddDelimiter("\r\n", S) ++ システムメニュー項目名[i]
+23: Elseif val == "オプション"
+24: Calc S = AddDelimiter("\r\n", S) ++ システムメニュー項目名[i]
+25: Elseif val == "ゲーム終了"
+26: If 回想番号 < 0
+27: Calc S = AddDelimiter("\r\n", S) ++ システムメニュー項目名[i]
+28: Else
+29: Calc S = AddDelimiter("\r\n", S) ++ "回想終了"
+30: Elseif (Pos("オプション_", val) <= 0 & Pos("ゲーム終了_", val) <= 0)
+31: Calc S = AddDelimiter("\r\n", S) ++ システムメニュー項目名[i]
+57: WhileLoop i = i + 1 6
+57: Exit S == ""
+59: If 1
+60: VarNew cx 1 Float(@ScrWidth) * [0.      1.84375] 2
+61: VarNew cy 1 Float(@ScrHeight) * [0.      1.84375] 2
+62: Calc SaveScreen("mem:__savescr.gal", cx, cy)
+63: If IsDelimiter("-", "-128,HIDEMES", 1)
+64: VarNew ss 4  2
+65: Calc StringToArray("-128,HIDEMES", ss, ",")
+66: If (ss[1] == "HIDEMES" & InPrimary("メッセージボックス土台"))
+67: VarNew mes 4 GetProp("メッセージボックス土台", 1) 2
+68: SetProp "メッセージボックス土台" 1 ""
+69: If (ss[1] == "HIDEMES" & InPrimary("テキスト顔"))
+70: VarNew face 4 GetProp("テキスト顔", 1) 2
+71: SetProp "テキスト顔" 1 ""
+72: If (ss[1] == "HIDEMES" & InPrimary("名前ラベル"))
+73: VarNew name 4 GetProp("名前ラベル", 1) 2
+74: SetProp "名前ラベル" 1 ""
+75: Calc SaveScreen("mem:__workscr.gal")
+76: SetProp "メッセージボックス土台" 1 ""
+77: SetProp "テキスト顔" 1 ""
+78: SetProp "名前ラベル" 1 ""
+79: ImgNew "メニュー背景" "" "mem:__workscr.gal" 0 0   10000    0 1      "ノベルシステム\システムメニュー\右クリック時.lsc"    ss[0]   1 0 0             1    0
+80: If VarExists("mes")
+81: SetProp "メッセージボックス土台" 1 mes
+82: If VarExists("face")
+83: SetProp "テキスト顔" 1 face
+84: If VarExists("name")
+85: SetProp "名前ラベル" 1 name
+86: Elseif CompareText(ExtractFileExt("-128,HIDEMES"), ".LCM") == 0
+87: Cinema "メニュー背景" "" "-128,HIDEMES" 0 0 10000   0  1     "ノベルシステム\システムメニュー\右クリック時.lsc"      1 0 0        1 1    0
+88: Elseif ExtractFileExt("-128,HIDEMES") != ""
+89: ImgNew "メニュー背景" "" "-128,HIDEMES" 0 0   10000    0 1      "ノベルシステム\システムメニュー\右クリック時.lsc"       1 0 0             1    0
+90: Else
+91: BoxNew "メニュー背景" ""  0 0 @ScrWidth @ScrHeight StrToIntDef("-128,HIDEMES", 8388608)    10000   0 0     "ノベルシステム\システムメニュー\右クリック時.lsc"     1 0 0        0    0
+93: Menu "システムメニュー" "メニュー背景" 177 73 -1     "ＭＳ Ｐゴシック" 24 0 18 16777215 0 16777088 0  1       "ノベルシステム\システムメニュー\右クリック時.lsc"    1 10 S   1                  0 "ノベルシステム\システムメニュー\選択時.lsc" 0 "ノベルシステム\システムメニュー\オープン前.lsc"    0  "ノベルシステム\画像\hand.cur"            0 1 0 "ノベルシステム\システムメニュー\初期化.lsc:ESCキー押下"   1    1 0 0 0
+94: If 1
+95: BoxNew "タイトル背景" "メニュー背景"    @ScrWidth 16 0   160    0 0          1 0 1        0    0
+96: BoxNew "タイトルライン" "メニュー背景"   GetProp("タイトル背景", 6) @ScrWidth 1 8421504       0 0          1 0 1        0    0
+97: Caption "タイトルラベル" "タイトル背景"  2 2      "ＭＳ　Ｐゴシック" 12   16777215 0 0 0           1 "システム画面" 0 0 1  0        0    0
+98: Flip 3 200 0 1  0 "" 0 0 20 1
+99: SaveCabinet "キャビネット" 1
+100: SetProp "メニュー背景" 134 0
+101: Exit 1
+102: Label ESCキー押下
+103: If (@KeyClick[27] | @KeyClick[27])
+104: LoadCabinet "キャビネット" 1
+105: Flip 3 200 0 0 "メニュー背景" 1 "" 0 1 20 1

@@ -1,0 +1,898 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/イベント.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: If @ParamStr[0] == "PAUSE"
+2: Exit ((既読メッセージスキップ | GetProp(メッセージボックス, 50) == "") | @KeyPush[17])
+3: If __テキスト用カーソル一時停止 != ""
+4: ImgNew "メッセージカーソル" メッセージボックス土台 __テキスト用カーソル一時停止 GetProp(メッセージボックス, 3) + GetProp(メッセージボックス, 78) GetProp(メッセージボックス, 4) + GetProp(メッセージボックス, 79) + Max(GetProp("メッセージカーソル", 6), GetProp(メッセージボックス, 161)) - GetProp("メッセージカーソル", 6) / 2   GetProp(メッセージボックス, 12) + 1    0 1             1 0 1 0  0          0    0   "一時停止"
+5: Else
+6: ImgNew "メッセージカーソル" メッセージボックス土台 "ノベルシステム\画像\メッセージ続き.gal" GetProp(メッセージボックス, 3) + GetProp(メッセージボックス, 78) GetProp(メッセージボックス, 4) + GetProp(メッセージボックス, 79) + Max(GetProp("メッセージカーソル", 6), GetProp(メッセージボックス, 161)) - GetProp("メッセージカーソル", 6) / 2   GetProp(メッセージボックス, 12) + 1    0 1             1 0 1 0  0          0    0   "一時停止"
+7: SetProp メッセージボックス 81 1
+8: If VarExists("メッセージスクロールバー")
+9: SetProp メッセージスクロールバー 124 @HistoryCount
+10: SetProp メッセージスクロールバー 125 @HistoryCount
+11: If 自動送り
+12: VarNew tm 1 0 2
+13: If StatusVoiceVolume > 0
+14: If ((Exists("VOICE") & GetProp("VOICE", 138)) & Not(GetProp("VOICE", 29)))
+15: Calc tm = GetProp("VOICE", 45) - GetProp("VOICE", 44)
+16: If ((Exists("VOICE2") & GetProp("VOICE2", 138)) & Not(GetProp("VOICE2", 29)))
+17: Calc tm = Max(tm, GetProp("VOICE2", 45) - GetProp("VOICE2", 44))
+18: Timer "自動送りタイマー" StatusAutoTextWait + tm 0 "ノベルシステム\メッセージボックス\自動送り.lsc" 1
+19: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+20: Elseif @ParamStr[0] == "SELECT"
+22: Calc 選択実行中 = 1
+23: Calc 右クリックメニュー一時禁止 = 1
+24: Elseif @ParamStr[0] == "MENU"
+26: Calc 選択実行中 = 1
+27: VarNew S 4  2
+28: Calc CopyArray(S, @ParamStr)
+29: Calc DeleteArray(S, 0, 1)
+30: Call ノベルシステム\選択メニュー\■選択実行.lsb:0  1 ArrayToString(S)
+31: Call ノベルシステム\メッセージボックス\リンク.lsb:3  1
+32: Elseif @ParamStr[0] == "NOREPAGE"
+34: Calc __要改ページ = 0
+35: Elseif @ParamStr[0] == "TEXTPAUSE"
+37: SetProp メッセージボックス 81 1
+38: Calc テキスト停止 = 1
+39: Elseif @ParamStr[0] == "ANIMEON"
+41: SetProp @ParamStr[1] 134 0
+42: Elseif @ParamStr[0] == "ANIMEOFF"
+44: SetProp @ParamStr[1] 134 1
+45: SetProp @ParamStr[1] 44 0
+46: Elseif @ParamStr[0] == "CHANGECG"
+48: SetProp @Sender 81 1
+49: Timer "イベントタイマー" 0 0 "ノベルシステム\メッセージボックス\スキップクリアチェック.lsc" 0
+50: VarNew wp 1 -1 2
+51: VarNew rev 3 0 2
+52: VarNew __nm 4  1
+53: VarNew __src 4  1
+54: VarNew s 4  2
+55: VarNew s2 4  2
+56: VarNew ss 4  2
+57: VarNew i 1  2
+58: If @ParamStr[4] != ""
+59: Calc s = @ParamStr[4]
+60: If Pos("!", s) > 0
+61: Calc rev = 1
+62: Calc Delete(s, Pos("!", s), 1)
+63: Calc wp = s
+64: VarNew tm 1 0 2
+65: If ((@ParamStr[5] != "" & (Not((@KeyPush[17] & CTRLスキップON)) | 右クリックメニュー禁止)) & Not(既読メッセージスキップ))
+66: Calc tm = @ParamStr[5]
+67: VarNew diff 3 0 2
+68: If GetArraySize(@ParamStr) > 9
+69: Calc diff = @ParamStr[9] != "0"
+70: VarNew tmpx 1 0 2
+71: VarNew tmpy 1 0 2
+72: Calc __nm = @ParamStr[1]
+73: Call ノベルシステム\■関数.lsb:66 __nm IsDelimiter("?", __nm, 1) Copy(__nm, 2, Length(__nm))
+74: Calc __src = @ParamStr[2]
+75: Call ノベルシステム\■関数.lsb:66 __src IsDelimiter("?", __src, 1) Copy(__src, 2, Length(__src))
+76: If (ExtractFileExt(__src) != "" & Pos("グラフィック\", __src) == 0)
+77: Calc __src = "グラフィック\" ++ __src
+78: Calc s = UpperCase(ExtractFileExt(__src))
+79: If (Exists(__nm) & Exists(__nm ++ "_2"))
+80: If InPrimary(__nm)
+81: ObjDel __nm ++ "_2"
+82: Else
+83: ObjDel __nm
+84: SetProp __nm ++ "_2" 0 __nm
+85: If Exists(__nm)
+86: If (s == ".GAL" | s == ".LMT")
+87: ImgNew __nm "" CGBASEDIR ++ __src GetProp(__nm ++ "_2", 3) GetProp(__nm ++ "_2", 4)   GetProp(__nm ++ "_2", 12)     @ParamStr[3] == "REPEAT"             1 @ParamStr[3] == "SCRAP" GetProp(__nm ++ "_2", 80) GetProp(__nm ++ "_2", 88)  0  0 0           0   GetProp(__nm ++ "_2", 151)
+88: Elseif s == ".LCM"
+89: Cinema __nm "" CGBASEDIR ++ __src GetProp(__nm ++ "_2", 3) GetProp(__nm ++ "_2", 4) GetProp(__nm ++ "_2", 12)    StatusSEVolume @ParamStr[3] == "REPEAT"           1 @ParamStr[3] == "SCRAP" GetProp(__nm ++ "_2", 80)             0   GetProp(__nm ++ "_2", 151)
+90: Else
+91: If @ParamStr[3] != "SCRAP"
+92: BoxNew __nm ""  0 0 @ScrWidth @ScrHeight __src    GetProp(__nm ++ "_2", 12)              1 0 GetProp(__nm ++ "_2", 80)            0   GetProp(__nm ++ "_2", 151)
+93: Else
+94: If (s == ".GAL" | s == ".LMT")
+95: ImgNew __nm "" CGBASEDIR ++ __src          @ParamStr[3] == "REPEAT"             1 @ParamStr[3] == "SCRAP" 1   0  0 0           0
+96: Elseif s == ".LCM"
+97: Cinema __nm "" CGBASEDIR ++ __src       StatusSEVolume @ParamStr[3] == "REPEAT"           1 @ParamStr[3] == "SCRAP" 1             0
+98: Else
+99: If @ParamStr[3] != "SCRAP"
+100: BoxNew __nm ""  0 0 @ScrWidth @ScrHeight __src                  1 0 1            0
+101: Call ノベルシステム\CGモード\■フラグON.lsb:0  1 CGBASEDIR ++ __src
+102: Calc StringToArray(GetProp(__nm ++ "_2", 151), s, ",")
+103: If GetArraySize(s) < 2
+104: Calc StringToArray("L,T", s, ",")
+105: If s[0] == "L"
+106: Calc tmpx = 0
+107: Elseif s[0] == "C"
+108: Calc tmpx = @ScrWidth - GetProp(__nm, 5) / 2
+109: Elseif s[0] == "R"
+110: Calc tmpx = @ScrWidth - GetProp(__nm, 5)
+111: Else
+112: Calc tmpx = s[0]
+113: If s[1] == "T"
+114: Calc tmpy = 0
+115: Elseif s[1] == "C"
+116: Calc tmpy = @ScrHeight - GetProp(__nm, 6) / 2
+117: Elseif s[1] == "B"
+118: Calc tmpy = @ScrHeight - GetProp(__nm, 6)
+119: Else
+120: Calc tmpy = s[1]
+126: SetProp __nm 3 tmpx
+127: SetProp __nm 4 tmpy
+128: Calc ListCompo(ss, 0, __nm ++ "_2")
+129: WhileInit i = 0
+129: While i < GetArraySize(ss) 143
+130: Continue Ord(ss[i]) == 1 142
+131: If ss[i] != ""
+132: SetProp ss[i] 1 __nm
+133: Calc StringToArray(GetProp(ss[i], 151), s, ",")
+134: If GetArraySize(s) < 2
+135: Calc StringToArray("L,T", s, ",")
+136: If s[0] == "L"
+137: Calc tmpx = 0
+138: Elseif s[0] == "C"
+139: Calc tmpx = GetProp(__nm, 5) - GetProp(ss[i], 5) / 2
+140: Elseif s[0] == "R"
+141: Calc tmpx = GetProp(__nm, 5) - GetProp(ss[i], 5)
+142: Else
+143: Calc tmpx = s[0]
+144: If s[1] == "T"
+145: Calc tmpy = 0
+146: Elseif s[1] == "C"
+147: Calc tmpy = GetProp(__nm, 6) - GetProp(ss[i], 6) / 2
+148: Elseif s[1] == "B"
+149: Calc tmpy = GetProp(__nm, 6) - GetProp(ss[i], 6)
+150: Else
+151: Calc tmpy = s[1]
+152: SetProp ss[i] 3 tmpx
+153: SetProp ss[i] 4 tmpy
+154: WhileLoop i = i + 1 117
+154: VarNew p1 1 @ParamStr[6] 2
+155: VarNew p2 1 @ParamStr[7] 2
+156: Calc __src = ""
+157: If @ParamCount >= 9
+158: Calc __src = @ParamStr[8]
+159: If (Exists(__nm ++ "_2") & Not(InPrimary(__nm ++ "_2")))
+160: ObjDel __nm ++ "_2"
+161: VarNew mes 4  2
+162: If wp >= 0
+163: VarNew i 1  2
+164: VarNew cnt 1  2
+165: Calc cnt = ListCompo(s, 0, "裏待機キャビネット")
+166: If cnt > 0
+167: WhileInit i = 0
+167: While i < cnt 160
+168: Calc ____d_2 = s[i] ++ "_2"
+169: WhileLoop i = i + 1 157
+169: Calc s = ArrayToString(s)
+170: Else
+171: Calc s = ""
+172: LoadCabinet "裏待機キャビネット" 1
+173: Call ノベルシステム\■関数.lsb:81 mes 1
+174: Flip wp tm rev 0 __nm ++ "_2" s mes 0 __src diff 1 p1 p2
+175: Call ノベルシステム\■関数.lsb:104  1 __nm ++ "_2" s
+176: If メッセージボックス表示 == "OFF"
+177: Call ノベルシステム\■関数.lsb:99  1
+178: Else
+179: SaveCabinet "裏待機キャビネット" 0 __nm
+180: If @ParamStr[3] == "WAIT"
+181: Wait GetProp(__nm, 138) 0 0
+182: If Exists("イベントキャビネット")
+183: LoadCabinet "イベントキャビネット" 1
+184: Call ノベルシステム\■関数.lsb:81 mes 1
+185: If tm > 0
+186: Flip 1 500 0 0 mes 0  0 1
+187: Else
+188: Flip 0 0 0 0 mes 0  0 1
+189: If メッセージボックス表示 == "OFF"
+190: Call ノベルシステム\■関数.lsb:99  1
+191: ObjDel "イベントタイマー"
+192: SetProp @Sender 81 0
+193: Elseif @ParamStr[0] == "CREATECG"
+195: SetProp @Sender 81 1
+196: Timer "イベントタイマー" 0 0 "ノベルシステム\メッセージボックス\スキップクリアチェック.lsc" 0
+197: VarNew __nm 4  1
+198: VarNew __src 4  1
+199: VarNew s 4  2
+200: VarNew wp 1 -1 2
+201: VarNew rev 3 0 2
+202: If @ParamStr[8] != ""
+203: Calc s = @ParamStr[8]
+204: If Pos("!", s) > 0
+205: Calc rev = 1
+206: Calc Delete(s, Pos("!", s), 1)
+207: Calc wp = s
+208: VarNew tm 1 0 2
+209: If ((@ParamStr[9] != "" & (Not((@KeyPush[17] & CTRLスキップON)) | 右クリックメニュー禁止)) & Not(既読メッセージスキップ))
+210: Calc tm = @ParamStr[9]
+211: VarNew pr 4 @ParamStr[4] 2
+212: If pr == "#0"
+213: Calc pr = ""
+214: Elseif pr == "#1"
+215: Calc pr = ""
+216: VarNew diff 3 0 2
+217: If GetArraySize(@ParamStr) > 13
+218: Calc diff = @ParamStr[13] != "0"
+219: VarNew tmpx 1  2
+220: VarNew tmpy 1  2
+221: Calc __src = @ParamStr[2]
+222: Call ノベルシステム\■関数.lsb:66 __src IsDelimiter("?", __src, 1) Copy(__src, 2, Length(__src))
+223: If (ExtractFileExt(__src) != "" & Pos("グラフィック\", __src) == 0)
+224: Calc __src = "グラフィック\" ++ __src
+225: Calc __nm = @ParamStr[1]
+226: Call ノベルシステム\■関数.lsb:66 __nm IsDelimiter("?", __nm, 1) Copy(__nm, 2, Length(__nm))
+227: If Exists(__nm)
+228: SetProp __nm 2 CGBASEDIR ++ __src
+229: SetProp __nm 29 @ParamStr[3] == "REPEAT"
+230: SetProp __nm 12 @ParamStr[7]
+231: Else
+232: Calc s = UpperCase(ExtractFileExt(__src))
+233: If (s == ".GAL" | s == ".LMT")
+234: ImgNew __nm pr CGBASEDIR ++ __src     @ParamStr[7]    0 @ParamStr[3] == "REPEAT"             1 @ParamStr[3] == "SCRAP" 1 0  0  0 0       0    0   @ParamStr[5] ++ "," ++ @ParamStr[6]
+235: Elseif s == ".LCM"
+236: Cinema __nm pr CGBASEDIR ++ __src   @ParamStr[7]   0 StatusSEVolume @ParamStr[3] == "REPEAT"           1 @ParamStr[3] == "SCRAP" 1        0     0   @ParamStr[5] ++ "," ++ @ParamStr[6]
+237: Else
+238: If @ParamStr[3] != "SCRAP"
+239: BoxNew __nm pr    @ScrWidth @ScrHeight __src    @ParamStr[7]   0 1          1 0 1        0    0   "L,T"
+240: Call ノベルシステム\CGモード\■フラグON.lsb:0  1 CGBASEDIR ++ __src
+241: If @ParamStr[5] == "L"
+242: Calc tmpx = 0
+243: Elseif @ParamStr[5] == "C"
+244: Calc tmpx = @ScrWidth - GetProp(__nm, 5) / 2
+245: Elseif @ParamStr[5] == "R"
+246: Calc tmpx = @ScrWidth - GetProp(__nm, 5)
+247: Else
+248: Calc tmpx = @ParamStr[5]
+249: If @ParamStr[6] == "T"
+250: Calc tmpy = 0
+251: Elseif @ParamStr[6] == "C"
+252: Calc tmpy = @ScrHeight - GetProp(__nm, 6) / 2
+253: Elseif @ParamStr[6] == "B"
+254: Calc tmpy = @ScrHeight - GetProp(__nm, 6)
+255: Else
+256: Calc tmpy = @ParamStr[6]
+257: SetProp __nm 3 tmpx
+258: SetProp __nm 4 tmpy
+259: VarNew p1 1 @ParamStr[10] 2
+260: VarNew p2 1 @ParamStr[11] 2
+261: Calc __src = ""
+262: If @ParamCount >= 13
+263: Calc __src = @ParamStr[12]
+264: VarNew mes 4  2
+265: If wp >= 0
+266: VarNew i 1  2
+267: VarNew cnt 1  2
+268: Calc cnt = ListCompo(s, 0, "裏待機キャビネット")
+269: If cnt > 0
+270: WhileInit i = 0
+270: While i < cnt 264
+271: Calc ____d_2 = s[i] ++ "_2"
+272: WhileLoop i = i + 1 261
+272: Calc s = ArrayToString(s)
+273: Else
+274: Calc s = ""
+275: LoadCabinet "裏待機キャビネット" 1
+276: Call ノベルシステム\■関数.lsb:81 mes 1
+277: Flip wp tm rev 0 s mes 0 __src diff 1 p1 p2
+278: Call ノベルシステム\■関数.lsb:104  1 s
+279: If メッセージボックス表示 == "OFF"
+280: Call ノベルシステム\■関数.lsb:99  1
+281: Elseif Not(InPrimary(__nm))
+282: SaveCabinet "裏待機キャビネット" 0 __nm
+283: If @ParamStr[3] == "WAIT"
+284: Wait GetProp(__nm, 138) 0 0
+285: If Exists("イベントキャビネット")
+286: LoadCabinet "イベントキャビネット" 1
+287: Call ノベルシステム\■関数.lsb:81 mes 1
+288: If tm > 0
+289: Flip 1 500 0 0 mes 0  0 1
+290: Else
+291: Flip 0 0 0 0 mes 0  0 1
+292: If メッセージボックス表示 == "OFF"
+293: Call ノベルシステム\■関数.lsb:99  1
+294: ObjDel "イベントタイマー"
+295: SetProp @Sender 81 0
+296: Elseif @ParamStr[0] == "DELETECG"
+298: SetProp @Sender 81 1
+299: Timer "イベントタイマー" 0 0 "ノベルシステム\メッセージボックス\スキップクリアチェック.lsc" 0
+303: VarNew i 1  2
+304: VarNew s 4  2
+305: VarNew wp 1 0 2
+306: VarNew rev 3 0 2
+307: If @ParamStr[2] != ""
+308: Calc s = @ParamStr[2]
+309: If Pos("!", s) > 0
+310: Calc rev = 1
+311: Calc Delete(s, Pos("!", s), 1)
+312: Calc wp = s
+313: VarNew tm 1 0 2
+314: If ((@ParamStr[3] != "" & (Not((@KeyPush[17] & CTRLスキップON)) | 右クリックメニュー禁止)) & Not(既読メッセージスキップ))
+315: Calc tm = @ParamStr[3]
+316: VarNew diff 3 0 2
+317: If GetArraySize(@ParamStr) > 7
+318: Calc diff = @ParamStr[7] != "0"
+319: VarNew p1 1 @ParamStr[4] 2
+320: VarNew p2 1 @ParamStr[5] 2
+321: VarNew src 4  2
+322: If @ParamCount >= 7
+323: Calc src = @ParamStr[6]
+324: Calc StringToArray(@ParamStr[1], s, ",")
+325: WhileInit i = 0
+325: While i < GetArraySize(s) 317
+326: Call ノベルシステム\■関数.lsb:66 s[i] IsDelimiter("?", s[i], 1) Copy(s[i], 2, Length(s[i]))
+327: WhileLoop i = i + 1 314
+327: VarNew mes 4  2
+328: If Exists("裏待機キャビネット")
+329: VarNew bk 4  2
+330: VarNew cnt 1  2
+331: Calc cnt = ListCompo(bk, 0, "裏待機キャビネット")
+332: If cnt > 0
+333: WhileInit i = 0
+333: While i < cnt 327
+334: Calc ____d_2 = bk[i] ++ "_2"
+335: WhileLoop i = i + 1 324
+335: Calc AddArray(s, bk)
+336: LoadCabinet "裏待機キャビネット" 1
+337: Calc s = ArrayToString(s)
+338: Call ノベルシステム\■関数.lsb:81 mes 1
+339: Flip wp tm rev 0 s mes 0 src diff 1 p1 p2
+340: Call ノベルシステム\■関数.lsb:104  1 s
+341: If メッセージボックス表示 == "OFF"
+342: Call ノベルシステム\■関数.lsb:99  1
+343: If Exists("イベントキャビネット")
+344: LoadCabinet "イベントキャビネット" 1
+345: Call ノベルシステム\■関数.lsb:81 mes 1
+346: Flip 1 500 0 0 mes 0  0 1
+347: If メッセージボックス表示 == "OFF"
+348: Call ノベルシステム\■関数.lsb:99  1
+349: ObjDel "イベントタイマー"
+350: SetProp @Sender 81 0
+351: Elseif @ParamStr[0] == "CGBASEDIR"
+353: If @ParamCount >= 2
+354: Calc CGBASEDIR = @ParamStr[1]
+355: If CGBASEDIR != ""
+356: If JCopy(CGBASEDIR, JLength(CGBASEDIR), 1) != "\"
+357: Calc CGBASEDIR = CGBASEDIR ++ "\"
+358: Else
+359: Calc CGBASEDIR = ""
+360: Elseif @ParamStr[0] == "NAMELABEL"
+362: If @ParamCount >= 2
+363: VarNew s 4  2
+364: Calc s = @ParamStr[1]
+365: Call ノベルシステム\■関数.lsb:66 s IsDelimiter("?", s, 1) Copy(s, 2, Length(s))
+366: If ExtractFileExt(s) == ""
+367: Calc s = s ++ ".gal"
+368: If Pos("グラフィック\名前\", s) == 0
+369: Calc s = "グラフィック\名前\" ++ s
+370: If Exists("名前ラベル")
+371: SetProp "名前ラベル" 2 s
+372: Else
+373: VarNew vis 3  2
+374: If Exists(メッセージボックス土台)
+375: Calc vis = GetProp(メッセージボックス土台, 47)
+376: Else
+377: Calc vis = GetProp(メッセージボックス, 47)
+378: ImgNew "名前ラベル" GetProp(メッセージボックス土台, 1) s ToScreenX(メッセージボックス, 0) ToScreenY(メッセージボックス, 0) - GetProp("名前ラベル", 6) - 10   1101    0 0             vis 0 1 0  0  0 0       0    0
+379: Else
+380: ObjDel "名前ラベル"
+381: Elseif @ParamStr[0] == "FACE"
+383: SetProp @Sender 81 1
+384: Timer "イベントタイマー" 0 0 "ノベルシステム\メッセージボックス\スキップクリアチェック.lsc" 0
+385: VarNew x 1  2
+386: VarNew y 1  2
+387: VarNew vis 3  2
+388: VarNew flip 3 (((__テキスト顔位置合わせ == "自動" & Exists("テキスト顔") != @ParamCount >= 2) & InPrimary(メッセージボックス土台)) & GetProp(メッセージボックス土台, 47)) 2
+389: If flip
+390: Flip 1 200 0 0 メッセージボックス土台 メッセージボックス "テキスト顔" 0  0 1
+391: ObjDel "テキスト顔"
+392: If @ParamCount >= 2
+393: VarNew __src 4  1
+394: VarNew ext 4  2
+395: Calc __src = @ParamStr[1]
+396: Call ノベルシステム\■関数.lsb:66 __src IsDelimiter("?", __src, 1) Copy(__src, 2, Length(__src))
+397: If ExtractFileExt(__src) == ""
+398: Calc __src = __src ++ ".gal"
+399: If Pos("グラフィック\顔\", __src) == 0
+400: Calc __src = "グラフィック\顔\" ++ __src
+401: Calc ext = UpperCase(ExtractFileExt(__src))
+402: If Exists(メッセージボックス土台)
+403: Calc vis = GetProp(メッセージボックス土台, 47)
+404: Else
+405: Calc vis = GetProp(メッセージボックス, 47)
+406: If (ext == ".GAL" | ext == ".LMT")
+407: ImgNew "テキスト顔" "" __src     1101  GetProp("テキスト顔", 6) / 2  0 1             vis 0 1 0  0  0 0       0    0
+408: Else
+409: Cinema "テキスト顔" "" __src   1101  GetProp("テキスト顔", 6) / 2 0  1           vis 0 1        0     0
+410: If __テキスト顔位置合わせ == "座標"
+412: SetProp "テキスト顔" 3 __テキスト顔座標X
+413: SetProp "テキスト顔" 4 __テキスト顔座標Y
+414: SetProp "テキスト顔" 14 0
+415: Else
+417: If Exists(メッセージボックス土台)
+418: Calc x = GetProp(メッセージボックス土台, 5)
+419: Calc y = ToScreenY(メッセージボックス土台, 0) + GetProp(メッセージボックス土台, 6) / 2
+420: Calc vis = GetProp(メッセージボックス土台, 47)
+421: Else
+422: Calc x = GetProp(メッセージボックス, 5)
+423: Calc y = ToScreenY(メッセージボックス, 0) + GetProp(メッセージボックス, 6) / 2
+424: Calc vis = GetProp(メッセージボックス, 47)
+425: If @ParamCount >= 2
+426: If __テキスト顔位置合わせ == "自動"
+427: Calc x = x + GetProp("テキスト顔", 5) + __テキスト顔横スペース
+428: If __テキスト用ボックス座標
+429: Calc x = __テキスト用ボックスX - x / 2
+430: Else
+431: Calc x = @ScrWidth - x / 2
+432: If @ParamCount >= 2
+433: SetProp "テキスト顔" 3 x
+434: If __テキスト顔位置合わせ == "自動"
+435: Calc x = x + __テキスト顔横スペース + GetProp("テキスト顔", 5)
+436: SetProp "テキスト顔" 4 y
+437: If Exists(メッセージボックス土台)
+438: SetProp メッセージボックス土台 3 x
+439: Else
+440: SetProp メッセージボックス 3 x
+441: If Exists("名前ラベル")
+442: SetProp "名前ラベル" 3 x
+443: If メッセージボックス表示 == "ON"
+444: VarNew mes 4  2
+445: VarNew s 4  2
+446: If Exists("裏待機キャビネット")
+447: VarNew i 1  2
+448: VarNew cnt 1  2
+449: Calc cnt = ListCompo(s, 0, "裏待機キャビネット")
+450: If cnt > 0
+451: WhileInit i = 0
+451: While i < cnt 442
+452: Calc ____d_2 = s[i] ++ "_2"
+453: WhileLoop i = i + 1 439
+453: Calc s = ArrayToString(s)
+454: LoadCabinet "裏待機キャビネット" 1
+455: Else
+456: Calc s = ""
+457: Call ノベルシステム\■関数.lsb:81 mes 1
+458: If flip
+459: Flip 1 200 0 0 mes s 0  0 1
+460: Else
+461: Flip 1 0 0 0 mes s 0  0 1
+462: Call ノベルシステム\■関数.lsb:104  1 s
+463: ObjDel "イベントタイマー"
+464: SetProp @Sender 81 0
+465: Elseif @ParamStr[0] == "MESON"
+467: Calc メッセージボックス表示 = "ON"
+468: Exit ((Not(InCabinet(メッセージボックス土台)) & GetProp(メッセージボックス土台, 47)) & GetProp(メッセージボックス土台, 1) == "")
+469: SetProp @Sender 81 1
+470: Timer "イベントタイマー" 0 0 "ノベルシステム\メッセージボックス\スキップクリアチェック.lsc" 0
+471: VarNew tm 1 0 2
+472: If ((@ParamCount >= 2 & (Not((@KeyPush[17] & CTRLスキップON)) | 右クリックメニュー禁止)) & Not(既読メッセージスキップ))
+473: Calc tm = @ParamStr[1]
+474: SetProp メッセージボックス土台 1 ""
+475: SetProp "名前ラベル" 1 ""
+476: SetProp "テキスト顔" 1 ""
+477: SetProp メッセージボックス土台 47 1
+478: SetProp "名前ラベル" 47 1
+479: SetProp "テキスト顔" 47 1
+480: If tm >= 0
+481: VarNew mes 4  2
+482: VarNew s 4  2
+483: If Exists("裏待機キャビネット")
+484: VarNew i 1  2
+485: VarNew cnt 1  2
+486: Calc cnt = ListCompo(s, 0, "裏待機キャビネット")
+487: If cnt > 0
+488: WhileInit i = 0
+488: While i < cnt 480
+489: Calc ____d_2 = s[i] ++ "_2"
+490: WhileLoop i = i + 1 477
+490: Calc s = ArrayToString(s)
+491: LoadCabinet "裏待機キャビネット" 1
+492: Else
+493: Calc s = ""
+494: Call ノベルシステム\■関数.lsb:81 mes 1
+495: Flip 1 tm 0 0 s mes 0  0 1
+496: Call ノベルシステム\■関数.lsb:104  1 s
+497: Else
+498: Calc メッセージボックス表示 = "RES_ON"
+499: ObjDel "イベントタイマー"
+500: SetProp @Sender 81 0
+501: Elseif @ParamStr[0] == "MESOFF"
+503: Calc メッセージボックス表示 = "OFF"
+504: SetProp @Sender 81 1
+505: Timer "イベントタイマー" 0 0 "ノベルシステム\メッセージボックス\スキップクリアチェック.lsc" 0
+506: VarNew tm 1 0 2
+507: If ((@ParamCount >= 2 & (Not((@KeyPush[17] & CTRLスキップON)) | 右クリックメニュー禁止)) & Not(既読メッセージスキップ))
+508: Calc tm = @ParamStr[1]
+509: If tm >= 0
+510: VarNew s 4  2
+511: If Exists("裏待機キャビネット")
+512: VarNew i 1  2
+513: VarNew cnt 1  2
+514: Calc cnt = ListCompo(s, 0, "裏待機キャビネット")
+515: If cnt > 0
+516: WhileInit i = 0
+516: While i < cnt 509
+517: Calc ____d_2 = s[i] ++ "_2"
+518: WhileLoop i = i + 1 506
+518: Calc s = ArrayToString(s)
+519: LoadCabinet "裏待機キャビネット" 1
+520: Else
+521: Calc s = ""
+522: Flip 1 tm 0 0 メッセージボックス土台 "名前ラベル" "テキスト顔" s 0  0 1
+523: Call ノベルシステム\■関数.lsb:104  1 s
+524: SetProp メッセージボックス土台 47 0
+525: SetProp "名前ラベル" 47 0
+526: SetProp "テキスト顔" 47 0
+527: Else
+528: Calc メッセージボックス表示 = "RES_OFF"
+529: ObjDel "イベントタイマー"
+530: SetProp @Sender 81 0
+531: Elseif @ParamStr[0] == "WAIT"
+533: VarNew f 3 1 2
+534: If @ParamCount >= 4
+535: Calc f = @ParamStr[3] == "SKIP"
+536: If (Not((既読メッセージスキップ | (@KeyPush[17] & CTRLスキップON))) | Not(f))
+537: VarNew ウエイト実行中 3 1 0
+538: SetProp @Sender 81 1
+539: Timer "イベントタイマー" 0 0 "ノベルシステム\メッセージボックス\スキップクリアチェック.lsc" 0
+540: If @ParamStr[2] == "NORMAL"
+541: Wait ウエイト実行中 @ParamStr[1] 0
+542: Else
+543: Wait ((ウエイト実行中 & Not(@LClick)) & Not(@KeyClick[13])) @ParamStr[1] 0
+544: ObjDel "イベントタイマー"
+545: SetProp @Sender 81 0
+546: VarDel ウエイト実行中
+547: Elseif @ParamStr[0] == "WAITPLAY"
+549: SetProp @Sender 81 1
+550: If (((((GetProp(@ParamStr[1], 0) == "BGM" | GetProp(@ParamStr[1], 0) == "BGM2") | GetProp(@ParamStr[1], 0) == "SE") | GetProp(@ParamStr[1], 0) == "SE2") | GetProp(@ParamStr[1], 0) == "VOICE") | GetProp(@ParamStr[1], 0) == "VOICE2")
+551: If @ParamStr[2] == "NORMAL"
+552: Wait Exists(@ParamStr[1]) 0 0
+553: Else
+554: Wait ((Exists(@ParamStr[1]) & Not(@LClick)) & Not(@KeyClick[13])) 0 0
+555: Else
+556: If @ParamStr[2] == "NORMAL"
+557: Wait GetProp(@ParamStr[1], 138) 0 0
+558: Else
+559: Wait ((GetProp(@ParamStr[1], 138) & Not(@LClick)) & Not(@KeyClick[13])) 0 0
+560: SetProp @Sender 81 0
+561: Elseif @ParamStr[0] == "PLAYSND"
+563: If (既読メッセージスキップ | (Not(右クリックメニュー禁止) & (@KeyPush[17] & CTRLスキップON)))
+564: If (((@ParamStr[2] == "SE" | @ParamStr[2] == "VOICE") | @ParamStr[2] == "SE2") | @ParamStr[2] == "VOICE2")
+565: Exit (@ParamStr[3] == "NORMAL" & Not(Exists(@ParamStr[2])))
+566: VarNew __src 4  1
+567: VarNew vol 4 @ParamStr[4] 2
+568: If IsDelimiter("?", vol, 1)
+569: Calc Delete(vol, 1, 1)
+570: Calc Calc("vol = " ++ vol)
+571: Call ノベルシステム\■関数.lsb:44 vol 1 @ParamStr[2] vol
+572: Calc __src = @ParamStr[1]
+573: Call ノベルシステム\■関数.lsb:66 __src IsDelimiter("?", __src, 1) Copy(__src, 2, Length(__src))
+574: If (ExtractFileExt(__src) != "" & Pos("サウンド\", UpperCase(__src)) == 0)
+575: Calc __src = "サウンド\" ++ __src
+576: If ((((Exists(@ParamStr[2]) & GetProp(@ParamStr[2], 138)) & GetProp(@ParamStr[2], 29)) & @ParamStr[3] == "REPEAT") & GetProp(@ParamStr[2], 2) == __src)
+577: Call ノベルシステム\システムメニュー\音量再設定.lsb:0  1
+578: Exit 1
+579: Sound @ParamStr[2] __src  0 vol @ParamStr[3] == "REPEAT"    1 1  1 @ParamStr[5]
+580: If @ParamStr[3] == "WAIT"
+581: SetProp @Sender 81 1
+582: Timer "イベントタイマー" 0 0 "ノベルシステム\メッセージボックス\スキップクリアチェック.lsc" 0
+583: Wait Exists(@ParamStr[2]) 0 0
+584: ObjDel "イベントタイマー"
+585: SetProp @Sender 81 0
+586: Else
+587: SetProp @Sender 81 1
+588: Timer "イベントタイマー" 0 0 "ノベルシステム\メッセージボックス\スキップクリアチェック.lsc" 0
+589: Wait 1 10 0
+590: ObjDel "イベントタイマー"
+591: SetProp @Sender 81 0
+592: Elseif @ParamStr[0] == "STOPSND"
+594: If @ParamCount >= 4
+595: If @ParamStr[3] == "WAIT"
+596: SetProp @Sender 81 1
+597: Timer "イベントタイマー" 0 0 "ノベルシステム\メッセージボックス\スキップクリアチェック.lsc" 0
+598: MovieStop @ParamStr[1] @ParamStr[2] 1
+599: ObjDel "イベントタイマー"
+600: SetProp @Sender 81 0
+601: Exit 1
+602: MovieStop @ParamStr[1] @ParamStr[2] 0
+603: Elseif @ParamStr[0] == "PAUSEMEDIA"
+605: SetProp @ParamStr[1] 134 1
+606: Elseif @ParamStr[0] == "RESUMEMEDIA"
+608: SetProp @ParamStr[1] 134 0
+609: Elseif @ParamStr[0] == "CHGVOL"
+611: VarNew vol 1  2
+612: VarNew tm 1 @ParamStr[3] 2
+613: VarNew wt 3 @ParamStr[4] == "WAIT" 2
+614: Call ノベルシステム\■関数.lsb:44 vol 1 @ParamStr[1] @ParamStr[2]
+615: If ((tm <= 0 | 既読メッセージスキップ) | (Not(右クリックメニュー禁止) & (@KeyPush[17] & CTRLスキップON)))
+616: SetProp @ParamStr[1] 28 vol
+617: Else
+618: PropMotion "モーション音量_" ++ @ParamStr[1] @ParamStr[1] 28 vol tm 0 0
+619: If wt
+620: SetProp @Sender 81 1
+621: Wait Exists("モーション音量_" ++ @ParamStr[1]) 0 0
+622: SetProp @Sender 81 0
+623: Elseif @ParamStr[0] == "MENUENABLED"
+625: Calc 右クリックメニュー禁止 = 0
+626: Elseif @ParamStr[0] == "MENUDISABLED"
+628: Calc 右クリックメニュー禁止 = 1
+629: Elseif @ParamStr[0] == "CLEARHIST"
+631: ClrHist
+632: Elseif @ParamStr[0] == "PLAYMOVIE"
+634: SetProp @Sender 81 1
+635: VarNew __src 4  1
+636: VarNew tmpx 1  2
+637: VarNew tmpy 1  2
+638: ObjDel "ムービー"
+639: Calc __src = @ParamStr[1]
+640: Call ノベルシステム\■関数.lsb:66 __src IsDelimiter("?", __src, 1) Copy(__src, 2, Length(__src))
+641: If Pos("MOVIE\", UpperCase(__src)) == 0
+642: Calc __src = "movie\" ++ __src
+643: Movie "ムービー"  __src   @ParamStr[2] @ParamStr[8] @ParamStr[7]    0 StatusBGMVolume @ParamStr[5] == "REPEAT"             0 @ParamStr[5] == "SCRAP" 1  0         @ParamStr[2] 1 0    0   @ParamStr[6]
+644: If @ParamStr[3] == "L"
+645: Calc tmpx = 0
+646: Elseif @ParamStr[3] == "C"
+647: Calc tmpx = @ScrWidth - GetProp("ムービー", 5) / 2
+648: Elseif @ParamStr[3] == "R"
+649: Calc tmpx = @ScrWidth - GetProp("ムービー", 5)
+650: Else
+651: Calc tmpx = @ParamStr[3]
+652: If @ParamStr[4] == "T"
+653: Calc tmpy = 0
+654: Elseif @ParamStr[4] == "C"
+655: Calc tmpy = @ScrHeight - GetProp("ムービー", 6) / 2
+656: Elseif @ParamStr[4] == "B"
+657: Calc tmpy = @ScrHeight - GetProp("ムービー", 6)
+658: Else
+659: Calc tmpy = @ParamStr[4]
+660: SetProp "ムービー" 3 tmpx
+661: SetProp "ムービー" 4 tmpy
+662: SetProp "ムービー" 47 1
+663: SetProp "ムービー" 134 0
+664: If @ParamStr[5] == "WAIT"
+665: Wait GetProp("ムービー", 138) 0 0
+666: SetProp @Sender 81 0
+667: Elseif @ParamStr[0] == "STOPMOVIE"
+669: ObjDel "ムービー"
+670: Elseif @ParamStr[0] == "LOCK"
+672: ObjDel "ロック用キャビネット"
+673: VarNew s 4  2
+674: VarNew __src 4  1
+675: VarNew ext 4  2
+676: VarNew nm 4  2
+677: VarNew i 1  2
+678: VarNew n 1 ListCompo(s, 0, "ロック用キャビネット") 2
+679: Calc StringToArray(@ParamStr[1], s, ",")
+680: WhileInit i = 0
+680: While i < GetArraySize(s) 674
+681: Calc __src = s[i]
+682: Call ノベルシステム\■関数.lsb:66 __src IsDelimiter("?", __src, 1) Copy(__src, 2, Length(__src))
+683: If (Not(FileExists(__src)) & FileExists("グラフィック\" ++ __src))
+684: Calc __src = "グラフィック\" ++ __src
+685: Calc ext = UpperCase(ExtractFileExt(s[i]))
+686: Calc nm = "ロックコンポーネント" ++ n + i
+687: If ext == ".LCM"
+688: Cinema nm "" CGBASEDIR ++ __src      1  0           0 0 1        0 0    0
+689: Elseif ext == ".LPM"
+690: PrevMenuNew nm "" CGBASEDIR ++ __src      1  0 0   1         0    0
+691: Else
+692: ImgNew nm "" CGBASEDIR ++ __src         1 0             0 0 1             0    0
+693: SaveCabinet "ロック用キャビネット" 0 nm
+694: WhileLoop i = i + 1 659
+694: Elseif @ParamStr[0] == "UNLOCK"
+696: ObjDel "ロック用キャビネット"
+697: Elseif @ParamStr[0] == "INPTEXT"
+699: SetProp @Sender 81 1
+700: VarNew 入力OK 3 0 0
+701: VarNew 入力変数 4  0
+702: VarNew 入力最大 1  0
+703: VarNew 入力最小 1  0
+704: Calc SetArray(入力変数, @ParamCount - 3)
+705: Calc SetArray(入力最大, @ParamCount - 3)
+706: Calc SetArray(入力最小, @ParamCount - 3)
+707: VarNew i 1  2
+708: VarNew no 1  2
+709: VarNew __ss 4  1
+710: VarNew wd 1 16 + 160 0
+711: VarNew ht 1  2
+712: BoxNew "入力ダイアログ土台"   0 0 @ScrWidth @ScrHeight -1    11000              0  0            0
+713: BoxNew "入力ダイアログ" "入力ダイアログ土台"      12632256 1 15921906                1  1            0
+714: BoxNew "入力ダイアログタイトル" "入力ダイアログ"  1 1  20 10485760 1 8421504                1  1            0
+715: Caption "ダイアログキャプション" "入力ダイアログタイトル"  3 3      "ＭＳ Ｐゴシック" 14  2 16777215 0             1 @ParamStr[1] 0  1  0            0
+716: If 4 + GetProp("ダイアログキャプション", 5) > wd
+717: Calc wd = 4 + GetProp("ダイアログキャプション", 5)
+718: GetProp "入力ダイアログタイトル" 6 ht
+719: WhileInit i = 3
+719: While i < @ParamCount 712
+720: Calc no = i - 3
+721: Calc StringToArray(@ParamStr[i], __ss, ",")
+722: Caption "プロンプト" ++ no "入力ダイアログ"  8 30 + no * 48      "ＭＳ Ｐゴシック" 14  2 0 0             1 __ss[0] 0  1  0            0
+723: Calc AssignTemp(__ss[3])
+724: EditNew "エディット" ++ no "入力ダイアログ" 11 GetProp("プロンプト" ++ no, 4) + 16 + 3 154 16 16777215   "ＭＳ Ｐゴシック" 16  0 0  1 @Temp 0
+725: BoxNew "エディット枠" ++ no "入力ダイアログ"  GetProp("エディット" ++ no, 3) - 3 GetProp("エディット" ++ no, 4) - 3 GetProp("エディット" ++ no, 5) + 6 GetProp("エディット" ++ no, 6) + 6 16777215 1 8421504     0 0          1 0 1        0    0
+726: If GetProp("プロンプト" ++ no, 3) * 2 + GetProp("プロンプト" ++ no, 5) > wd
+727: Calc wd = GetProp("プロンプト" ++ no, 3) * 2 + GetProp("プロンプト" ++ no, 5)
+728: Calc ht = GetProp("プロンプト" ++ no, 4) + GetProp("プロンプト" ++ no, 6) + 30
+729: Calc ____d_1 = __ss[1]
+730: Calc ____d_1 = __ss[2]
+731: Calc ____d_1 = __ss[3]
+732: WhileLoop i = i + 1 698
+732: If wd - GetProp("エディット0", 3) * 2 > 160
+733: WhileInit i = 3
+733: While i < @ParamCount 718
+734: SetProp "エディット" ++ i - 3 5 wd - GetProp("エディット0", 3) * 2
+735: SetProp "エディット枠" ++ i - 3 5 wd - GetProp("エディット枠0", 3) * 2
+736: WhileLoop i = i + 1 714
+736: Button "ダイアログOK" "入力ダイアログ" "ノベルシステム\画像\inpbtnok.gal" wd - GetProp("ダイアログOK", 5) / 2 ht + 4           0  "ノベルシステム\メッセージボックス\文字列入力.lsc"     1   0  "ノベルシステム\画像\inpbtnokp.gal"  0 0 1  0               1
+737: If @ParamStr[2] == "1"
+738: Button "ダイアログCANCEL" "入力ダイアログ" "ノベルシステム\画像\inpbtncancel.gal"  ht + 4           0  "ノベルシステム\メッセージボックス\文字列入力.lsc"     1   0  "ノベルシステム\画像\inpbtncancelp.gal"  0 0 1  0               0
+739: SetProp "ダイアログOK" 3 wd - GetProp("ダイアログOK", 5) * 2 - 2 / 2
+740: SetProp "ダイアログCANCEL" 3 GetProp("ダイアログOK", 3) + GetProp("ダイアログOK", 5) + 2
+741: Calc ht = ht + 40
+742: SetProp "入力ダイアログ" 5 wd
+743: SetProp "入力ダイアログ" 6 ht
+744: SetProp "入力ダイアログ" 3 @ScrWidth - GetProp("入力ダイアログ", 5) / 2
+745: SetProp "入力ダイアログ" 4 @ScrHeight - GetProp("入力ダイアログ", 6) / 2
+746: SetProp "入力ダイアログタイトル" 5 GetProp("入力ダイアログ", 5) - 2
+747: SetProp "入力ダイアログ土台" 47 1
+748: BoxNew "入力ダイアログ枠" "入力ダイアログ土台"  GetProp("入力ダイアログ", 3) - 1 GetProp("入力ダイアログ", 4) - 1 GetProp("入力ダイアログ", 5) + 2 GetProp("入力ダイアログ", 6) + 2 -1 1 0                1  1            0
+749: Wait 1 1 1
+750: Calc @ActiveCompo = "エディット0"
+751: Wait Exists("入力ダイアログ土台") 0 0
+752: SetProp @Sender 81 0
+753: Elseif @ParamStr[0] == "SETWALL"
+755: VarNew __src 4  1
+756: VarNew pos 1  2
+757: Calc __src = @ParamStr[1]
+758: Call ノベルシステム\■関数.lsb:66 __src IsDelimiter("?", __src, 1) Copy(__src, 2, Length(__src))
+759: If (ExtractFileExt(__src) != "" & Pos("グラフィック\", __src) == 0)
+760: Calc __src = "グラフィック\" ++ __src
+761: If @ParamStr[2] == "CENTER"
+762: Calc pos = 0
+763: Elseif @ParamStr[2] == "TILE"
+764: Calc pos = 1
+765: Else
+766: Calc pos = 2
+767: Calc SetWallPaper(CGBASEDIR ++ __src, pos)
+768: Elseif @ParamStr[0] == "OPENURL"
+770: Calc OpenUrl(@ParamStr[1])
+771: Elseif @ParamStr[0] == "TEXTCLEAR"
+773: Calc 強制テキストクリア = 1
+774: Elseif @ParamStr[0] == "QUAKE"
+776: SetProp @Sender 81 1
+777: VarNew i 1  2
+778: WhileInit i = 0
+778: While i < GetArraySize(画面揺らしリスト) 761
+779: ObjDel "画面揺らしモーションX" ++ i
+780: ObjDel "画面揺らしモーションY" ++ i
+781: WhileLoop i = i + 1 757
+781: If @ParamStr[1] == ""
+782: SetProp @Sender 81 0
+783: Exit 1
+784: Calc StringToArray(@ParamStr[1], 画面揺らしリスト, ",")
+785: WhileInit i = 0
+785: While i < GetArraySize(画面揺らしリスト) 769
+786: Call ノベルシステム\■関数.lsb:66 画面揺らしリスト[i] IsDelimiter("?", 画面揺らしリスト[i], 1) Copy(画面揺らしリスト[i], 2, Length(画面揺らしリスト[i]))
+787: WhileLoop i = i + 1 766
+787: Calc 画面揺らしタイプ = @ParamStr[2]
+788: Calc 画面揺らしランダム = Int(@ParamStr[3]) != 0
+789: Calc 画面揺らしX = @ParamStr[4]
+790: Calc 画面揺らしY = @ParamStr[5]
+791: Calc 画面揺らし時間 = @ParamStr[6]
+792: Calc 画面揺らし周期 = @ParamStr[7]
+793: Calc 画面揺らしステップ = 0
+794: Calc 画面揺らし減衰X = 0
+795: Calc 画面揺らし減衰Y = 0
+796: Timer "画面揺らしタイマー" 0 0 "ノベルシステム\メッセージボックス\画面揺らし.lsc" 0
+797: If 画面揺らし時間 > 0
+798: Timer "画面揺らし減衰タイマー" 0 0 "ノベルシステム\メッセージボックス\画面揺らし.lsc:stoptimer" 0 @TickCount
+799: Wait Exists("画面揺らし減衰タイマー") 0 0
+800: SetProp @Sender 81 0
+801: Elseif @ParamStr[0] == "QUAKESTOP"
+803: SetProp @Sender 81 1
+804: Calc 画面揺らし時間 = Max(@ParamStr[1], 1)
+805: Calc 画面揺らし減衰X = 0
+806: Calc 画面揺らし減衰Y = 0
+807: Timer "画面揺らし減衰タイマー" 0 0 "ノベルシステム\メッセージボックス\画面揺らし.lsc:stoptimer" 0 @TickCount
+808: Wait Exists("画面揺らし減衰タイマー") 0 0
+809: SetProp @Sender 81 0
+810: Elseif @ParamStr[0] == "SAVELOADENABLE"
+812: Calc セーブロード禁止 = 0
+813: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+814: Elseif @ParamStr[0] == "SAVELOADDISABLE"
+816: Calc セーブロード禁止 = 1
+817: Call ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb:112  1
+818: Elseif @ParamStr[0] == "CGCHARNEW"
+820: VarNew __nm 4 @ParamStr[1] 2
+821: VarNew __prnm 4 @ParamStr[2] 2
+822: VarNew __x 1 @ParamStr[3] 2
+823: VarNew __y 1 @ParamStr[4] 2
+824: VarNew __wd 1 @ScrWidth 2
+825: VarNew __ht 1 @ScrHeight 2
+826: VarNew __text 4 @ParamStr[8] 2
+827: VarNew __halign 1  2
+828: Call ノベルシステム\■関数.lsb:66 __nm IsDelimiter("?", __nm, 1) Copy(__nm, 2, Length(__nm))
+829: Call ノベルシステム\■関数.lsb:66 __prnm IsDelimiter("?", __prnm, 1) Copy(__prnm, 2, Length(__prnm))
+830: Call ノベルシステム\■関数.lsb:66 __text @ParamStr[9] == 1 __text
+831: If __prnm != ""
+832: Calc __wd = GetProp(__prnm, 5)
+833: Calc __ht = GetProp(__prnm, 6)
+834: If @ParamStr[6] == "C"
+835: Calc __halign = 1
+836: Elseif @ParamStr[6] == "R"
+837: Calc __halign = 2
+838: Else
+839: Calc __halign = 0
+840: CGCaption __nm __prnm "グラフィック\" ++ @ParamStr[10]    @ParamStr[5]   @ParamStr[7] 0         1 __text __halign 1        @ParamStr[13] @ParamStr[11] @ParamStr[12] 0    0   @ParamStr[3] ++ "," ++ @ParamStr[4]
+841: If @ParamStr[3] == "L"
+842: Calc __x = 0
+843: Elseif @ParamStr[3] == "C"
+844: Calc __x = __wd - GetProp(__nm, 5) / 2
+845: Elseif @ParamStr[3] == "R"
+846: Calc __x = __wd - GetProp(__nm, 5)
+847: If @ParamStr[4] == "T"
+848: Calc __y = 0
+849: Elseif @ParamStr[4] == "C"
+850: Calc __y = __ht - GetProp(__nm, 6) / 2
+851: Elseif @ParamStr[4] == "B"
+852: Calc __y = __ht - GetProp(__nm, 6)
+853: SetProp __nm 3 __x
+854: SetProp __nm 4 __y
+855: Elseif @ParamStr[0] == "CGCHARCHG"
+857: VarNew __nm 4 @ParamStr[1] 2
+858: VarNew __text 4 @ParamStr[2] 2
+859: Call ノベルシステム\■関数.lsb:66 __nm IsDelimiter("?", __nm, 1) Copy(__nm, 2, Length(__nm))
+860: Call ノベルシステム\■関数.lsb:66 __text @ParamStr[3] == 1 __text
+861: SetProp __nm 50 __text
+862: VarNew __s 4 GetProp(__nm, 151) 2
+863: VarNew __ss 4  0
+864: VarNew __prnm 4 GetProp(__nm, 1) 2
+865: VarNew __wd 1 @ScrWidth 2
+866: VarNew __ht 1 @ScrHeight 2
+867: Calc StringToArray(__s, __ss, ",")
+868: If (__prnm != "" & __prnm != "")
+869: Calc __wd = GetProp(__prnm, 5)
+870: Calc __ht = GetProp(__prnm, 6)
+871: If GetArraySize(__ss) >= 2
+872: If __ss[0] == "L"
+873: SetProp __nm 3 0
+874: Elseif __ss[0] == "C"
+875: SetProp __nm 3 __wd - GetProp(__nm, 5) / 2
+876: Elseif __ss[0] == "R"
+877: SetProp __nm 3 __wd - GetProp(__nm, 5)
+878: If __ss[1] == "T"
+879: SetProp __nm 4 0
+880: Elseif __ss[1] == "C"
+881: SetProp __nm 4 __ht - GetProp(__nm, 6) / 2
+882: Elseif __ss[1] == "B"
+883: SetProp __nm 4 __ht - GetProp(__nm, 6)
+884: Elseif @ParamStr[0] == "MESEND"
+886: Calc __メッセージ終了 = 1
+887: Elseif @ParamStr[0] == "MOTION"
+889: VarNew __nm 4 @ParamStr[1] 2
+890: VarNew __tgt 4 @ParamStr[2] 2
+891: VarNew __val 4 @ParamStr[4] 2
+892: VarNew __tm 4 @ParamStr[5] 2
+893: VarNew __mov 1  2
+894: Call ノベルシステム\■関数.lsb:66 __nm IsDelimiter("?", __nm, 1) Copy(__nm, 2, Length(__nm))
+895: If __nm == ""
+896: Calc __nm = "__モーション"
+897: Call ノベルシステム\■関数.lsb:66 __tgt IsDelimiter("?", __tgt, 1) Copy(__tgt, 2, Length(__tgt))
+898: Call ノベルシステム\■関数.lsb:66 __val IsDelimiter("?", __val, 1) Copy(__val, 2, Length(__val))
+899: Call ノベルシステム\■関数.lsb:66 __tm IsDelimiter("?", __tm, 1) Copy(__tm, 2, Length(__tm))
+900: If @ParamStr[6] == "INC"
+901: Calc __mov = 1
+902: Elseif @ParamStr[6] == "DEC"
+903: Calc __mov = 2
+904: Else
+905: Calc __mov = 0
+906: If (@ParamStr[3] == 3 | @ParamStr[3] == 4)
+907: VarNew __ss 4  2
+908: Calc StringToArray(GetProp(__tgt, 151), __ss, ",")
+909: If GetArraySize(__ss) >= 2
+910: If @ParamStr[3] == 3
+911: Calc ____d_0 = __val
+912: Else
+913: Calc ____d_0 = __val
+914: SetProp __tgt 151 ArrayToString(__ss, ",")
+915: PropMotion __nm __tgt @ParamStr[3] __val __tm __mov 0
+916: If (@ParamStr[7] == "WAIT" & __nm != "")
+917: SetProp @Sender 81 1
+918: Wait Exists(__nm) 0 0
+919: SetProp @Sender 81 0

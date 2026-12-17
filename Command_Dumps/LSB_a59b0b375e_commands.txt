@@ -1,0 +1,13 @@
+# Direct LMScript command inventory for ノベルシステム/■シナリオ回想.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: VarNew pri 1  2
+1: Call ノベルシステム\■関数.lsb:0 pri 1
+2: BoxNew "メニュー背景"   0 0 @ScrWidth @ScrHeight -1    pri + 1   0 0     "ノベルシステム\■シナリオ回想.lsc:右ボタンダウン"     1 0 0        0    0
+3: Call ノベルシステム\シナリオ回想\初期化.lsb:0  1
+4: Wait Exists("履歴用シネマ") 0 0
+5: ObjDel "メニュー背景"
+6: Exit 1
+7: Label 右ボタンダウン
+8: ObjDel "メニュー背景"
+9: Exit 1

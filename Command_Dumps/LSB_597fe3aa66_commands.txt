@@ -1,0 +1,31 @@
+# Direct LMScript command inventory for ノベルシステム/■オプション_テキスト速度.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: VarNew x 1  2
+2: VarNew y 1  2
+3: VarNew pri 1  2
+4: Call ノベルシステム\■関数.lsb:0 pri 1
+5: BoxNew "メニュー背景"   0 0 @ScrWidth @ScrHeight -1    pri + 1   0 0     "ノベルシステム\■シナリオ回想.lsc:右ボタンダウン"     1 0 0        0    0
+6: If "" == ""
+7: BoxNew "テキスト速度背景" "メニュー背景"    286 50 4194304 1 16777215  GetProp("システムオプションメニュー", 12) + 1   0 0          1 0 1        0    0
+8: Caption  "テキスト速度背景"  12 11      "ＭＳ ゴシック" 24   16777215 1 0 0           1 "速" 0 0 1  0        0    0
+9: Caption  "テキスト速度背景"  248 11      "ＭＳ ゴシック" 24   16777215 1 0 0           1 "遅" 0 0 1  0        0    0
+10: Else
+11: ImgNew "テキスト速度背景" "メニュー背景" ""     GetProp("システムオプションメニュー", 12) + 1    0 0             1 0 1             0    0
+12: If @ParamCount >= 1
+13: Calc x = @ParamStr[0]
+14: Else
+15: Calc x = Max(4, Min(@ScrWidth - GetProp("テキスト速度背景", 5) - 4, @MouseX))
+16: If @ParamCount >= 2
+17: Calc y = @ParamStr[1]
+18: Else
+19: Calc y = Max(4, Min(@ScrHeight - GetProp("テキスト速度背景", 6) - 4, @MouseY))
+20: SetProp "テキスト速度背景" 3 x
+21: SetProp "テキスト速度背景" 4 y
+22: If "" == ""
+23: SliderNew "スライダーテキスト速度" "テキスト速度背景" "ノベルシステム\画像\スライダー・バー.gal" 46 16     0 "ノベルシステム\システムメニュー\オプションテキスト速度スライダー変化時.lsc"     "ノベルシステム\システムメニュー\右クリック時.lsc"    1 0 1        "ノベルシステム\画像\スライダー・つまみ.gal" "ノベルシステム\画像\スライダー・ボタン.gal" 0 10 StatusTextSpeed / 64 0 1   "ノベルシステム\システムメニュー\スライダー・キー押下.lsc"   1
+24: Else
+25: SliderNew "スライダーテキスト速度" "テキスト速度背景" "" 0 0     0 "ノベルシステム\システムメニュー\オプションテキスト速度スライダー変化時.lsc"     "ノベルシステム\システムメニュー\右クリック時.lsc"    1 0 1        "" "" 0 10 StatusTextSpeed / 64 0 1   "ノベルシステム\システムメニュー\スライダー・キー押下.lsc"   1    0
+26: Calc @ActiveCompo = "スライダーテキスト速度"
+27: Wait Exists("テキスト速度背景") 0 0
+28: ObjDel "メニュー背景"

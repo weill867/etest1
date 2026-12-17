@@ -1,0 +1,6 @@
+# Direct LMScript command inventory for ノベルシステム/■サムネイル作成.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: VarNew cx 1 Float(@ScrWidth) * [0.      1.84375] 2
+1: VarNew cy 1 Float(@ScrHeight) * [0.      1.84375] 2
+2: Calc SaveScreen("mem:__savescr.gal", cx, cy)

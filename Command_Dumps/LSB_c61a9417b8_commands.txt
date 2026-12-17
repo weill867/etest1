@@ -1,0 +1,39 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/終了選択時.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: SetProp @Sender 80 1
+1: SetProp @Sender 47 0
+2: VarNew val 4  2
+3: Calc val = システムメニュー項目値[IndexOfStr(システムメニュー項目名, @ParamStr[0])]
+4: VarNew f 3  2
+5: If val == "ゲーム終了_タイトル画面に戻る"
+6: Call ノベルシステム\メッセージダイアログ\■ダイアログ表示.lsb:0 f 1 "タイトル画面に戻ります" 1
+7: If f
+8: DoEvent
+9: ObjDel "BGM"
+10: ObjDel "BGM2"
+11: ObjDel "VOICE"
+12: ObjDel "VOICE2"
+13: ObjDel "SE"
+14: ObjDel "SE2"
+15: Flip 1 500 0 1  1  0 0
+16: Flip 1 0 0 1  1  0 0
+17: ObjDel "キャビネット"
+18: ObjDel "裏待機キャビネット"
+19: ClrHist
+20: VarNew i 1  2
+21: VarNew nm 4  2
+22: VarNew st 3  2
+23: WhileInit i = DBGetTableCount() - 1
+23: While i >= 0 29
+24: If DBGetTable(i, nm, st)
+25: If Not(st)
+26: Calc DBDeleteTable(nm)
+27: WhileLoop i = i - 1 24
+27: PCReset Container: \n    Page = u'ノベルシステム\\START.lsb' (total 17)\n    Label = 0 1
+28: Else
+29: Call ノベルシステム\メッセージダイアログ\■ダイアログ表示.lsb:0 f 1 "『" ++ @Title ++ "』を終了します" 1
+30: If f
+31: Terminate
+32: SetProp @Sender 80 0
+33: SetProp @Sender 47 1

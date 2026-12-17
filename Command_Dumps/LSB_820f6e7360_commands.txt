@@ -1,0 +1,42 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/音量キー押下.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: If @KeyClick[40]
+1: If @Sender == "スライダー音量BGM"
+2: Calc @ActiveCompo = "スライダー音量効果音"
+3: Elseif @Sender == "スライダー音量効果音"
+4: Calc @ActiveCompo = "スライダー音量セリフ"
+5: Else
+6: Exit 1
+7: Elseif @KeyClick[38]
+8: If @Sender == "スライダー音量効果音"
+9: Calc @ActiveCompo = "スライダー音量BGM"
+10: Elseif @Sender == "スライダー音量セリフ"
+11: Calc @ActiveCompo = "スライダー音量効果音"
+12: Else
+13: Exit 1
+14: Elseif @KeyClick[27]
+15: ObjDel "音量背景"
+16: SetProp "システムオプションメニュー" 80 0
+17: Exit 1
+18: Else
+19: Exit 1
+20: Label 色セット
+21: If @ActiveCompo == "スライダー音量BGM"
+22: SetProp "ラベル音量BGM" 19 16777215
+23: SetProp "ラベル音量BGM値" 19 16777215
+24: Else
+25: SetProp "ラベル音量BGM" 19 12632256
+26: SetProp "ラベル音量BGM値" 19 12632256
+27: If @ActiveCompo == "スライダー音量セリフ"
+28: SetProp "ラベル音量セリフ" 19 16777215
+29: SetProp "ラベル音量セリフ値" 19 16777215
+30: Else
+31: SetProp "ラベル音量セリフ" 19 12632256
+32: SetProp "ラベル音量セリフ値" 19 12632256
+33: If @ActiveCompo == "スライダー音量効果音"
+34: SetProp "ラベル音量効果音" 19 16777215
+35: SetProp "ラベル音量効果音値" 19 16777215
+36: Else
+37: SetProp "ラベル音量効果音" 19 12632256
+38: SetProp "ラベル音量効果音値" 19 12632256

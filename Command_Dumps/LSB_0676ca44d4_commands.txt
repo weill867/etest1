@@ -1,0 +1,26 @@
+# Direct LMScript command inventory for ノベルシステム/CGモード/メニュー処理.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Exit VarExists("CGモード表示中")
+1: If "サウンド\SE\tm2_switch002.wav" != ""
+2: Sound "SE" "サウンド\SE\tm2_switch002.wav"  0 StatusSEVolume 0    1 1
+3: VarNew num 1 49 2
+4: VarNew n 1 CGモード表示番号 / num 2
+5: If @ParamStr[0] == "次"
+6: VarNew max 1 GetArraySize(CGモードリスト) + num - 1 / num 2
+7: Calc CGモード表示番号 = n + 1 % max * num
+8: Call ノベルシステム\CGモード\サムネイル準備.lsb:0  1
+9: Elseif @ParamStr[0] == "前"
+10: Calc n = n - 1
+11: If n < 0
+12: VarNew max 1 GetArraySize(CGモードリスト) + num - 1 / num 2
+13: Calc n = max - 1
+14: Calc CGモード表示番号 = n * num
+15: Call ノベルシステム\CGモード\サムネイル準備.lsb:0  1
+16: Elseif @ParamStr[0] == "終了"
+17: Calc CGモード終了 = 1
+18: Else
+19: Calc n = @ParamStr[0] - 1 * num
+20: Exit n == CGモード表示番号
+21: Calc CGモード表示番号 = n
+22: Call ノベルシステム\CGモード\サムネイル準備.lsb:0  1

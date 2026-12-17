@@ -1,0 +1,11 @@
+# Direct LMScript command inventory for ノベルシステム/■オプション_フルスクリーン.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: If @ParamCount > 0
+2: Calc @FullScr = @ParamStr[0]
+3: If @FullScr
+4: VarNew f 3  2
+5: Call ノベルシステム\システムメニュー\ディスプレイモード確認.lsb:0 f 1
+6: If Not(f)
+7: Calc @FullScr = 0
+8: Calc ステータスフルスクリーン = @FullScr

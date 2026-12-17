@@ -1,0 +1,8 @@
+# Direct LMScript command inventory for ノベルシステム/隠し選択肢/■ゲームクリア時.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: VarNew i 1  2
+1: WhileInit i = 0
+1: While i < GetArraySize(隠し選択肢) 4294967295
+2: Calc ____d_2 = (ステータス隠し選択肢[i] | 隠し選択肢[i])
+3: WhileLoop i = i + 1 2

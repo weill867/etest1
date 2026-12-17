@@ -1,0 +1,5 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/オープン前.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: SetProp @Sender 3 @ScrWidth - GetProp(@Sender, 5) / 2
+1: SetProp @Sender 4 16 + @ScrHeight - 16 - GetProp(@Sender, 91) / 2

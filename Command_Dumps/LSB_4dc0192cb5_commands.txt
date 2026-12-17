@@ -1,0 +1,95 @@
+# Direct LMScript command inventory for ノベルシステム/シーン回想/サムネイル準備.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: SetProp "シーン回想メニュー" 80 1
+2: VarNew i 1  2
+3: VarNew no 1 0 2
+4: VarNew x 1 50 2
+5: VarNew y 1 35 2
+6: VarNew cx 1 0 2
+7: VarNew cy 1 0 2
+8: VarNew path 4  2
+9: VarNew s 4  2
+10: VarNew ss 4  2
+11: VarNew f 3  2
+13: VarNew num 1 8 2
+14: WhileInit i = 0
+14: While i < num 16
+15: SetProp "CGサムネイル" ++ i 80 1
+16: WhileLoop i = i + 1 13
+16: If GetProp("ページキャプション", 151) != ""
+17: PropMotion  "ページキャプション" 11 0 400 0 0
+18: WhileInit i = 0
+18: While i < num 25
+19: If Exists("CGサムネイル" ++ i)
+20: PropMotion "CGサムネイルモーションX" ++ i "CGサムネイル" ++ i 7 1 400 1
+21: PropMotion "CGサムネイルモーションY" ++ i "CGサムネイル" ++ i 132 1 400 1
+22: Wait 1 50 0
+24: WhileLoop i = i + 1 19
+24: WhileInit f = 1
+24: While f 36
+25: Calc f = 0
+26: WhileInit i = 0
+26: While i < num 34
+27: If (Exists("CGサムネイルモーションX" ++ i) | Exists("CGサムネイルモーションY" ++ i))
+28: Calc f = 1
+29: Break 1 34
+30: WhileLoop i = i + 1 29
+30: Wait 1 10 0
+31: WhileLoop  26
+31: WhileInit i = 0
+31: While i < num 40
+32: ObjDel "CGサムネイル" ++ i
+34: WhileLoop i = i + 1 37
+34: Calc i = GetArraySize(抽出回想リスト) + num - 1 / num
+35: Calc s = 1 + シーン回想表示番号 / num
+36: WhileInit
+36: While Length(s) < Length(i) 46
+37: Calc s = " " ++ s
+38: WhileLoop  43
+38: SetProp "ページキャプション" 50 s
+39: SetProp "ページキャプション" 151 1
+41: WhileInit i = シーン回想表示番号
+41: While i < GetArraySize(抽出回想リスト) 68
+42: Calc StringToArray(抽出回想リスト[i], ss, "/")
+43: Calc path = "グラフィック\シーン回想\" ++ ChangeFileExt(ExtractFileName(ss[0]), ".gal")
+44: If (ss[1] != "" & IndexOfStr(ステータスシーン回想クリア, ss[1]) >= 0)
+45: ImgNew "CGサムネイル" ++ no  path x + GetProp("CGサムネイル" ++ no, 5) / 2 y + GetProp("CGサムネイル" ++ no, 6) / 2   100 GetProp("CGサムネイル" ++ no, 5) / 2 GetProp("CGサムネイル" ++ no, 6) / 2  0 1   "ノベルシステム\シーン回想\サムネイル・マウス処理.lsc:マウスアウト" "ノベルシステム\シーン回想\サムネイル・マウス処理.lsc:選択"  "ノベルシステム\シーン回想\サムネイル・マウス処理.lsc:終了"       1 0 1 1  0 "ノベルシステム\シーン回想\サムネイル・マウス処理.lsc" 0 0       0    0
+46: Else
+47: ImgNew "CGサムネイル" ++ no  path x + GetProp("CGサムネイル" ++ no, 5) / 2 y + GetProp("CGサムネイル" ++ no, 6) / 2   100 GetProp("CGサムネイル" ++ no, 5) / 2 GetProp("CGサムネイル" ++ no, 6) / 2  0 1      "ノベルシステム\シーン回想\サムネイル・マウス処理.lsc:終了"    -255   1 0 1 0  0  0 0       0    0
+48: SetProp "CGサムネイル" ++ no 7 1
+49: SetProp "CGサムネイル" ++ no 132 1
+50: Calc no = no + 1
+51: Calc x = x + 600
+52: Calc cx = cx + 1
+53: If cx >= 2
+54: Calc cx = 0
+55: Calc cy = cy + 1
+56: Break cy >= 4 68
+57: Calc x = 50
+58: Calc y = y + 160
+59: WhileLoop i = i + 1 49
+59: Wait 1 1 0
+60: PropMotion  "ページキャプション" 11 255 400 0 0
+61: WhileInit i = 0
+61: While i < num 76
+62: PropMotion "CGサムネイルモーションX" ++ i "CGサムネイル" ++ i 7 256 400 2
+63: PropMotion "CGサムネイルモーションY" ++ i "CGサムネイル" ++ i 132 256 400 2
+64: Wait 1 50 0
+65: WhileLoop i = i + 1 71
+65: WhileInit f = 1
+65: While f 87
+66: Calc f = 0
+67: WhileInit i = 0
+67: While i < num 85
+68: If (Exists("CGサムネイルモーションX" ++ i) | Exists("CGサムネイルモーションY" ++ i))
+69: Calc f = 1
+70: Break 1 85
+71: WhileLoop i = i + 1 80
+71: Wait 1 10 0
+72: WhileLoop  77
+72: WhileInit i = 0
+72: While i < num 91
+73: SetProp "CGサムネイル" ++ i 80 0
+74: WhileLoop i = i + 1 88
+74: SetProp "シーン回想メニュー" 80 4

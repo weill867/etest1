@@ -1,0 +1,100 @@
+# Direct LMScript command inventory for ノベルシステム/■初期化.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: VarNew メッセージボックス表示 4 "OFF" 0
+1: VarNew セーブキャプション 4 "" 0
+2: VarNew 画面揺らしリスト 4 "" 0
+3: VarNew 画面揺らしX 1  0
+4: VarNew 画面揺らしY 1  0
+5: VarNew 画面揺らしタイプ 4  0
+6: VarNew 画面揺らしランダム 3  0
+7: VarNew 画面揺らし時間 1  0
+8: VarNew 画面揺らし周期 1  0
+9: VarNew 画面揺らしステップ 1  0
+10: VarNew 画面揺らし減衰X 1  0
+11: VarNew 画面揺らし減衰Y 1  0
+12: VarNew 強制テキストクリア 3 0 0
+13: VarNew __tmpi 1  0
+14: VarNew __tmpd 2  0
+15: VarNew __tmpf 3  0
+16: VarNew __tmps 4  0
+17: VarNew 選択値 4  0
+18: VarNew 選択番号 1  0
+19: VarNew 選択状態 3  0
+20: VarNew 選択タイムアウト 3  0
+21: VarNew 選択インスタンス数 1 0 0
+22: VarNew 選択実行中 3 0 0
+23: VarNew 保存_選択値 4  0
+24: VarNew 保存_選択番号 1  0
+25: VarNew 保存_選択状態 3  0
+26: VarNew 保存_選択タイムアウト 3  0
+27: VarNew 保存_プレビュー選択実行中 3  0
+28: VarNew 最終選択値 4  0
+29: VarNew 最終選択番号 1  0
+30: VarNew 最終選択状態 3  0
+31: VarNew 最終選択タイムアウト 3  0
+32: VarNew 保存_入力OK 3 0 0
+33: VarNew 保存_入力変数 4  0
+34: VarNew 保存_入力最大 1  0
+35: VarNew 保存_入力最小 1  0
+36: VarNew 既読 3 0 0
+37: VarNew テキスト停止 3 0 0
+38: VarNew メッセージスキップ 3 0 0
+39: VarNew 既読メッセージスキップ 3 0 0
+40: VarNew 既読スキップ使用済み 3 0 0
+41: VarNew 自動送り 3 0 0
+42: VarNew 自動送りフラグ 3 0 0
+43: VarNew CGBASEDIR 4  0
+44: VarNew 右クリックメニュー禁止 3 1 0
+45: VarNew 右クリックメニュー一時禁止 3 0 0
+46: VarNew BGMVolumePer 1  0
+47: VarNew セーブロード禁止 3 0 0
+48: VarNew __メッセージ終了 3 0 0
+49: VarNew 戻り値整数 1  0
+50: VarNew 戻り値実数 2  0
+51: VarNew 戻り値フラグ 3  0
+52: VarNew 戻り値文字列 4  0
+53: Calc SetArray(BGMVolumePer, 2)
+54: Calc FillMem(BGMVolumePer, 1000)
+55: VarNew VoiceVolumePer 1  0
+56: Calc SetArray(VoiceVolumePer, 2)
+57: Calc FillMem(VoiceVolumePer, 1000)
+58: VarNew SEVolumePer 1  0
+59: Calc SetArray(SEVolumePer, 2)
+60: Calc FillMem(SEVolumePer, 1000)
+61: VarNew CTRLスキップON 3 1 0
+62: VarNew 文字音インデックス 1 0 0
+63: VarNew システムメニュー項目名 4  0
+64: VarNew システムメニュー項目値 4  0
+65: VarNew __要改ページ 3 1 0
+66: Calc StringToArray("文字を消す,シナリオ回想,読んだ文章を飛ばす,自動テキスト送り,セーブ,ロード,オプション,読んだ文章を自動的に飛ばす,テキスト速度...,自動テキスト送り時間設定...,フォント選択...,サウンドを再生する,音量調節...,BGM,効果音,セリフ,MIDI出力ポート選択...,フルスクリーン,ディスプレイモード...,ゲーム終了,タイトル画面に戻る,終了", システムメニュー項目名, ",")
+67: Calc StringToArray("文字を消す,シナリオ回想,読んだ文章を飛ばす,自動テキスト送り,セーブ,ロード,オプション,オプション_読んだ文章を自動的に飛ばす,オプション_テキスト速度,オプション_自動テキスト送り時間設定,オプション_フォント選択,オプション_サウンドを再生する,オプション_音量調節,オプション_音量調節_BGM,オプション_音量調節_効果音,オプション_音量調節_セリフ,オプション_MIDI出力ポート選択,オプション_フルスクリーン,オプション_ディスプレイモード,ゲーム終了,ゲーム終了_タイトル画面に戻る,ゲーム終了_終了", システムメニュー項目値, ",")
+92: VarNew 履歴用ボックス幅 1 @ScrWidth - 56 0
+93: VarNew 履歴用ボックス高さ 1 @ScrHeight - 46 0
+94: VarNew 履歴用フォントサイズ 1 GetProp("メッセージボックス", 16) 0
+95: VarNew 履歴用行間 1 GetProp("メッセージボックス", 18) 0
+96: VarNew 履歴用フォント色 1 16777215 0
+97: VarNew 履歴用フォント影 1 1 0
+98: VarNew 履歴用フォント影色 1 0 0
+99: VarNew 履歴用フォント縁 1 0 0
+100: VarNew 履歴用フォント縁色 1 0 0
+101: VarNew 履歴用フォントリンク色 1 16777199 0
+102: VarNew 履歴用アンチエイリアス 3 1 0
+103: If 0
+104: Calc 履歴用ボックス幅 = 600
+105: Calc 履歴用ボックス高さ = 400
+106: Calc 履歴用フォントサイズ = 14
+107: Calc 履歴用行間 = 4
+108: Calc 履歴用フォント色 = 16777215
+109: Calc 履歴用フォント影 = 1
+110: Calc 履歴用フォント影色 = 0
+111: Calc 履歴用フォント縁 = 0
+112: Calc 履歴用フォント縁色 = 0
+113: Calc 履歴用フォントリンク色 = 16777087
+114: Calc 履歴用アンチエイリアス = 1
+115: MesNew "履歴用メッセージボックス"    履歴用ボックス幅 - 16 履歴用ボックス高さ     GetProp("メッセージボックス", 15) 履歴用フォントサイズ 履歴用行間 履歴用フォント色 履歴用フォントリンク色 履歴用フォント縁色  履歴用アンチエイリアス  0             1 1 0 -1         履歴用フォント影色 履歴用フォント縁 履歴用フォント影    0    0
+116: FormatHist "履歴用メッセージボックス"
+117: ObjDel "履歴用メッセージボックス"
+118: Calc @HistoryMaxCount = 10
+119: Calc DBCreateTable("DB名前代替", 0)
+120: Calc DBLoadTsvFile("グラフィック\名前\名前.txt")

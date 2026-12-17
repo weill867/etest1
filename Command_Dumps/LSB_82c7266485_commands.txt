@@ -1,0 +1,13 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/ロード.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+1: Exit GetSaveCaption(@ParamStr[1]) == ""
+2: Calc SaveScreen("mem:screen.gal")
+3: VarNew f 3  2
+4: VarNew im 1  2
+5: GetProp @Sender 80 im
+6: SetProp @Sender 80 1
+7: Call ノベルシステム\メッセージダイアログ\■ダイアログ表示.lsb:0 f 1 1 + @ParamStr[1] ++ "番をロードします" 1
+8: SetProp @Sender 80 im
+9: Exit Not(f)
+11: GameLoad @ParamStr[1]

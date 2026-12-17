@@ -1,0 +1,5 @@
+# Direct LMScript command inventory for ノベルシステム/システムメニュー/オプションクローズ時.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: SetProp "システムメニュー" 47 1
+1: SetProp "タイトルラベル" 50 "システム画面"

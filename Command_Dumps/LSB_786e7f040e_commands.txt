@@ -1,0 +1,7 @@
+# Direct LMScript command inventory for ノベルシステム/メッセージボックス/スピード計算.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: If 既読メッセージスキップ
+1: Calc @Result = 0
+2: Else
+3: Calc @Result = StatusTextSpeed

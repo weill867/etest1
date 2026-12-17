@@ -1,0 +1,24 @@
+# Direct LMScript command inventory for ノベルシステム/■リセット.lsb
+# External label references are intentionally NOT resolved; this is a read-only review.
+
+0: Flip 1 500 0 1  1  0 0
+1: Flip 1 0 0 1  1  0 0
+2: ObjDel "キャビネット"
+3: ObjDel "裏待機キャビネット"
+4: ObjDel "BGM"
+5: ObjDel "BGM2"
+6: ObjDel "VOICE"
+7: ObjDel "VOICE2"
+8: ObjDel "SE"
+9: ObjDel "SE2"
+10: ClrHist
+11: VarNew i 1  2
+12: VarNew nm 4  2
+13: VarNew st 3  2
+14: WhileInit i = DBGetTableCount() - 1
+14: While i >= 0 20
+15: If DBGetTable(i, nm, st)
+16: If Not(st)
+17: Calc DBDeleteTable(nm)
+18: WhileLoop i = i - 1 15
+18: PCReset Container: \n    Page = u'ノベルシステム\\START.lsb' (total 17)\n    Label = 0 1
