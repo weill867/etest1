@@ -1,0 +1,12 @@
+﻿Known UI/resource paths referenced by the project LSB command dump
+This is a filename/path lookup only; it does not inspect or modify asset contents.
+
+グラフィック\メッセージボックス等\タイトルメニュー.lpm | FOUND: グラフィック\メッセージボックス等\タイトルメニュー.lpm
+グラフィック\ske\sb1.lpm | NOT FOUND in loose files
+グラフィック\メッセージボックス等\戦闘コマンド.lpm | FOUND: グラフィック\メッセージボックス等\戦闘コマンド.lpm
+グラフィック\メッセージボックス等\mbボタン.lpm | FOUND: グラフィック\メッセージボックス等\mbボタン.lpm
+ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb | FOUND: ノベルシステム\メッセージボックス\プレビューメニュー処理.lsb
+ノベルシステム\選択メニュー\■選択実行.lsb | FOUND: ノベルシステム\選択メニュー\■選択実行.lsb
+ノベルシステム\プレビューメニュー\■選択実行.lsb | FOUND: ノベルシステム\プレビューメニュー\■選択実行.lsb
+ノベルシステム\シーン回想\■開始.lsb | FOUND: ノベルシステム\シーン回想\■開始.lsb
+ノベルシステム\CGモード\■開始.lsb | FOUND: ノベルシステム\CGモード\■開始.lsb

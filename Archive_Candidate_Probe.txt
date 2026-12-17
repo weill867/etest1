@@ -1,0 +1,10 @@
+﻿Read-only PyLiveMaker archive probe results
+VALID_LIVEMAKER_ARCHIVE means the file opened as a LiveMaker archive and its index could be read.
+NOT_LIVEMAKER_ARCHIVE means do not choose that file in lmar. Save files are intentionally not assumed to be archives.
+
+4H17.exe | NOT_LIVEMAKER_ARCHIVE | BadLiveMakerArchive: EXE does not contain a LiveMaker archive.
+install.dat | NOT_LIVEMAKER_ARCHIVE | BadLiveMakerArchive: Failed to parse VF directory: Error in path (parsing) -> signature parsing expected b'vf' but parsed b'is'
+lsbbb.zip | NOT_LIVEMAKER_ARCHIVE | BadLiveMakerArchive: Failed to parse VF directory: Error in path (parsing) -> signature parsing expected b'vf' but parsed b'PK'
+save.dat | VALID_LIVEMAKER_ARCHIVE | entries=33
+TEST-1\ノベルシステム.zip | NOT_LIVEMAKER_ARCHIVE | BadLiveMakerArchive: Failed to parse VF directory: Error in path (parsing) -> signature parsing expected b'vf' but parsed b'PK'
+全CG\save.dat | VALID_LIVEMAKER_ARCHIVE | entries=9
