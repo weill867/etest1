@@ -30,7 +30,7 @@ Download the official Windows package matching the game's executable architectur
 - BepInEx 5.4.23.6 Windows x86: https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x86_5.4.23.6.zip
 - Official releases: https://github.com/BepInEx/BepInEx/releases
 
-Run detect_game_architecture.ps1 from the game folder (or pass the executable path) to identify x86/x64 before installing BepInEx. Extract the matching BepInEx package into the game root, next to Holo vs Robo.exe, then launch the game once so BepInEx creates its folders.
+Run the architecture detector with the full executable path, for example: `powershell -ExecutionPolicy Bypass -File .\detect_game_architecture.ps1 -GameExe "D:\Games\Holo vs Robo\Holo vs Robo.exe"`. It reports whether to use the x86 or x64 package. Extract the matching BepInEx package into the game root, next to Holo vs Robo.exe, then launch the game once so BepInEx creates its folders.
 
 ## Build and install locally
 
