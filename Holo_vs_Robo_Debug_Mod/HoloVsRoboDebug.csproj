@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>HoloVsRoboDebug</AssemblyName>
+    <RootNamespace>HoloVsRoboDebug</RootNamespace>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExDir)\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(UnityManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(UnityManagedDir)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ValidateModReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(BepInExDir)' == '' Or !Exists('$(BepInExDir)\BepInEx.dll')"
+           Text="BepInExDir must point to the installed BepInEx\core folder containing BepInEx.dll." />
+    <Error Condition="'$(UnityManagedDir)' == '' Or !Exists('$(UnityManagedDir)\UnityEngine.CoreModule.dll')"
+           Text="UnityManagedDir must point to the game's Managed folder." />
+    <Error Condition="!Exists('$(UnityManagedDir)\UnityEngine.IMGUIModule.dll')"
+           Text="UnityEngine.IMGUIModule.dll was not found in the game's Managed folder." />
+  </Target>
+</Project>
