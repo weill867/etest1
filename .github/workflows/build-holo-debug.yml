@@ -1,0 +1,58 @@
+name: Build Holo vs Robo Debug Mod
+
+on:
+  push:
+    paths:
+      - 'Holo_vs_Robo_Debug_Mod/**'
+      - 'Managed.rar'
+      - '.github/workflows/build-holo-debug.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Prepare BepInEx and Unity references
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $bepUrl = 'https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip'
+          $bepZip = Join-Path $env:RUNNER_TEMP 'bepinex.zip'
+          $bepExtract = Join-Path $env:RUNNER_TEMP 'bepinex'
+          $managedExtract = Join-Path $env:RUNNER_TEMP 'game-managed'
+          Invoke-WebRequest -Uri $bepUrl -OutFile $bepZip
+          Expand-Archive -LiteralPath $bepZip -DestinationPath $bepExtract -Force
+          New-Item -ItemType Directory -Force -Path $managedExtract | Out-Null
+          & 7z x -y "-o$managedExtract" "$env:GITHUB_WORKSPACE\Managed.rar" | Out-Host
+          if ($LASTEXITCODE -ne 0) { throw 'Failed to extract Managed.rar using 7-Zip.' }
+          $bepCore = Join-Path $bepExtract 'BepInEx\core'
+          $unityManaged = Join-Path $managedExtract 'Managed'
+          if (-not (Test-Path (Join-Path $bepCore 'BepInEx.dll'))) { throw 'BepInEx.dll not found in downloaded BepInEx package.' }
+          if (-not (Test-Path (Join-Path $unityManaged 'UnityEngine.IMGUIModule.dll'))) { throw 'UnityEngine.IMGUIModule.dll not found in Managed.rar.' }
+          dotnet build "$env:GITHUB_WORKSPACE\Holo_vs_Robo_Debug_Mod\HoloVsRoboDebug.csproj" --configuration Release "-p:BepInExDir=$bepCore" "-p:UnityManagedDir=$unityManaged"
+          if ($LASTEXITCODE -ne 0) { throw 'Plugin build failed.' }
+          $packageRoot = Join-Path $env:GITHUB_WORKSPACE 'HoloVsRoboDebug-Package'
+          $pluginDir = Join-Path $packageRoot 'BepInEx\plugins'
+          New-Item -ItemType Directory -Force -Path $pluginDir | Out-Null
+          Copy-Item "$env:GITHUB_WORKSPACE\Holo_vs_Robo_Debug_Mod\bin\Release\netstandard2.0\HoloVsRoboDebug.dll" (Join-Path $pluginDir 'HoloVsRoboDebug.dll') -Force
+          Copy-Item "$env:GITHUB_WORKSPACE\Holo_vs_Robo_Debug_Mod\README.md" (Join-Path $packageRoot 'README.txt') -Force
+          Compress-Archive -Path (Join-Path $packageRoot '*') -DestinationPath "$env:GITHUB_WORKSPACE\HoloVsRoboDebug-Package.zip" -Force
+
+      - name: Upload plugin package
+        uses: actions/upload-artifact@v4
+        with:
+          name: HoloVsRoboDebug-Package
+          path: HoloVsRoboDebug-Package.zip
+          if-no-files-found: error
+          retention-days: 30
